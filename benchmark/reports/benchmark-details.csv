@@ -1,0 +1,51 @@
+model_label,question_id,provider,model,status,quality_status,error_code,latency_ms,prompt_tokens,completion_tokens,total_tokens
+Qwen2.5 3B (Ollama),int1339-ch01-q01,ollama,qwen2.5:3b,success,passed,,10344.00000000096,1479,50,1529
+Qwen2.5 3B (Ollama),int1339-ch01-q06,ollama,qwen2.5:3b,success,passed,,14046.999999998661,1420,141,1561
+Qwen2.5 3B (Ollama),int1339-ch01-q10,ollama,qwen2.5:3b,success,passed,,9953.000000001339,1491,213,1704
+Qwen2.5 3B (Ollama),int1339-ch01-q15,ollama,qwen2.5:3b,success,passed,,13953.000000001339,1517,106,1623
+Qwen2.5 3B (Ollama),int1339-ch02-q01,ollama,qwen2.5:3b,success,passed,,10061.99999999808,1488,41,1529
+Qwen2.5 3B (Ollama),int1339-ch02-q08,ollama,qwen2.5:3b,success,passed,,11579.000000001543,1611,134,1745
+Qwen2.5 3B (Ollama),int1339-ch02-q15,ollama,qwen2.5:3b,success,passed,,11436.99999999808,1603,41,1644
+Qwen2.5 3B (Ollama),int1339-ch03-q01,ollama,qwen2.5:3b,success,passed,,6952.999999997701,1483,36,1519
+Qwen2.5 3B (Ollama),int1339-ch03-q08,ollama,qwen2.5:3b,success,passed,,11625,1640,78,1718
+Qwen2.5 3B (Ollama),int1339-ch03-q15,ollama,qwen2.5:3b,success,passed,,12360.000000000582,1550,41,1591
+Llama3.2 3B (Ollama),int1339-ch01-q01,ollama,llama3.2:3b,success,failed,,26686.99999999808,1387,72,1459
+Llama3.2 3B (Ollama),int1339-ch01-q06,ollama,llama3.2:3b,success,failed,,41530.9999999954,1315,1024,2339
+Llama3.2 3B (Ollama),int1339-ch01-q10,ollama,llama3.2:3b,success,failed,,11171.000000002095,1399,139,1538
+Llama3.2 3B (Ollama),int1339-ch01-q15,ollama,llama3.2:3b,success,failed,,13703.000000001339,1408,59,1467
+Llama3.2 3B (Ollama),int1339-ch02-q01,ollama,llama3.2:3b,success,failed,,10781.000000002678,1392,46,1438
+Llama3.2 3B (Ollama),int1339-ch02-q08,ollama,llama3.2:3b,success,failed,,12515.999999995984,1511,114,1625
+Llama3.2 3B (Ollama),int1339-ch02-q15,ollama,llama3.2:3b,success,failed,,16578.00000000134,1503,158,1661
+Llama3.2 3B (Ollama),int1339-ch03-q01,ollama,llama3.2:3b,success,failed,,13983.99999999674,1390,94,1484
+Llama3.2 3B (Ollama),int1339-ch03-q08,ollama,llama3.2:3b,success,failed,,17000,1550,118,1668
+Llama3.2 3B (Ollama),int1339-ch03-q15,ollama,llama3.2:3b,success,failed,,15828.000000001339,1467,106,1573
+Gemini 3.5 Flash Lite,int1339-ch01-q01,gemini,gemini-3.5-flash-lite,success,passed,,5889.999999999418,1487,59,1546
+Gemini 3.5 Flash Lite,int1339-ch01-q06,gemini,gemini-3.5-flash-lite,success,passed,,6734.000000004016,1411,51,1462
+Gemini 3.5 Flash Lite,int1339-ch01-q10,gemini,gemini-3.5-flash-lite,success,failed,,6891.00000000326,1498,41,1539
+Gemini 3.5 Flash Lite,int1339-ch01-q15,gemini,gemini-3.5-flash-lite,success,passed,,5937.000000005355,1521,146,1667
+Gemini 3.5 Flash Lite,int1339-ch02-q01,gemini,gemini-3.5-flash-lite,success,passed,,5561.999999998079,1517,44,1561
+Gemini 3.5 Flash Lite,int1339-ch02-q08,gemini,gemini-3.5-flash-lite,success,passed,,5875,1662,87,1749
+Gemini 3.5 Flash Lite,int1339-ch02-q15,gemini,gemini-3.5-flash-lite,success,failed,,6250,1635,43,1678
+Gemini 3.5 Flash Lite,int1339-ch03-q01,gemini,gemini-3.5-flash-lite,success,passed,,6750,1514,82,1596
+Gemini 3.5 Flash Lite,int1339-ch03-q08,gemini,gemini-3.5-flash-lite,success,passed,,6358.99999999674,1678,97,1775
+Gemini 3.5 Flash Lite,int1339-ch03-q15,gemini,gemini-3.5-flash-lite,success,passed,,5656.000000002678,1567,56,1623
+Groq Qwen3.8 27B,int1339-ch01-q01,groq,qwen/qwen3.8-27b,success,passed,,1000,1420,77,1497
+Groq Qwen3.8 27B,int1339-ch01-q06,groq,qwen/qwen3.8-27b,success,passed,,1110.000000000582,1362,130,1492
+Groq Qwen3.8 27B,int1339-ch01-q10,groq,qwen/qwen3.8-27b,success,passed,,1281.9999999992433,1432,154,1586
+Groq Qwen3.8 27B,int1339-ch01-q15,groq,qwen/qwen3.8-27b,success,passed,,1061.9999999980791,1451,111,1562
+Groq Qwen3.8 27B,int1339-ch02-q01,groq,qwen/qwen3.8-27b,success,passed,,1155.9999999954016,1421,160,1581
+Groq Qwen3.8 27B,int1339-ch02-q08,groq,qwen/qwen3.8-27b,success,passed,,1141.0000000032596,1551,165,1716
+Groq Qwen3.8 27B,int1339-ch02-q15,groq,qwen/qwen3.8-27b,success,passed,,1030.9999999954016,1541,103,1644
+Groq Qwen3.8 27B,int1339-ch03-q01,groq,qwen/qwen3.8-27b,success,passed,,1171.9999999986612,1418,148,1566
+Groq Qwen3.8 27B,int1339-ch03-q08,groq,qwen/qwen3.8-27b,success,passed,,1218.9999999973224,1582,191,1773
+Groq Qwen3.8 27B,int1339-ch03-q15,groq,qwen/qwen3.8-27b,success,passed,,1953.0000000013388,1490,74,1564
+Liquid LFM 2.6B,int1339-ch01-q01,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,5812.999999994645,,,
+Liquid LFM 2.6B,int1339-ch01-q06,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,6063.000000001921,,,
+Liquid LFM 2.6B,int1339-ch01-q10,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,5483.99999999674,,,
+Liquid LFM 2.6B,int1339-ch01-q15,openrouter,liquid/lfm-2.5-2.6b:free,success,passed,,4639.999999999418,1442,877,2319
+Liquid LFM 2.6B,int1339-ch02-q01,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,5781.000000002678,,,
+Liquid LFM 2.6B,int1339-ch02-q08,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,5014.999999999418,,,
+Liquid LFM 2.6B,int1339-ch02-q15,openrouter,liquid/lfm-2.5-2.6b:free,success,failed,,4875,1552,760,2312
+Liquid LFM 2.6B,int1339-ch03-q01,openrouter,liquid/lfm-2.5-2.6b:free,error,failed,EMPTY_RESPONSE,7014.999999999418,,,
+Liquid LFM 2.6B,int1339-ch03-q08,openrouter,liquid/lfm-2.5-2.6b:free,success,passed,,3687.000000005355,1599,531,2130
+Liquid LFM 2.6B,int1339-ch03-q15,openrouter,liquid/lfm-2.5-2.6b:free,success,failed,,4313.000000001921,1512,730,2242

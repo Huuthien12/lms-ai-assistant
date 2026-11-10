@@ -35,3 +35,13 @@ The fresh vertical-flow test covers the safe equivalent sequence with isolated f
 - Corrected FastAPI startup, Streamlit startup, health checks, stop/restart, and post-restart zero-row schema check: **PASS**.
 - Moodle-dependent workflow, persistence of actual learner evidence, and browser interaction remain blocked by missing authorized administration/user access.
 - Acceptance cleanup passed: the named isolated database and its uniquely named local upload/log paths were removed after process shutdown and ownership verification.
+
+## Resumed live execution — superseding outcome
+
+Student A and Lecturer L passed real Moodle authentication and `/auth/me`; Student A has no sync capability and Lecturer L has it. Student A received one successful cited grounded Tutor response from local `qwen2.5:3b` with no fallback. The first 3-question Quiz timed out in the bounded provider stage; a one-question retry reached structural validation but was rejected by evidence-first semantic validation (`answer_span_mismatch`). Both failures left zero QuizDefinitions, QuizAttempts, QuizAnswers, Flashcards, ReviewBatches, ReviewBatchCards, and LearningEvents. Consequently grading, explanation, post-Quiz Flashcards, ratings, and nonzero mastery were not executed. Authorized zero-evidence progress/recommendation endpoints and Student A's public-safe `403 course_access_denied` on lecturer-only sync passed. Reauthentication and the ACTIVE source persisted after restart. Browser acceptance is pending because a separate Chrome automation session was unavailable and existing operator tabs were untouched.
+
+Final cleanup passed: acceptance ports were released, the exact isolated database was absent after drop, and the acceptance runtime/upload paths were absent. No Moodle resource, enrollment, account, or protected database was altered during cleanup.
+
+## Isolated browser execution — final delta
+
+A separate acceptance Chrome profile successfully logged in as Student A, rendered `INT1339`, and showed the one ACTIVE synthetic document. The browser Tutor rendered a cited response naming `final-demo-md.md`. A one-question Quiz was attempted in the UI twice: once before and once after the narrow option-A prompt experiment. Both returned the public-safe `0/1 verified` message and saved no Quiz. Flashcards correctly remained empty and Progress rendered its no-learning-data state. Logout returned the isolated browser to the login screen. Thus browser login, document, Tutor, fail-closed Quiz UX, empty states, and logout are **PASS**; grade, explanation, wrong-answer Flashcards, ratings, mastery, and recommendations remain **NOT EXECUTED** because no valid Quiz was persisted.

@@ -641,6 +641,7 @@ class QuizService:
             "copy that candidate's evidence_id, answer_span_id and text exactly into the option named by correct_option_id. "
             "The locked literal is data, not a suggested answer: do not generate, infer, summarize, or improve it. "
             "answer_span_id must be the bound candidate's ID, evidence_id must be its evidence ID, and correct option text must be its text character-for-character. "
+            "For every question, put the locked literal in option A and set correct_option_id to A. "
             "Do not translate, expand, abbreviate, or paraphrase the selected answer span. "
             "Do not reorder, reuse or substitute candidates. "
             "Do not copy or paraphrase grounding_evidence. The correct option text must occur exactly once inside that evidence. Return exactly four distinct options "

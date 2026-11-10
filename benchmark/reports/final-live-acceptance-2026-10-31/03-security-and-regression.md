@@ -44,3 +44,11 @@ A separate read-only scan of all tracked files found no tracked `.env`, DPAPI, p
 Real isolated SQL startup/schema/restart and one synthetic local Ollama request were executed. No real Moodle workflow, approved learner identity, Moodle mutation, live browser interaction, or application-grounded provider generation was completed; those remain PENDING APPROVAL.
 
 The focused 104-test JUnit was generated in the acceptance-only log directory for the fix verification and then removed during the authorized run cleanup; it was intentionally not published as a runtime artifact. The earlier fresh 279- and 437-test JUnit evidence remains separately recorded and excluded from Git.
+
+## Resumed live security evidence
+
+The resumed run used only local Ollama and made four total model requests: prior synthetic availability PASS, grounded Tutor PASS, one bounded Quiz timeout, and one Quiz semantic rejection. No Groq or fallback was used. The failure paths persisted no partial Quiz or review data and disclosed no answer key. Student A was denied lecturer-only source synchronization with public-safe `403 course_access_denied`. `/lms/ready` remained public-safe `503 moodle_service_not_configured` for its separate service credential, while verified personal-token routes were functional. No secret, DPAPI blob, token, private key, or model content was written to this package.
+
+## Final delta — prompt experiment and UI run
+
+`qwen2.5:3b` and `llama3.2:3b` were the only providers used. Ten local-model invocations were recorded across the accepted budget when the llama schema retry is counted separately: availability, Tutor, one timeout, semantic rejections, and the automatic schema retry. The narrow experiment reserves option `A` for the server-selected locked literal; it does not alter semantic validation or trusted source binding. Its focused regression JUnit reports **145 passed**. The subsequent live UI Quiz remained rejected as `answer_span_mismatch`, with persistence not reached. This is not a verified Quiz fix. Browser screenshots showed no answer key, token, or sensitive browser storage.

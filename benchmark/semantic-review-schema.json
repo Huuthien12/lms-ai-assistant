@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeepTutor semantic review v1",
+  "type": "object",
+  "required": ["blind_id", "input_record_sha256", "rubric_version", "correctness", "relevance", "clarity", "completeness", "total_8", "rationale_by_criterion", "reference_answer_coverage", "identified_factual_errors", "refusal_classification", "evidence_verification_status", "reviewer_identity", "review_method", "review_status"],
+  "properties": {
+    "blind_id": {"type": "string"},
+    "input_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "rubric_version": {"const": "semantic-review-v1"},
+    "correctness": {"type": ["integer", "null"], "minimum": 0, "maximum": 2},
+    "relevance": {"type": ["integer", "null"], "minimum": 0, "maximum": 2},
+    "clarity": {"type": ["integer", "null"], "minimum": 0, "maximum": 2},
+    "completeness": {"type": ["integer", "null"], "minimum": 0, "maximum": 2},
+    "total_8": {"type": ["integer", "null"], "minimum": 0, "maximum": 8},
+    "rationale_by_criterion": {"type": "object"},
+    "reference_answer_coverage": {"type": ["string", "null"]},
+    "identified_factual_errors": {"type": ["string", "null"]},
+    "refusal_classification": {"type": ["string", "null"], "enum": ["yes", "no", "partial", null]},
+    "evidence_verification_status": {"type": ["string", "null"]},
+    "reviewer_identity": {"enum": ["AI_CODEX", "AI_CHATGPT"]},
+    "review_method": {"type": "string"},
+    "review_status": {"enum": ["COMPLETE", "PENDING", "UNVERIFIABLE"]}
+  }
+}

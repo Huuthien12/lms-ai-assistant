@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="0.452" timestamp="2026-10-30T18:19:07.920965+07:00" hostname="Acer"><testcase classname="tests.ai.test_quiz_semantic_grounding" name="test_exact_source_cloze_and_key_are_accepted_but_remain_private" time="0.008" /><testcase classname="tests.ai.test_quiz_semantic_grounding" name="test_source_id_must_match_the_verified_source_block" time="0.005" /><testcase classname="tests.ai.test_quiz_service" name="test_grounded_internal_and_public_defaults" time="0.004" /><testcase classname="tests.ai.test_quiz_service" name="test_exact_count_and_prompt_contract" time="0.006"><failure message="ValueError: INSUFFICIENT_GROUNDED_CONTEXT">mock_orchestrator = &lt;MagicMock spec='AIOrchestrator' id='2071206188944'&gt;
+
+    @pytest.mark.asyncio
+    async def test_exact_count_and_prompt_contract(mock_orchestrator):
+        service = QuizService(mock_orchestrator)
+        with pytest.raises(ValueError, match="INVALID_QUIZ_SCHEMA"):
+            await service.generate_grounded_quiz(**grounded_input(question_count=2))
+        call = mock_orchestrator.generate.call_args.kwargs
+        assert call["response_format"] == {"type":"json_object"}
+        assert json.loads(call["prompt"])["retrieved_context"] == grounded_input()["retrieved_context"]
+        for instruction in ("exactly 2", "outside knowledge", "valid JSON only", "MCQ only",
+                            "correct_option_id", "grounding_evidence", "evidence_id",
+                            "four distinct options", "Do not invent citations", "LOCKED LITERAL",
+                            "do not generate, infer, summarize, or improve it"):
+            assert instruction in call["system_prompt"]
+        evidence = [f"Verified fact {index} contains answer {index}." for index in range(20)]
+        async def generate_from_candidates(**kwargs):
+            candidates = json.loads(kwargs["prompt"])["quiz_candidates"]
+            questions = [{
+                "question": f"Nội dung nào được nêu trong tài liệu ở ý {index}?",
+                "type": "mcq", "evidence_id": candidate["evidence_id"],
+                "answer_span_id": candidate["answer_span_id"],
+                "options": [{"id": "A", "text": candidate["text"]},
+                            {"id": "B", "text": f"distractor {index}b"},
+                            {"id": "C", "text": f"distractor {index}c"},
+                            {"id": "D", "text": f"distractor {index}d"}],
+                "correct_option_id": "A",
+                "explanation": "Copied from the verified excerpt.",
+            } for index, candidate in enumerate(candidates, 1)]
+            return LLMResult("success", "mock", "mock-model", json.dumps({"questions": questions}), 10.0)
+        mock_orchestrator.generate = AsyncMock(side_effect=generate_from_candidates)
+&gt;       result = await service.generate_grounded_quiz(**grounded_input(
+            question_count=20, retrieved_context="[trusted]\n" + " ".join(evidence)))
+
+tests\ai\test_quiz_service.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;backend.services.ai.quiz_service.QuizService object at 0x000001E23D81D390&gt;
+topic = 'Python', question_count = 20, difficulty = 'medium'
+question_types = ['mcq']
+retrieved_context = '[trusted]\nVerified fact 0 contains answer 0. Verified fact 1 contains answer 1. Verified fact 2 contains answer 2. V...wer 16. Verified fact 17 contains answer 17. Verified fact 18 contains answer 18. Verified fact 19 contains answer 19.'
+source_metadata = [{'source_id': 'trusted'}], client_facing = True
+correlation_id = None, kwargs = {}
+
+    async def generate_grounded_quiz(
+        self, *, topic: str, question_count: int, difficulty: str,
+        question_types: List[str], retrieved_context: str,
+        source_metadata: Any = None, client_facing: bool = True,
+        correlation_id: Optional[str] = None, **kwargs: Any,
+    ) -&gt; Dict[str, Any]:
+        """Generate from caller retrieval only; opt into internal keys explicitly."""
+        source_metadata = self._copy_sources(source_metadata)
+        if not isinstance(retrieved_context, str) or not retrieved_context.strip():
+            raise ValueError("INSUFFICIENT_GROUNDED_CONTEXT")
+        if type(question_count) is not int or not 1 &lt;= question_count &lt;= 20:
+            raise ValueError("INVALID_QUIZ_REQUEST: question_count must be 1..20")
+        if not isinstance(question_types, list) or question_types != ["mcq"]:
+            raise ValueError("INVALID_QUIZ_REQUEST: only ['mcq'] is supported")
+        if not isinstance(topic, str) or not topic.strip():
+            raise ValueError("INVALID_QUIZ_REQUEST: topic must be non-empty")
+        if not isinstance(difficulty, str) or difficulty not in ("easy", "medium", "hard", "mixed"):
+            raise ValueError("INVALID_QUIZ_REQUEST: unsupported difficulty")
+        if type(client_facing) is not bool:
+            raise ValueError("INVALID_QUIZ_REQUEST: client_facing must be boolean")
+    
+        has_source_blocks = source_metadata and "\n[" in "\n" + retrieved_context
+        evidence_snapshot = self._evidence_snapshot(retrieved_context, source_metadata) if has_source_blocks else []
+        if has_source_blocks and not evidence_snapshot:
+            raise ValueError("INSUFFICIENT_GROUNDED_CONTEXT")
+        answer_spans = self._answer_span_snapshot(evidence_snapshot) if evidence_snapshot else []
+        if evidence_snapshot and not answer_spans:
+            raise ValueError("INSUFFICIENT_GROUNDED_CONTEXT")
+        candidates = self._select_question_candidates(answer_spans, question_count) if evidence_snapshot else []
+        if evidence_snapshot and len(candidates) != question_count:
+&gt;           raise ValueError("INSUFFICIENT_GROUNDED_CONTEXT")
+E           ValueError: INSUFFICIENT_GROUNDED_CONTEXT
+
+backend\services\ai\quiz_service.py:630: ValueError</failure></testcase><testcase classname="tests.ai.test_quiz_service" name="test_model_sources_removed_caller_sources_preserved" time="0.004"><failure message="AssertionError: assert 'source_metadata' not in {'question': 'Trong Python, từ khóa nào dùng để rời một hàm?', 'type': 'mcq', 'options': [{'id': 'A', 'text': 'return'...': 'B', 'text': 'break'}, {'id': 'C', 'text': 'continue'}, {'id': 'D', 'text': 'pass'}], 'correct_option_id': 'A', ...}">mock_orchestrator = &lt;MagicMock spec='AIOrchestrator' id='2071204972304'&gt;
+
+    @pytest.mark.asyncio
+    async def test_model_sources_removed_caller_sources_preserved(mock_orchestrator):
+        data = json.loads(mock_orchestrator.generate.return_value.content)
+        data["source_metadata"] = {"url": "invented"}
+        data["questions"][0]["source_metadata"] = {"url": "invented"}
+        data["questions"][0]["options"][0]["is_correct"] = True
+        mock_orchestrator.generate.return_value.content = json.dumps(data)
+        service = QuizService(mock_orchestrator)
+        without_sources = await service.generate_grounded_quiz(**grounded_input(), client_facing=False)
+&gt;       assert "source_metadata" not in without_sources["questions"][0]
+E       AssertionError: assert 'source_metadata' not in {'question': 'Trong Python, từ khóa nào dùng để rời một hàm?', 'type': 'mcq', 'options': [{'id': 'A', 'text': 'return'...': 'B', 'text': 'break'}, {'id': 'C', 'text': 'continue'}, {'id': 'D', 'text': 'pass'}], 'correct_option_id': 'A', ...}
+
+tests\ai\test_quiz_service.py:319: AssertionError</failure></testcase><testcase classname="tests.ai.test_quiz_service" name="test_semantic_rejection_is_distinct_from_provider_failure" time="0.005" /><testcase classname="tests.ai.test_quiz_service" name="test_success_observability_records_safe_stages" time="0.004" /><testcase classname="tests.ai.test_quiz_service" name="test_sources_snapshot_before_provider_and_public_safe[metadata0]" time="0.004"><failure message="TypeError: backend.services.ai.quiz_service.QuizService.generate_grounded_quiz() got multiple values for keyword argument 'source_metadata'">mock_orchestrator = &lt;MagicMock spec='AIOrchestrator' id='2071205945040'&gt;
+metadata = {'source_id': 'trusted', 'nested': {'page': 1}}
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("metadata", [{"source_id": "trusted", "nested": {"page": 1}},
+                                          [{"source_id": "trusted", "nested": {"page": 1}}]])
+    async def test_sources_snapshot_before_provider_and_public_safe(mock_orchestrator, metadata):
+        original = deepcopy(metadata)
+        content = mock_orchestrator.generate.return_value
+        async def generate(**kwargs):
+            source = metadata if isinstance(metadata, dict) else metadata[0]
+            source["nested"]["page"] = 99
+            return content
+        mock_orchestrator.generate.side_effect = generate
+        service = QuizService(mock_orchestrator)
+&gt;       result = await service.generate_grounded_quiz(**grounded_input(), source_metadata=metadata, client_facing=False)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: backend.services.ai.quiz_service.QuizService.generate_grounded_quiz() got multiple values for keyword argument 'source_metadata'
+
+tests\ai\test_quiz_service.py:516: TypeError</failure></testcase><testcase classname="tests.ai.test_quiz_service" name="test_sources_snapshot_before_provider_and_public_safe[metadata1]" time="0.004"><failure message="TypeError: backend.services.ai.quiz_service.QuizService.generate_grounded_quiz() got multiple values for keyword argument 'source_metadata'">mock_orchestrator = &lt;MagicMock spec='AIOrchestrator' id='2071205824976'&gt;
+metadata = [{'source_id': 'trusted', 'nested': {'page': 1}}]
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("metadata", [{"source_id": "trusted", "nested": {"page": 1}},
+                                          [{"source_id": "trusted", "nested": {"page": 1}}]])
+    async def test_sources_snapshot_before_provider_and_public_safe(mock_orchestrator, metadata):
+        original = deepcopy(metadata)
+        content = mock_orchestrator.generate.return_value
+        async def generate(**kwargs):
+            source = metadata if isinstance(metadata, dict) else metadata[0]
+            source["nested"]["page"] = 99
+            return content
+        mock_orchestrator.generate.side_effect = generate
+        service = QuizService(mock_orchestrator)
+&gt;       result = await service.generate_grounded_quiz(**grounded_input(), source_metadata=metadata, client_facing=False)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: backend.services.ai.quiz_service.QuizService.generate_grounded_quiz() got multiple values for keyword argument 'source_metadata'
+
+tests\ai\test_quiz_service.py:516: TypeError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,6 @@
+model,total,success,success_rate_pct,quality_passed,quality_rate_all_pct,quality_rate_success_pct,avg_latency_success_ms,median_latency_success_ms,latency_samples,avg_total_tokens_success,avg_prompt_tokens_success,avg_completion_tokens_success,token_usage_samples,errors
+Qwen2.5 3B (Ollama),10,10,100,10,100,100,11231.3,11508,10,1616.3,1528.2,88.1,10,
+Llama3.2 3B (Ollama),10,10,100,0,0,0,17977.9,14906,10,1625.2,1432.2,193,10,
+Gemini 3.5 Flash Lite,10,10,100,8,80,80,6190.4,6093.5,10,1619.6,1549,70.6,10,
+Groq Qwen3.8 27B,10,10,100,10,100,100,1212.6,1148.5,10,1598.1,1466.8,131.3,10,
+Liquid LFM 2.6B,10,4,40,2,20,50,4378.75,4476.5,4,2250.75,1526.25,724.5,4,EMPTY_RESPONSE: 6

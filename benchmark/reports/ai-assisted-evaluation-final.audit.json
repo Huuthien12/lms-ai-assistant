@@ -1,0 +1,8 @@
+{
+  "a_sha256": "8ad68ad4d683549bbad0a83f6d43c79ba1ad4feb7ee39d675e0de57b95392ff3",
+  "b_sha256": "1c60a655a99f76d2fadc8f62088e6426cf031862d89709bba221d11e12ec7b01",
+  "manifest_hash": "c487cdac009ae9ef879e54914a1ffca9cf518ce2331090f22b1984df963af7e6",
+  "locked_by": "AI_CODEX coordinator",
+  "paired_count": 32,
+  "rag_minus_no_rag_mean": -1.0
+}

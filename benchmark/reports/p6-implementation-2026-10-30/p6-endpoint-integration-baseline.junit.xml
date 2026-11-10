@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="28" time="5.554" timestamp="2026-10-30T21:00:00.109360+07:00" hostname="Acer"><testcase classname="tests.test_verified_learning_integration" name="test_question_citations_use_only_the_question_source_id" time="0.001" /><testcase classname="tests.test_verified_learning_integration" name="test_chat_quiz_grade_evidence_progress_and_explanation_vertical_flow" time="0.293" /><testcase classname="tests.test_verified_learning_integration" name="test_post_quiz_review_flashcards_uses_server_wrong_answers_and_is_idempotent" time="0.186" /><testcase classname="tests.test_verified_learning_integration" name="test_three_question_review_is_mapped_by_question_id" time="0.123" /><testcase classname="tests.test_verified_learning_integration" name="test_review_can_request_only_unavailable_question_without_reordering" time="0.123" /><testcase classname="tests.test_verified_learning_integration" name="test_review_provider_failure_is_not_reported_as_publication_failure" time="0.169" /><testcase classname="tests.test_verified_learning_integration" name="test_flashcard_content_persists_and_review_evidence_is_idempotent" time="0.162"><failure message="KeyError: 'flashcards'">learning = (&lt;starlette.testclient.TestClient object at 0x000001132D749790&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000001132D3A7F10&gt;, &lt;MagicMock id='1181877085712'&gt;)
+
+    def test_flashcard_content_persists_and_review_evidence_is_idempotent(learning):
+        client,store,state,orch,_,_=learning
+        created=client.post("/learning/courses/INT1339/flashcards",headers=headers(),json=generation()).json()
+&gt;       card=created["flashcards"][0]
+             ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flashcards'
+
+tests\test_verified_learning_integration.py:177: KeyError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_course_b_cannot_generate_course_a_material[quiz]" time="0.117" /><testcase classname="tests.test_verified_learning_integration" name="test_course_b_cannot_generate_course_a_material[flashcard]" time="0.108" /><testcase classname="tests.test_verified_learning_integration" name="test_course_b_cannot_generate_course_a_material[chat]" time="0.099" /><testcase classname="tests.test_verified_learning_integration" name="test_foreign_attempt_owner_is_denied_before_grade_or_mutation" time="0.138" /><testcase classname="tests.test_verified_learning_integration" name="test_client_identity_key_score_and_context_claims_are_rejected" time="0.088" /><testcase classname="tests.test_verified_learning_integration" name="test_generation_can_select_only_an_active_chapter[quizzes]" time="0.167" /><testcase classname="tests.test_verified_learning_integration" name="test_generation_can_select_only_an_active_chapter[flashcards]" time="0.113"><failure message="assert 502 == 200&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000001132D8F9A90&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000001132D677C90&gt;, &lt;MagicMock id='1181879835728'&gt;)
+path = 'flashcards'
+
+    @pytest.mark.parametrize("path",["quizzes","flashcards"])
+    def test_generation_can_select_only_an_active_chapter(learning,path):
+        client,_,state,orch,pub,adapter=learning
+        active=client.get("/learning/courses/INT1339/documents",headers=headers()).json()["publications"][0]
+        adapter.retrieve.reset_mock()
+        body={**generation(),"scope_mode":"chapter","chapter_id":active["document_id"]}
+        response=client.post("/learning/courses/INT1339/"+path,headers=headers(),json=body)
+&gt;       assert response.status_code==200
+E       assert 502 == 200
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:232: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_exact_saved_flashcard_duplicate_is_not_persisted_again" time="0.091"><failure message="assert (502 == 200)&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000001132D96B850&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000001132D91F190&gt;, &lt;MagicMock id='1181879930768'&gt;)
+
+    def test_exact_saved_flashcard_duplicate_is_not_persisted_again(learning):
+        client,_,state,_,_,_=learning
+        first=client.post("/learning/courses/INT1339/flashcards",headers=headers(),json=generation())
+&gt;       assert first.status_code==200 and len(state["cards"])==1
+E       assert (502 == 200)
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:245: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_malformed_provider_output_creates_no_trusted_artifact" time="0.098" /><testcase classname="tests.test_verified_learning_integration" name="test_grounding_rejection_is_422_with_safe_counts_and_no_persistence" time="0.091" /><testcase classname="tests.test_verified_learning_integration" name="test_provider_timeout_returns_504_without_persistence" time="0.092" /><testcase classname="tests.test_verified_learning_integration" name="test_provider_rate_limit_returns_429_without_retry_or_persistence" time="0.213" /><testcase classname="tests.test_verified_learning_integration" name="test_retrieval_timeout_returns_504_before_provider_or_persistence" time="0.094" /><testcase classname="tests.test_verified_learning_integration" name="test_flashcard_sql_failure_rolls_back_and_stops_loading" time="0.087"><failure message="assert 502 == 503&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000001132D85F790&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000001132D909A90&gt;, &lt;MagicMock id='1181881764624'&gt;)
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x000001132D85FAD0&gt;
+
+    def test_flashcard_sql_failure_rolls_back_and_stops_loading(learning,caplog):
+        client,store,state,orch,_,_=learning
+        caplog.set_level(logging.INFO,logger="uvicorn.error")
+        store.evidence.register_flashcards=MagicMock(side_effect=ValueError("persistence_failure"))
+        response=client.post("/learning/courses/INT1339/flashcards",headers=headers(),json=generation())
+&gt;       assert response.status_code==503
+E       assert 502 == 503
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:339: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_success_observability_reaches_persistence_without_private_content" time="0.103" /><testcase classname="tests.test_verified_learning_integration" name="test_quiz_persistence_failure_is_sanitized_and_observable" time="0.097" /><testcase classname="tests.test_verified_learning_integration" name="test_artifact_persistence_failure_is_sanitized_and_observable" time="0.099" /><testcase classname="tests.test_verified_learning_integration" name="test_learning_update_delete_never_sends_old_context_to_provider[quizzes]" time="0.151" /><testcase classname="tests.test_verified_learning_integration" name="test_learning_update_delete_never_sends_old_context_to_provider[flashcards]" time="0.177"><failure message="AssertionError: INVALID_FLASHCARD_SCHEMA&#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000001132DC5B490&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000001132DC89B50&gt;, &lt;MagicMock id='1181876122448'&gt;)
+path = 'flashcards'
+
+    @pytest.mark.parametrize("path",["quizzes","flashcards"])
+    def test_learning_update_delete_never_sends_old_context_to_provider(learning,path):
+        client,store,_,orch,pub,_=learning
+        scope=next(iter(pub.ledger.snapshot().records.values()))
+        from deeptutor_integration.contracts import AuthorizedCourseScope
+        authorized=AuthorizedCourseScope(scope.moodle_course_id,scope.course_id,scope.kb_id,"owner",scope.source_namespace)
+        pub.publish(authorized,document(
+            "NEW_VERSION_ONLY establishes the sole active verified context for this test."))
+        orch.generate.reset_mock()
+        response=client.post("/learning/courses/INT1339/"+path,headers=headers(),json=generation())
+&gt;       assert response.status_code==200, response.json().get("detail",{}).get("code")
+E       AssertionError: INVALID_FLASHCARD_SCHEMA
+E       assert 502 == 200
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:410: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_owner_history_and_progress_are_never_taken_from_client" time="0.117" /><testcase classname="tests.test_verified_learning_integration" name="test_lecturer_sync_requires_actual_capability_before_discovery" time="0.086" /></testsuite></testsuites>

@@ -98,6 +98,7 @@ def assert_public(value):
 async def test_generate_persist_submit_evidence_mastery_and_review(selected, score):
     state, provider, gen, quizzes, evidence, workflow = composition()
     public = await gen.generate_quiz(SCOPE, context(), topic="topic", question_count=1, difficulty="easy")
+    assert provider.generate.await_args.kwargs["temperature"] == 0
     assert_public(public)
     qid = public["questions"][0]["question_id"]
     persisted = quizzes.quiz(public["quiz_id"])

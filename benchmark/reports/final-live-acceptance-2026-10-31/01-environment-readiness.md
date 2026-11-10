@@ -25,3 +25,13 @@ The local Moodle container is loopback-bound and its login page is reachable. Bo
 Ollama `qwen2.5:3b` is installed and one approved synthetic availability request returned exactly `OK`, within the 60-second limit. No Groq, fallback, private content, or model-persisted application artifact was used.
 
 Cleanup completed: only the verified acceptance FastAPI and Streamlit processes were stopped; ports 8001 and 8502 were released; `codex_final_acceptance_20261031_a249d036f0ed` was dropped only after master-session identity checks; and the uniquely named acceptance upload/log directories were removed. No runtime directory existed, and no unrelated database, Moodle resource, process, or worktree was changed.
+
+## Resumed live run — superseding evidence
+
+The exact approved database was recreated only after the same identity check. Direct loopback startup and restart passed with isolated upload/runtime paths. Real current-user DPAPI helper use authenticated Student A and Lecturer L to local Moodle; both are enrolled in `INT1339`, and Lecturer L passed live `moodle/course:manageactivities` evidence for Moodle course ID 2. Lecturer L synchronized only existing synthetic resource 8 (`final-demo-md.md`), which was ACTIVE for Student A before and after restart. The Python child-process quick-login loader still failed closed as `DemoSecretUnavailable` although the helper itself succeeds; no personal token was injected into server configuration as a workaround.
+
+Cleanup after the resumed run passed: only acceptance FastAPI/Streamlit workers, launchers, and their console hosts were stopped; ports 8001/8502 were free; the exact named acceptance database was dropped after a master-session identity check; and only the named runtime/upload paths were removed. Sanitized local acceptance logs remain untracked for operator evidence and are not release candidates.
+
+## Final cleanup verification — 2026-11-01
+
+The acceptance ports `8001` and `8502` had no listening TCP endpoints. The isolated Chrome profile was absent from the desktop inventory; operator Chrome windows were neither read nor changed. A read-only `master` catalog check found the exact acceptance database still present (and distinct from `LMS_DeepTutor`), so it was dropped only after repeat prefix, identity, and production-database existence checks. The verified acceptance-only runtime tree, including its browser profile and uploads, was then removed. Acceptance logs remain untracked and preserved locally.

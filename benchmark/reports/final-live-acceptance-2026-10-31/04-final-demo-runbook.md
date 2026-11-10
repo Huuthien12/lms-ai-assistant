@@ -11,3 +11,11 @@
 9. Stop only the FastAPI/Streamlit processes started for this demo. Preserve sanitized logs, restore/clean only the approved isolated database, and record the outcome.
 
 Troubleshooting: Moodle/auth failure requires a valid approved personal token and enrollment; unavailable provider requires operator configuration correction; inactive source must be re-published through an authorized workflow; occupied ports must be identified before retry because the launcher deliberately kills nothing. A schema error or DB target ambiguity is a stop condition, not a reason to point at production.
+
+## 2026-10-31 execution note
+
+This run completed direct isolated startup, real authenticated course/source checks, one grounded Tutor request, authorization-denial check, and restart persistence check. `qwen2.5:3b` timed out for a three-question Quiz and then produced a semantically invalid one-question Quiz; retain the evidence-first rejection rather than changing validators. Do not use the remaining provider budget for unrelated retries. Browser UI steps require a separately controllable browser profile.
+
+## Final acceptance note
+
+The separately controlled browser profile later verified login, course/document display, cited Tutor output, safe Quiz failure UX, Flashcards/Progress empty states, and logout. The option-A prompt experiment was regression-tested but failed to make the live model preserve the locked answer span. Keep it isolated and do not present it as a production-ready Quiz remedy.

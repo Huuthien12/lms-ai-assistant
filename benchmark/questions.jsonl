@@ -1,0 +1,3 @@
+{"question_id":"int1339-q01","question":"Đệ quy là gì?","reference_answer":"Một khái niệm được định nghĩa đệ quy khi trong định nghĩa của nó có sử dụng chính khái niệm đó."}
+{"question_id":"int1339-q02","question":"Một định nghĩa đệ quy gồm những thành phần nào?","reference_answer":"Gồm thành phần dừng không chứa khái niệm đang định nghĩa và thành phần đệ quy có chứa khái niệm đang định nghĩa."}
+{"question_id":"int1339-q03","question":"Hãy trình bày định nghĩa đệ quy của giai thừa.","reference_answer":"Giai thừa của 1 bằng 1. Với n lớn hơn 1, giai thừa của n bằng n nhân với giai thừa của n-1."}

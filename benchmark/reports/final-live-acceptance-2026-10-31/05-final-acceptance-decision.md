@@ -17,3 +17,13 @@
 | Production deployment | NOT REQUESTED | Separate explicit approval required |
 
 **Decision: CONDITIONAL GO for an operator-reviewed isolated demo; NO-GO for production deployment and FINAL LIVE ACCEPTANCE: PASS.** The remaining blocker is Moodle administration/user service authorization, required to create the approved synthetic accounts/course/documents and complete the real learning journey without bypassing normal access control.
+
+## Superseding decision — resumed approved run
+
+**FINAL LIVE ACCEPTANCE: PARTIAL.** The new live evidence passes real Student/Lecturer Moodle authentication and course permissions, source synchronization/ACTIVE publication, cited Tutor response, student-vs-lecturer denial, isolated SQL startup, and restart persistence. The mandatory Quiz-dependent chain is not accepted: one request timed out and one was safely rejected for invalid grounding, leaving no partial data. Browser/logout acceptance is pending because separate browser automation is unavailable. Production deployment remains **NO-GO**.
+
+Cleanup is complete and verified. No source release, merge, deployment, or publication action was taken from this partial live-acceptance result.
+
+## Final superseding decision — 2026-11-01
+
+**FINAL LIVE ACCEPTANCE: PARTIAL / NO-GO for production.** The actual isolated browser workflow now passes authentication, course/document visibility, cited Tutor output, public-safe Quiz failure display, empty Flashcard/Progress states, and logout. The two-model, bounded-requests Quiz generation path still cannot produce a semantically valid evidence-first question; the server correctly persisted nothing. Therefore the mandatory Quiz → grading → explanation → wrong-answer Flashcards → ratings → mastery → recommendation chain was not executed and cannot be accepted. Cleanup was rechecked and completed: named database removed, ports released, and only acceptance-created runtime/browser/upload paths removed.

@@ -22,6 +22,16 @@ def test_quick_login_reads_only_a_configured_dpapi_blob(monkeypatch, tmp_path):
     assert quick.load_account_token(account) == "token-not-rendered"
 
 
+def test_quick_login_loader_uses_only_builtin_windows_powershell_modules(monkeypatch):
+    monkeypatch.setenv("SystemRoot", r"C:\Windows")
+    monkeypatch.setenv("ProgramFiles", r"C:\Program Files")
+    environment=quick._loader_environment()
+    assert environment["PSModulePath"].split(quick.os.pathsep) == [
+        r"C:\Program Files\WindowsPowerShell\Modules",
+        r"C:\Windows\System32\WindowsPowerShell\v1.0\Modules",
+    ]
+
+
 def test_quick_login_missing_secret_fails_closed(monkeypatch, tmp_path):
     monkeypatch.setenv("DEMO_QUICK_LOGIN_ENABLED", "true")
     monkeypatch.setenv("DEMO_DPAPI_SECRET_DIR", str(tmp_path))

@@ -41,6 +41,19 @@ def configured_accounts() -> list[DemoAccount]:
     return accounts
 
 
+def _loader_environment() -> dict[str, str]:
+    """Keep Windows PowerShell on its built-in security module path."""
+    environment=os.environ.copy()
+    system_root=environment.get("SystemRoot") or environment.get("SYSTEMROOT")
+    program_files=environment.get("ProgramFiles") or environment.get("PROGRAMFILES")
+    if system_root and program_files:
+        environment["PSModulePath"]=os.pathsep.join((
+            os.path.join(program_files,"WindowsPowerShell","Modules"),
+            os.path.join(system_root,"System32","WindowsPowerShell","v1.0","Modules"),
+        ))
+    return environment
+
+
 def load_account_token(account: DemoAccount) -> str:
     """Read a current-Windows-user DPAPI blob without logging or exposing its value."""
     default_root=os.getenv("LOCALAPPDATA")
@@ -57,7 +70,8 @@ def load_account_token(account: DemoAccount) -> str:
         raise DemoSecretUnavailable()
     try:
         result=subprocess.run([powershell,"-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",str(helper),"-SecretPath",str(path)],
-                              capture_output=True,text=True,timeout=3,check=False)
+                              capture_output=True,text=True,timeout=3,check=False,
+                              env=_loader_environment())
     except (OSError,subprocess.SubprocessError):
         raise DemoSecretUnavailable() from None
     token=result.stdout.strip() if result.returncode==0 else ""

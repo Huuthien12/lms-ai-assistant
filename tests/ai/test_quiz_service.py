@@ -268,6 +268,7 @@ async def test_exact_count_and_prompt_contract(mock_orchestrator):
     for instruction in ("exactly 2", "outside knowledge", "valid JSON only", "MCQ only",
                         "correct_option_id", "grounding_evidence", "evidence_id",
                         "four distinct options", "Do not invent citations", "LOCKED LITERAL",
+                        "put the locked literal in option A",
                         "do not generate, infer, summarize, or improve it"):
         assert instruction in call["system_prompt"]
     evidence = (

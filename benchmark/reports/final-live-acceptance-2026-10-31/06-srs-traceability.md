@@ -15,3 +15,11 @@
 | NFR-06–NFR-12 | Graceful failure, consistency, privacy, auditability, bounded AI use | AI services and validated routes | Provider/grounding/error tests | No live provider | PASS automated; operational validation PENDING APPROVAL |
 
 No requirement identifier has been invented: IDs are taken from `docs/srs/01-system-overview.md` and `docs/srs/09-business-rules.md`. “PASS automated” is intentionally not a live acceptance claim.
+
+## Resumed live evidence delta
+
+BR-03/BR-05 and BR-29–BR-33 now have live Student A/Lecturer L identity, current INT1339 authorization, and lecturer-only sync denial evidence. FR-16/FR-17 has a live cited local-Ollama Tutor pass. FR-18/FR-19 remains not accepted live because the Quiz provider timeout and semantic `answer_span_mismatch` were fail-closed with no persisted artifact. FR-20–FR-24 remain pending live because their valid-Quiz prerequisite was not met. BR-34/BR-36 has live restart persistence and no-partial-write evidence. Browser/logout evidence remains pending.
+
+## Final browser traceability delta
+
+Browser evidence now passes Student A login/logout, active-document visibility, course visibility, and cited Tutor presentation. The browser also displays public-safe Quiz failure and correctly preserves empty Flashcard/Progress views when no learning evidence exists. FR-18/FR-19 remain live **PARTIAL**; FR-20–FR-24 remain **NOT EXECUTED**, because both approved local models failed strict answer-span preservation and no Quiz definition was committed.

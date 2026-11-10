@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="2.997" timestamp="2026-10-30T17:45:50.606164+07:00" hostname="Acer"><testcase classname="tests.test_verified_learning_integration" name="test_three_question_review_is_mapped_by_question_id" time="0.223"><failure message="AssertionError: INVALID_QUIZ_SCHEMA&#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000002BD47154AD0&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000002BD46EE5210&gt;, &lt;MagicMock id='3011963075792'&gt;)
+
+    def test_three_question_review_is_mapped_by_question_id(learning):
+        client,_,_,orch,_,_=learning
+        response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),
+                             json={**generation(),"count":3})
+&gt;       assert response.status_code==200, response.json().get("detail",{}).get("code")
+E       AssertionError: INVALID_QUIZ_SCHEMA
+E       assert 502 == 200
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:119: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_review_can_request_only_unavailable_question_without_reordering" time="0.096"><failure message="AssertionError: INVALID_QUIZ_SCHEMA&#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000002BD4725C790&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000002BD471AD310&gt;, &lt;MagicMock id='3011942330384'&gt;)
+
+    def test_review_can_request_only_unavailable_question_without_reordering(learning):
+        client,_,_,_,_,_=learning
+        response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),
+                             json={**generation(),"count":3})
+&gt;       assert response.status_code==200, response.json().get("detail",{}).get("code")
+E       AssertionError: INVALID_QUIZ_SCHEMA
+E       assert 502 == 200
+E        +  where 502 = &lt;Response [502 Bad Gateway]&gt;.status_code
+
+tests\test_verified_learning_integration.py:136: AssertionError</failure></testcase><testcase classname="tests.test_verified_learning_integration" name="test_learning_update_delete_never_sends_old_context_to_provider[quizzes]" time="0.191"><failure message="AssertionError: QUIZ_GROUNDING_FAILED&#10;assert 422 == 200&#10; +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code">learning = (&lt;starlette.testclient.TestClient object at 0x000002BD472CFFD0&gt;, &lt;verified_learning_repository.VerifiedLearningReposit...egration.verified_publication.VerifiedPublicationService object at 0x000002BD4722F6D0&gt;, &lt;MagicMock id='3011966603664'&gt;)
+path = 'quizzes'
+
+    @pytest.mark.parametrize("path",["quizzes","flashcards"])
+    def test_learning_update_delete_never_sends_old_context_to_provider(learning,path):
+        client,store,_,orch,pub,_=learning
+        scope=next(iter(pub.ledger.snapshot().records.values()))
+        from deeptutor_integration.contracts import AuthorizedCourseScope
+        authorized=AuthorizedCourseScope(scope.moodle_course_id,scope.course_id,scope.kb_id,"owner",scope.source_namespace)
+        pub.publish(authorized,document("NEW_VERSION_ONLY "*40))
+        orch.generate.reset_mock()
+        response=client.post("/learning/courses/INT1339/"+path,headers=headers(),json=generation())
+&gt;       assert response.status_code==200, response.json().get("detail",{}).get("code")
+E       AssertionError: QUIZ_GROUNDING_FAILED
+E       assert 422 == 200
+E        +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code
+
+tests\test_verified_learning_integration.py:396: AssertionError</failure></testcase></testsuite></testsuites>
