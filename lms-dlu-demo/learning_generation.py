@@ -7,12 +7,23 @@ or provider payload is exposed to the integration caller.
 import uuid
 import time
 import asyncio
+import re
 
 from backend.services.ai.learning_context import LearningScope, VerifiedLearningContext
 from backend.services.ai.quiz_service import record_generation_stage, record_quiz_stage, schema_log_fields
 from backend.services.ai.quiz_service import QuizService
 from quiz_lifecycle import QuizDefinitionRequest
 from learning_evidence import FlashcardRegistration
+
+
+def named_method(topic):
+    """Identify an explicitly named Python method in a learner's topic."""
+    if not topic:
+        return None
+    quoted = re.search(r"`([A-Za-z_]\w*)(?:\([^)]*\))?`",topic)
+    named = re.search(r"\b(?:phương thức|method)\s+([A-Za-z_]\w*)\b",topic,re.IGNORECASE)
+    match = quoted or named
+    return match.group(1) if match else None
 
 
 class LearningGenerationService:
@@ -43,13 +54,16 @@ class LearningGenerationService:
         expected="INVALID_QUIZ_SCHEMA" if kind=="quiz" else "INVALID_FLASHCARD_SCHEMA"
         diagnostics=getattr(error,"diagnostics",{})
         return (str(error).split(":",1)[0] == expected and remaining > 0
+                and not diagnostics.get("generation_attempts_exhausted")
                 and not diagnostics.get("grounding_failure_reason"))
 
     async def _generate_with_schema_retry(self, kind, generate, correlation_id,
                                           timeout_seconds, kwargs):
         started=time.monotonic()
         try:
-            return await generate(**kwargs)
+            return await asyncio.wait_for(generate(**kwargs),timeout_seconds)
+        except asyncio.TimeoutError:
+            raise ValueError("LEARNING_GENERATION_TIMEOUT") from None
         except ValueError as error:
             code=str(error).split(":",1)[0]
             elapsed=time.monotonic()-started
@@ -61,7 +75,11 @@ class LearningGenerationService:
             kwargs={**kwargs,"timeout_seconds":remaining}
             retry_started=time.monotonic()
             try:
-                result=await generate(**kwargs)
+                result=await asyncio.wait_for(generate(**kwargs),remaining)
+            except asyncio.TimeoutError:
+                record_generation_stage(kind,correlation_id,"schema_retry","failed",
+                                        (time.monotonic()-retry_started)*1000,attempt=2)
+                raise ValueError("LEARNING_GENERATION_TIMEOUT") from None
             except Exception:
                 record_generation_stage(kind,correlation_id,"schema_retry","failed",
                                         (time.monotonic()-retry_started)*1000,attempt=2)
@@ -74,7 +92,7 @@ class LearningGenerationService:
                             *, topic: str, question_count: int, difficulty: str,
                             correlation_id: str | None = None, timeout_seconds: float | None = None,
                             deadline: float | None = None, temperature: float = 0,
-                            max_tokens: int = 2048):
+                            max_tokens: int = 2048, require_topic_match: bool = True):
         await self._context(scope, context)
         correlation_id = correlation_id or uuid.uuid4().hex
         try:
@@ -86,6 +104,7 @@ class LearningGenerationService:
                 source_metadata=context.source_metadata(), client_facing=False,
                 correlation_id=correlation_id,
                 temperature=temperature,max_tokens=max_tokens,
+                **({} if require_topic_match else {"require_topic_match":False}),
                 **({"timeout_seconds":timeout_seconds} if timeout_seconds is not None else {}),
             ))
         except Exception:
@@ -125,7 +144,7 @@ class LearningGenerationService:
                                  review_question: dict[str,str] | None = None,
                                  correlation_id: str | None = None, timeout_seconds: float | None = None,
                                  deadline: float | None = None, temperature: float = 0.1,
-                                 max_tokens: int = 1536):
+                                 max_tokens: int = 1536, explicit_topic: str | None = None):
         correlation_id=correlation_id or uuid.uuid4().hex
         await self._context(scope, context)
         internal = await self._generate_with_schema_retry(
@@ -138,6 +157,13 @@ class LearningGenerationService:
             **({"timeout_seconds":timeout_seconds} if timeout_seconds is not None else {}),
         ))
         existing_pairs=existing_pairs or set()
+        method=named_method(explicit_topic)
+        if method and any(not re.search(
+                rf"(?<!\w){re.escape(method)}(?!\w)",
+                card["front_text"]+" "+card["back_text"],re.IGNORECASE)
+                for card in internal["flashcards"]):
+            record_generation_stage("flashcard",correlation_id,"persistence","not_reached",0)
+            raise ValueError("INVALID_FLASHCARD_SCHEMA: requested method missing from card")
         unique=[]; seen=set(existing_pairs)
         for card in internal["flashcards"]:
             pair=(" ".join(card["front_text"].casefold().split()),

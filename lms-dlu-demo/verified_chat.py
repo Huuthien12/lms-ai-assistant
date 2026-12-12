@@ -11,12 +11,13 @@ from deeptutor_integration.errors import DeepTutorError
 logger = logging.getLogger(__name__)
 
 
-async def verified_chat(publications, access, question, course_id, kb_name, chat):
+async def verified_chat(publications, access, question, course_id, kb_name, chat, document_id=None):
     started=time.monotonic()
     if not callable(getattr(access,"scope",None)):
         raise HTTPException(503,detail={"code":"authorization_not_configured","message":"Authorization is not configured."})
     scope=await run_in_threadpool(access.scope,course_id,kb_name)
-    lease=publications.context(scope,question)
+    lease=(publications.context(scope,question) if document_id is None
+           else publications.context(scope,question,document_id=document_id))
     try:
         context=await run_in_threadpool(lease.__enter__)
     except DeepTutorError as error:

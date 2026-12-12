@@ -1,0 +1,6 @@
+docling==2.158.0
+pymupdf==2.2
+pytesseract==0.3.13
+torch==2.15.0
+rapidocr==3.10.1
+onnxruntime==1.32.0

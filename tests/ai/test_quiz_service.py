@@ -3,7 +3,7 @@ import json
 import logging
 from copy import deepcopy
 from unittest.mock import AsyncMock, MagicMock
-from backend.services.ai.quiz_service import QuizService
+from backend.services.ai.quiz_service import OutputSchemaError, QuizService, schema_log_fields
 from backend.services.ai.orchestrator import AIOrchestrator
 from backend.services.ai.provider_base import LLMResult
 
@@ -13,14 +13,29 @@ def quiz_events(caplog):
     return [json.loads(record.getMessage()[len(prefix):]) for record in caplog.records
             if record.getMessage().startswith(prefix)]
 
+
+def test_question_quality_diagnostic_logs_only_safe_reason_code():
+    fields = schema_log_fields(OutputSchemaError(
+        "invalid", category="question_quality", field="question",
+        diagnostics={"quality_failure_reason": "meta_question", "raw_question": "private text"},
+    ))
+    assert fields["quality_failure_reason"] == "meta_question"
+    assert "raw_question" not in fields
+
 @pytest.fixture
 def mock_orchestrator():
     orch = MagicMock(spec=AIOrchestrator)
     valid_quiz_json = json.dumps({
         "questions": [
             {
-                "question": "Trong Python, từ khóa nào dùng để rời một hàm?",
+                "question": "Phát biểu nào mô tả cách Python trả quyền điều khiển từ một hàm?",
                 "type": "mcq",
+                "correct_answer": "Python uses return to leave a function",
+                "distractors": [
+                    "Python uses break to leave a function.",
+                    "Python uses continue to leave a function.",
+                    "Python uses pass to leave a function.",
+                ],
                 "options": [
                     {"id": "A", "text": "return"},
                     {"id": "B", "text": "break"},
@@ -35,13 +50,58 @@ def mock_orchestrator():
             }
         ]
     })
-    orch.generate = AsyncMock(return_value=LLMResult(
+    initial_content=valid_quiz_json
+    result=LLMResult(
         status="success",
         provider="mock",
         model="mock-model",
         content=valid_quiz_json,
         latency_ms=10.0
-    ))
+    )
+    async def respond(**kwargs):
+        current=orch.generate.return_value
+        if "Independently review each proposed quiz item" in kwargs.get("system_prompt",""):
+            payload=json.loads(kwargs["prompt"]); items=payload.get("items",[])
+            return LLMResult("success","mock","mock",json.dumps({"reviews":[{
+                "topic_relevant":True,"correct_answer_supported":True,
+                "exactly_one_correct":True,"explanation_supported":True,
+                "distractors":[{"incorrect":True,"unambiguous":True,
+                    "not_equivalent_to_answer":True,"same_type":True} for _ in item.get("distractors",[])]
+            } for item in items]}),10)
+        try: payload=json.loads(kwargs.get("prompt",""))
+        except (TypeError,ValueError): payload={}
+        if "question_candidates" in payload and current.content==initial_content:
+            generated_questions=[]
+            for index,candidate in enumerate(payload["question_candidates"],1):
+                answer=candidate["locked_answer_phrase"]; kind=candidate.get("answer_type")
+                if kind=="statement":
+                    distractors=["Python uses break to leave a function.",
+                        "Python uses continue to leave a function.",
+                        "Python uses pass to leave a function."]
+                elif kind=="api_method":
+                    receiver=answer.partition(".")[0]
+                    distractors=[f"{receiver}.append()",f"{receiver}.remove()",f"{receiver}.clear()"]
+                    distractors=[item for item in distractors if item.casefold()!=answer.casefold()][:3]
+                    while len(distractors)<3: distractors.append(f"{receiver}.reverse()")
+                elif kind=="literal":
+                    distractors=["17","19","23"]
+                    distractors=[item for item in distractors if item!=answer][:3]
+                    while len(distractors)<3: distractors.append(str(int(answer)+len(distractors)+1))
+                elif kind=="term":
+                    distractors=[item for item in ("continue","break","pass","return")
+                                 if item.casefold()!=answer.casefold()][:3]
+                elif kind=="definition_value":
+                    distractors=["stores ordered values","stores unique items","maps keys to values"]
+                else:
+                    distractors=["an unrelated programming concept","a database table","a network protocol"]
+                generated_questions.append({"question":f"Phát biểu nào mô tả chính xác một khái niệm về Python ({index})?",
+                    "correct_answer":answer,"distractors":distractors,
+                    "explanation":candidate["verified_evidence"]})
+            generated={"questions":generated_questions}
+            return LLMResult("success","mock","mock",json.dumps(generated),10)
+        return current
+    orch.generate = AsyncMock(side_effect=respond)
+    orch.generate.return_value=result
     return orch
 
 @pytest.mark.asyncio
@@ -170,7 +230,10 @@ async def test_empty_question_text(mock_orchestrator):
 def grounded_input(**overrides):
     request = dict(topic="Python", question_count=1, difficulty="medium",
                    question_types=["mcq"],
-                   retrieved_context="[trusted]\nPython uses return to leave a function.",
+                   retrieved_context=("[trusted]\nPython uses return to leave a function. "
+                                      "Python uses break to exit a loop. "
+                                      "Python uses continue to advance to the next iteration. "
+                                      "Python uses pass for an empty statement."),
                    source_metadata=[{"source_id": "trusted"}])
     request.update(overrides)
     return request
@@ -180,7 +243,11 @@ def grounded_input(**overrides):
 async def test_grounded_internal_and_public_defaults(mock_orchestrator):
     service = QuizService(mock_orchestrator)
     internal = await service.generate_grounded_quiz(**grounded_input(), client_facing=False)
-    assert internal["questions"][0]["correct_option_id"] == "A"
+    question=internal["questions"][0]
+    generated=question["options"][ord(question["correct_option_id"])-65]["text"]
+    prompt=json.loads(mock_orchestrator.generate.call_args_list[0].kwargs["prompt"])
+    assert generated==prompt["question_candidates"][0]["locked_answer_phrase"]
+    assert question["correct_option_id"] in {"A","B","C","D"}
     assert internal["questions"][0]["explanation"]
     public = await service.generate_grounded_quiz(**grounded_input())
     assert set(public["questions"][0]) == {"question", "type", "options"}
@@ -193,7 +260,7 @@ async def test_legacy_prompt_is_non_grounded_and_public_safe(mock_orchestrator):
     service.generate_grounded_quiz = AsyncMock(side_effect=AssertionError("must not delegate"))
     result = await service.generate_quiz("Tạo quiz Python")
     service.generate_grounded_quiz.assert_not_called()
-    call = mock_orchestrator.generate.call_args.kwargs
+    call = mock_orchestrator.generate.call_args_list[0].kwargs
     payload = json.loads(call["prompt"])
     assert payload["legacy_prompt"] == "Tạo quiz Python"
     assert "retrieved_context" not in payload
@@ -258,56 +325,45 @@ async def test_unsupported_question_types(mock_orchestrator, types):
 
 
 @pytest.mark.asyncio
-async def test_exact_count_and_prompt_contract(mock_orchestrator):
+async def test_exact_count_and_structured_item_contract(mock_orchestrator):
     service = QuizService(mock_orchestrator)
-    with pytest.raises(ValueError, match="INVALID_QUIZ_SCHEMA"):
-        await service.generate_grounded_quiz(**grounded_input(question_count=2))
-    call = mock_orchestrator.generate.call_args.kwargs
-    assert call["response_format"] == {"type":"json_object"}
-    assert json.loads(call["prompt"])["retrieved_context"] == grounded_input()["retrieved_context"]
-    for instruction in ("exactly 2", "outside knowledge", "valid JSON only", "MCQ only",
-                        "correct_option_id", "grounding_evidence", "evidence_id",
-                        "four distinct options", "Do not invent citations", "LOCKED LITERAL",
-                        "put the locked literal in option A",
-                        "do not generate, infer, summarize, or improve it"):
+    result=await service.generate_grounded_quiz(**grounded_input(question_count=2),client_facing=False)
+    call = mock_orchestrator.generate.call_args_list[0].kwargs
+    schema=call["response_format"]["schema"]
+    assert call["response_format"]["type"] == "json_schema"
+    assert schema["properties"]["questions"]["minItems"] == 2
+    assert schema["properties"]["questions"]["maxItems"] == 2
+    assert schema["properties"]["questions"]["items"]["required"] == [
+        "question","correct_answer","distractors","explanation"]
+    payload=json.loads(call["prompt"])
+    assert len(payload["question_candidates"])==2
+    assert payload["question_candidates"][0]["verified_evidence"] in grounded_input()["retrieved_context"]
+    assert len(payload["verified_topic_units"])>=2
+    for instruction in ("exactly 2", "locked answer", "exactly three", "same semantic type",
+                        "exactly one correct", "Vietnamese", "outside facts"):
         assert instruction in call["system_prompt"]
-    evidence = (
-        "ALPHA BRAVO CHARLIE DELTA ECHO FOXTROT GOLF HOTEL INDIA JULIET "
-        "KILO LIMA MIKE NOVEMBER OSCAR PAPA QUEBEC ROMEO SIERRA TANGO."
-    )
-    async def generate_from_candidates(**kwargs):
-        candidates = json.loads(kwargs["prompt"])["quiz_candidates"]
-        questions = [{
-            "question": f"Nội dung nào được nêu trong tài liệu ở ý {index}?",
-            "type": "mcq", "evidence_id": candidate["evidence_id"],
-            "answer_span_id": candidate["answer_span_id"],
-            "options": [{"id": "A", "text": candidate["text"]},
-                        {"id": "B", "text": f"distractor {index}b"},
-                        {"id": "C", "text": f"distractor {index}c"},
-                        {"id": "D", "text": f"distractor {index}d"}],
-            "correct_option_id": "A",
-            "explanation": "Copied from the verified excerpt.",
-        } for index, candidate in enumerate(candidates, 1)]
-        return LLMResult("success", "mock", "mock-model", json.dumps({"questions": questions}), 10.0)
-    mock_orchestrator.generate = AsyncMock(side_effect=generate_from_candidates)
-    result = await service.generate_grounded_quiz(**grounded_input(
-        question_count=20, retrieved_context="[trusted]\n" + evidence))
-    assert len(result["questions"]) == 20
+    assert len(result["questions"])==2
+    assert mock_orchestrator.generate.await_count==2
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("mutation", [
-    {"options": [{"id": "A", "text": "Only option"}]},
-    {"options": [{"id": "A", "text": "First"}, {"id": " A ", "text": "Second"}]},
-    {"options": [{"id": "A", "text": "   "}, {"id": "B", "text": "Second"}]},
-    {"correct_option_id": "C"}, {"correct_option_id": []},
-    {"question": "   "}, {"type": "tf"}, {"explanation": ""},
+    {"question": "   "}, {"question": None}, {"question": []},
 ])
 async def test_grounded_business_validation(mock_orchestrator, mutation):
     data = json.loads(mock_orchestrator.generate.return_value.content)
     data["questions"][0].update(mutation)
     mock_orchestrator.generate.return_value.content = json.dumps(data)
     with pytest.raises(ValueError, match="INVALID_QUIZ_SCHEMA"):
+        await QuizService(mock_orchestrator).generate_grounded_quiz(**grounded_input())
+
+
+@pytest.mark.asyncio
+async def test_grounded_generation_rejects_prompt_placeholder_as_a_question(mock_orchestrator):
+    mock_orchestrator.generate.return_value.content=json.dumps({
+        "questions":[{"question":"Câu hỏi tiếng Việt? Từ khóa nào dùng để rời hàm?"}]
+    })
+    with pytest.raises(ValueError,match="INVALID_QUIZ_SCHEMA"):
         await QuizService(mock_orchestrator).generate_grounded_quiz(**grounded_input())
 
 
@@ -410,32 +466,18 @@ async def test_provider_failure_observability_is_correlated_and_sanitized(
 
 
 @pytest.mark.asyncio
-async def test_semantic_rejection_is_distinct_from_provider_failure(
+async def test_provider_correct_answer_must_match_server_locked_evidence(
     mock_orchestrator, caplog,
 ):
     caplog.set_level(logging.INFO, logger="uvicorn.error")
     data = json.loads(mock_orchestrator.generate.return_value.content)
-    data["questions"][0]["evidence_id"] = "unsupported-evidence"
+    data["questions"][0]["correct_answer"] = "invented answer"
     mock_orchestrator.generate.return_value.content = json.dumps(data)
 
-    with pytest.raises(ValueError, match="^INVALID_QUIZ_SCHEMA: unsupported grounding$"):
+    with pytest.raises(ValueError,match="answer is not the locked evidence span"):
         await QuizService(mock_orchestrator).generate_grounded_quiz(
-            **grounded_input(), correlation_id="feedface")
-
-    events = quiz_events(caplog)
-    assert ("provider", "passed") in {
-        (event["stage"], event["result"]) for event in events}
-    assert ("structural_validation", "partial") in {
-        (event["stage"], event["result"]) for event in events}
-    assert ("semantic_validation", "rejected") in {
-        (event["stage"], event["result"]) for event in events}
-    semantic = next(event for event in events
-                    if event["stage"] == "semantic_validation" and event["result"] == "rejected")
-    assert semantic["grounding_failure_reason"] == "evidence_id_not_in_snapshot"
-    assert semantic["source_id_valid"] is False
-    assert semantic["requested_count"] == 1 and semantic["validated_count"] == 0
-    assert "unsupported-evidence" not in caplog.text
-    mock_orchestrator.generate.assert_awaited_once()
+            **grounded_input(), correlation_id="feedface",client_facing=False)
+    assert "invented answer" not in caplog.text
 
 
 @pytest.mark.asyncio
@@ -454,19 +496,29 @@ async def test_success_observability_records_safe_stages(mock_orchestrator, capl
     assert not any(private in caplog.text for private in (
         grounded_input()["retrieved_context"], "correct_option_id",
         "grounding_evidence", "programming language"))
-    mock_orchestrator.generate.assert_awaited_once()
+    assert mock_orchestrator.generate.await_count==2
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("variant", ["What is Python?", "  what   IS\npython? "])
 async def test_duplicate_questions_rejected(mock_orchestrator, variant):
-    question = json.loads(mock_orchestrator.generate.return_value.content)["questions"][0]
-    question["question"] = "What is Python?"
-    mock_orchestrator.generate.return_value.content = json.dumps({"questions": [question, {**question, "question": variant}]})
+    request=grounded_input(question_count=2)
+    evidence=QuizService._evidence_snapshot(request["retrieved_context"],request["source_metadata"])
+    spans=QuizService._answer_span_snapshot(evidence,include_phrases=False)
+    candidates=QuizService._select_question_candidates(
+        [span for span in spans if span["span_kind"]=="statement"],2,
+        topic=request["topic"],evidence_snapshot=evidence)
+    items=[{"question":"What is Python?","correct_answer":candidate["text"],
+        "distractors":["Python uses break to leave a function.",
+            "Python uses continue to leave a function.","Python uses pass to leave a function."],
+        "explanation":next(item["evidence"] for item in evidence
+                           if item["evidence_id"]==candidate["evidence_id"])}
+        for candidate in candidates]
+    mock_orchestrator.generate.return_value.content=json.dumps({"questions":items})
     with pytest.raises(ValueError, match="^INVALID_QUIZ_SCHEMA") as error:
-        await QuizService(mock_orchestrator).generate_grounded_quiz(**grounded_input(question_count=2))
+        await QuizService(mock_orchestrator).generate_grounded_quiz(**request)
     assert variant not in str(error.value)
-    mock_orchestrator.generate.assert_awaited_once()
+    assert mock_orchestrator.generate.await_count==2
 
 
 @pytest.mark.asyncio
@@ -476,7 +528,8 @@ async def test_duplicate_option_text_rejected(mock_orchestrator, variant):
     data["questions"][0]["options"] = [{"id": "A", "text": "First option"}, {"id": "B", "text": variant}]
     mock_orchestrator.generate.return_value.content = json.dumps(data)
     with pytest.raises(ValueError, match="^INVALID_QUIZ_SCHEMA"):
-        await QuizService(mock_orchestrator).generate_grounded_quiz(**grounded_input())
+        QuizService.validate_and_parse_quiz(data,question_count=1,
+            source_metadata=grounded_input()["source_metadata"])
 
 
 @pytest.mark.asyncio
@@ -513,6 +566,14 @@ async def test_sources_snapshot_before_provider_and_public_safe(mock_orchestrato
     original = deepcopy(metadata)
     content = mock_orchestrator.generate.return_value
     async def generate(**kwargs):
+        if "Independently review each proposed quiz item" in kwargs.get("system_prompt",""):
+            payload=json.loads(kwargs["prompt"])
+            return LLMResult("success","mock","mock",json.dumps({"reviews":[{
+                "topic_relevant":True,"correct_answer_supported":True,
+                "exactly_one_correct":True,"explanation_supported":True,
+                "distractors":[{"incorrect":True,"unambiguous":True,
+                    "not_equivalent_to_answer":True,"same_type":True} for _ in item["distractors"]]
+            } for item in payload["items"]]}),10)
         source = metadata if isinstance(metadata, dict) else metadata[0]
         source["nested"]["page"] = 99
         return content

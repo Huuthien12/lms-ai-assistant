@@ -52,6 +52,31 @@ class VerifiedLearningRepository:
     def put(self, kind, identifier, scope, payload):
         self.put_many(kind,[(identifier,payload)],scope)
 
+    def create_study_plan(self, scope, plan):
+        """Reuse an active plan even if two requests planned concurrently."""
+        with self.connect() as conn:
+            try:
+                cursor=conn.cursor()
+                row=cursor.execute(
+                    "SELECT TOP (1) payload_json FROM dbo.VerifiedLearningArtifacts WITH (UPDLOCK,HOLDLOCK) "
+                    "WHERE artifact_type='study_plan' AND owner_ref=? AND course_id=? "
+                    "ORDER BY created_at DESC,artifact_id DESC",
+                    scope.owner_ref,scope.course_key).fetchone()
+                current=json.loads(row[0]) if row else None
+                if current and current.get("status")=="active":
+                    conn.commit()
+                    return current
+                cursor.execute(
+                    "INSERT INTO dbo.VerifiedLearningArtifacts "
+                    "(artifact_type,artifact_id,owner_ref,course_id,payload_json) VALUES (?,?,?,?,?)",
+                    "study_plan",plan["plan_id"],scope.owner_ref,scope.course_key,
+                    json.dumps(plan,ensure_ascii=False,allow_nan=False))
+                conn.commit()
+                return plan
+            except Exception:
+                conn.rollback()
+                raise ValueError("persistence_failure") from None
+
     def put_many(self, kind, items, scope):
         encoded=[(identifier,json.dumps(payload,ensure_ascii=False,allow_nan=False))
                  for identifier,payload in items]

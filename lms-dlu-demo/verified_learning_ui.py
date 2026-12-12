@@ -285,13 +285,30 @@ def render_flashcard_workspace(client, all_cards):
 
 def render_verified_learning(base_url):
     inject_theme(st)
+    st.markdown("<header class='dlu-brand-banner'><strong>DeepTutor</strong><span>Trợ lý học tập tích hợp Moodle · Ứng dụng minh họa, không phải LMS chính thức</span></header>", unsafe_allow_html=True)
     session=st.session_state.get("verified_session")
     if session is None:
-        st.markdown("<div class='login-shell'><div class='login-brand'>✦ <span>DeepTutor</span></div><p>HỌC TẬP ĐƯỢC XÁC MINH</p><h1>Đăng nhập để tiếp tục học</h1><span>Quyền truy cập học phần được Moodle xác minh cho từng phiên.</span></div>",unsafe_allow_html=True)
+        login_column, guide_column = st.columns([1, 1], gap="large")
+        with guide_column:
+            st.markdown("<aside class='dlu-guide'><h2>Hướng dẫn sử dụng</h2><p>Đăng nhập bằng token Moodle cá nhân hoặc tài khoản demo đã cấu hình.</p><p>Sau khi đăng nhập, chọn học phần để xem tài liệu, hỏi AI Tutor và ôn tập.</p><p>Không nhập mật khẩu LMS vào ô token. DeepTutor là ứng dụng minh họa phục vụ đồ án.</p></aside>", unsafe_allow_html=True)
+        with login_column:
+            render_login(base_url)
+        render_demo_footer()
+        return
+
+    render_authenticated_learning(base_url, session)
+
+
+def render_demo_footer():
+    st.markdown("<footer class='dlu-demo-footer'><strong>DeepTutor</strong><br>Ứng dụng minh họa tích hợp Moodle phục vụ đồ án.</footer>", unsafe_allow_html=True)
+
+
+def render_login(base_url):
+        st.markdown("<div class='login-shell'><div class='login-brand'><span>DeepTutor</span></div><p>Ứng dụng minh họa tích hợp Moodle</p><h1>Đăng nhập để tiếp tục học</h1><span>Truy cập tài liệu, hỏi AI Tutor và ôn tập trong học phần được Moodle xác minh.</span></div>",unsafe_allow_html=True)
         accounts=configured_accounts()
         with st.expander("Đăng nhập nhanh — Tài khoản demo"):
             if not accounts:
-                st.caption("Chưa cấu hình cho deployment này.")
+                st.info("Chưa có tài khoản demo được cấu hình trên máy này. Bạn có thể đăng nhập bằng token Moodle cá nhân.")
             else:
                 labels={account.key:account.label for account in accounts}
                 selected=st.selectbox("Tài khoản demo",list(labels),format_func=labels.get,key="demo_account")
@@ -322,10 +339,14 @@ def render_verified_learning(base_url):
                 st.session_state.login_error=error.status_code
         with st.form("verified_login"):
             st.text_input("Token Moodle cá nhân",type="password",key="moodle_login_token")
+            st.caption("Token chỉ được dùng để xác minh phiên học tập của bạn.")
             st.form_submit_button("Đăng nhập",on_click=login,type="primary",use_container_width=True)
         if st.session_state.get("login_error"): show_error(BackendRequestError(st.session_state.login_error))
         return
-    st.sidebar.markdown("<div class='sidebar-brand'><span>✦</span><div><strong>DeepTutor</strong><small>Không gian học tập</small></div></div>",unsafe_allow_html=True)
+
+
+def render_authenticated_learning(base_url, session):
+    st.sidebar.markdown("<div class='sidebar-brand'><div><strong>DeepTutor</strong><small>Không gian học tập</small></div></div>",unsafe_allow_html=True)
     st.sidebar.caption("Phiên Moodle đã xác minh")
     st.sidebar.button("Đăng xuất",key="sidebar_logout",on_click=clear_verified_session)
     normalize_verified_tab(st.session_state)
@@ -344,6 +365,7 @@ def render_verified_learning(base_url):
     st.sidebar.caption("Khóa học được cấp quyền")
     course=st.sidebar.selectbox("Khóa học của tôi",allowed,format_func=labels.get,key="verified_course",
                                 on_change=synchronize_verified_course,args=(allowed,))
+    st.markdown(f"<div class='dlu-breadcrumb'>DeepTutor &rsaquo; Học phần của tôi &rsaquo; <strong>{escape(labels[course])}</strong></div>", unsafe_allow_html=True)
     render_verified_topbar(st, labels[course])
     render_verified_dashboard(st,courses,course,lambda choice: select_verified_course(choice,allowed))
     scope=(identity["owner_ref"],course)
@@ -355,16 +377,19 @@ def render_verified_learning(base_url):
     overview,documents,chat,quiz,cards,progress=st.tabs(["Tổng quan","Tài liệu","AI Tutor","Quiz","Flashcards","Progress"])
     active_publications=[]
     with overview:
+        st.markdown("<div class='dlu-section-strip'>Tổng quan học phần</div>", unsafe_allow_html=True)
         render_learning_tab_header(st, "Tổng quan", "Chỉ hiển thị dữ liệu khóa học đã được Moodle xác minh.", "Đọc dữ liệu")
         try:
             course_overview=client.request("GET",prefix+"/overview")
-            st.metric("Tài liệu ACTIVE", course_overview["active_publication_count"])
+            st.metric("Tài liệu đã sẵn sàng", course_overview["active_publication_count"], help="Tài liệu đã được xác minh và có thể dùng để học.")
             if course_overview.get("can_manage_documents"):
                 st.info("Bạn có quyền quản lý publication của học phần này. Các thao tác đồng bộ nằm trong tab Tài liệu.")
             else:
                 st.caption("Tiến độ cá nhân và gợi ý học tập được hiển thị trong tab Progress.")
         except BackendRequestError as error: show_error(error)
     with documents:
+        st.markdown("<div class='dlu-section-strip'>Học liệu từ Moodle</div>", unsafe_allow_html=True)
+        render_learning_tab_header(st, "Tài liệu", "Xem học liệu đã xác minh và trạng thái đồng bộ của học phần.")
         try:
             with st.spinner("Đang tải publication ACTIVE..."):
                 data=client.request("GET",prefix+"/documents")
@@ -401,10 +426,13 @@ def render_verified_learning(base_url):
                 render_verified_empty_state(st, "Chưa có tài liệu", "Chưa có publication ACTIVE được phép truy cập.")
         except BackendRequestError as error: show_error(error)
     with chat:
+        st.markdown("<div class='dlu-section-strip'>Trao đổi với AI Tutor</div>", unsafe_allow_html=True)
         render_learning_tab_header(st, "AI Tutor", "Hỏi về tài liệu ACTIVE và nhận câu trả lời có nguồn.", "Có trích dẫn")
         if "work_messages" not in st.session_state:
             try: st.session_state.work_messages=session_messages(client.request("GET",prefix+"/history").get("history",[]))
             except BackendRequestError as error: show_error(error); st.session_state.work_messages=[]
+        if not st.session_state.work_messages:
+            st.info("Bắt đầu bằng một câu hỏi về nội dung trong tài liệu của học phần.")
         for message in st.session_state.work_messages:
             with st.chat_message(message["role"]):
                 if message.get("error"): st.error(message["content"])
@@ -413,7 +441,8 @@ def render_verified_learning(base_url):
                 render_citations(st,message.get("sources",[]))
         if question:=st.chat_input("Hỏi AI Tutor về khóa học"):
             try:
-                response=client.request("POST",prefix+"/chat",{"question":question})
+                with st.spinner("AI Tutor đang tìm câu trả lời trong tài liệu..."):
+                    response=client.request("POST",prefix+"/chat",{"question":question})
                 st.session_state.work_messages.extend(session_messages([{"question":question,"response":response}]))
                 st.rerun()
             except BackendRequestError as error: show_error(error)
@@ -421,6 +450,7 @@ def render_verified_learning(base_url):
             try: client.request("DELETE",prefix+"/history"); st.session_state.work_messages=[]; st.rerun()
             except BackendRequestError as error: show_error(error)
     with quiz:
+        st.markdown("<div class='dlu-section-strip'>Bài kiểm tra</div>", unsafe_allow_html=True)
         render_learning_tab_header(st, "Quiz", "Tạo câu hỏi từ tài liệu ACTIVE, nộp bài và xem phản hồi sau chấm điểm.", "Từ tài liệu ACTIVE")
         scope_mode,chapter_id,topic=scope_control("quiz",active_publications)
         count=count_control("Số câu hỏi","quiz_count")
@@ -440,9 +470,10 @@ def render_verified_learning(base_url):
                 total_questions=len(material["questions"])
                 for number,question in enumerate(material["questions"],1):
                     labels={o["id"]:display_quiz_text(o["text"]) for o in question["options"]}
-                    st.caption(f"Câu {number}/{total_questions}")
-                    selected=st.radio(display_quiz_text(question["question"]),list(labels),index=None,format_func=labels.get,
-                                      key="quiz_answer_"+material["quiz_id"]+question["question_id"])
+                    with st.container(border=True):
+                        st.caption(f"Câu {number}/{total_questions}")
+                        selected=st.radio(display_quiz_text(question["question"]),list(labels),index=None,format_func=labels.get,
+                                          key="quiz_answer_"+material["quiz_id"]+question["question_id"])
                     answers.append({"question_id":question["question_id"],"selected_option_id":selected})
                 if st.form_submit_button("Nộp bài"):
                     try:
@@ -508,6 +539,7 @@ def render_verified_learning(base_url):
                         if titles:
                             st.caption("Tài liệu: " + "; ".join(titles))
     with cards:
+        st.markdown("<div class='dlu-section-strip'>Thẻ ôn tập</div>", unsafe_allow_html=True)
         render_learning_tab_header(st, "Flashcards", "Tạo và ôn thẻ có căn cứ từ tài liệu được cấp quyền.", "Ôn tập có ghi nhận")
         scope_mode,chapter_id,topic=scope_control("cards",active_publications)
         count=count_control("Số thẻ cần tạo","card_count")
@@ -526,6 +558,7 @@ def render_verified_learning(base_url):
             render_flashcard_workspace(client,all_cards)
         except BackendRequestError as error: show_error(error)
     with progress:
+        st.markdown("<div class='dlu-section-strip'>Tiến độ học tập</div>", unsafe_allow_html=True)
         try:
             result=client.request("GET",prefix+"/progress")
             render_learning_tab_header(st, "Tiến độ", "Thành thạo và gợi ý được tính từ Quiz và lượt ôn đã ghi nhận.")

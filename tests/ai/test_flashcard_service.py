@@ -131,11 +131,18 @@ async def test_grounded_generation_prompt_and_exact_count(mock_orchestrator):
         "trusted_retrieved_context": grounded_input()["retrieved_context"],
     }
     for instruction in ("exactly 1", "only the supplied trusted", "do not use outside knowledge",
+                        "natural Vietnamese", "standalone learner-facing question ending in a question mark",
+                        "back_text must answer that question directly", "function names", "do not repeat one concept",
                         "Do not invent citations", "valid JSON only", "front_text", "back_text",
                         "topic", "difficulty", "do not output source_metadata"):
         assert instruction in call["system_prompt"]
     assert call["temperature"] == 0
-    assert call["response_format"] == {"type":"json_object"}
+    schema=call["response_format"]["schema"]
+    assert call["response_format"]["type"] == "json_schema"
+    assert schema["properties"]["flashcards"]["minItems"] == 1
+    assert schema["properties"]["flashcards"]["maxItems"] == 1
+    assert schema["properties"]["flashcards"]["items"]["required"] == [
+        "front_text","back_text","topic","difficulty"]
     mock_orchestrator.generate.assert_awaited_once()
 
 

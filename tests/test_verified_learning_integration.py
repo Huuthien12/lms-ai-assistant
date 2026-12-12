@@ -1,5 +1,8 @@
 import sys
 import logging
+import asyncio
+import httpx
+from hashlib import sha256
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parents[1]/"lms-dlu-demo"))
 from copy import deepcopy
@@ -21,6 +24,7 @@ from course_query_auth import create_moodle_query_authorizer
 from deeptutor_integration.service import DeepTutorService
 from deeptutor_integration.errors import DeepTutorError
 from deeptutor_integration.contracts import AuthorizedCourseScope
+from deeptutor_integration.contracts import SourceDocument
 from deeptutor_integration.auth_contracts import CourseAction
 from test_verified_chat_integration import runtime, document
 from verified_learning_fakes import LearningConnection
@@ -42,8 +46,18 @@ def flashcard_events(caplog):
 def learning(runtime):
     _,pub,scope,adapter,_,_=runtime
     pub.publish(scope,document(
-        "Verified Python lessons cover syntax variables functions classes modules. "
-        + "trusted full lecture context "*30))
+        "Python is a versatile programming language used to build software. "
+        "Variables store values while a program executes instructions. "
+        "Functions package reusable instructions into named blocks. "
+        "Python variables store values while a program executes instructions. "
+        "Python functions package reusable instructions into named blocks. "
+        "Python classes define custom types that group related data and behavior. "
+        "Classes define custom types that group related data and behavior. "
+        "Modules organize code so separate programs can reuse components. "
+        "Conditional branches choose operations by evaluating boolean expressions. "
+        "Loops repeat instructions while a condition remains true. "
+        "A function call transfers control to the named reusable block. "
+        "A module can contain functions and classes for an application."))
     state={"definitions":{},"attempts":{},"answers":{},"cards":{},"reviews":{},"events":[],"mastery":{},"bindings":{}}
     connect=lambda:LearningConnection(state)
     evidence=LearningEvidenceRepository(connect)
@@ -54,19 +68,52 @@ def learning(runtime):
     orch=MagicMock()
     async def generate(**kwargs):
         system=kwargs["system_prompt"]
-        if "MCQ" in system:
-            payload=json.loads(kwargs["prompt"]); count=payload["question_count"]
+        if "Independently review each proposed quiz item" in system:
+            payload=json.loads(kwargs["prompt"])
+            questions=payload.get("items",[])
+            content=json.dumps({"reviews":[{
+                "topic_relevant":True,"correct_answer_supported":True,
+                "exactly_one_correct":True,"explanation_supported":True,
+                "distractors":[{"incorrect":True,"unambiguous":True,
+                    "not_equivalent_to_answer":True,"same_type":True} for _ in range(3)]
+            } for _ in questions]})
+        elif "grounded Vietnamese multiple-choice" in system:
+            payload=json.loads(kwargs["prompt"])
+            if "original_request" in payload:
+                payload=payload["original_request"]
+            candidates=payload["question_candidates"]
             questions=[]
-            for i,candidate in enumerate(payload["quiz_candidates"][:count]):
-                answer=candidate["text"]
+            for candidate in candidates:
+                answer=candidate["locked_answer_phrase"]
+                if candidate["answer_type"]=="term" and answer=="while":
+                    questions.append({"question":"Từ khóa nào lặp khi điều kiện còn đúng?",
+                        "correct_answer":answer,"distractors":["break","continue","return"],
+                        "explanation":"Vòng lặp tiếp tục chừng nào điều kiện vẫn đúng."})
+                    continue
+                lower_answer=answer.casefold()
+                requested_topic=str(payload.get("topic") or "")
+                subject=("biến trong Python" if "variable" in lower_answer else
+                         "hàm trong Python" if "function" in lower_answer else
+                         "lớp trong Python" if "class" in lower_answer else
+                         f"chủ đề {requested_topic}" if requested_topic.casefold()!="python" else
+                         "mô tả về Python")
                 questions.append({
-                    "question":f"Nội dung nào được nêu trong tài liệu đã xác minh ở ý {i + 1}?","type":"mcq",
-                    "options":[{"id":"A","text":answer},{"id":"B","text":f"distractor {i}b"},
-                               {"id":"C","text":f"distractor {i}c"},{"id":"D","text":f"distractor {i}d"}],
-                    "correct_option_id":"A","explanation":"Copied from verified context.",
-                    "evidence_id":candidate["evidence_id"],"answer_span_id":candidate["answer_span_id"]})
+                    "question":f"Phát biểu nào mô tả {subject}?",
+                    "correct_answer":answer,
+                    "distractors":[
+                        "Python is a database server used only to store tables.",
+                        "Python is a hardware device for executing machine instructions.",
+                        "Python is an image editor for designing illustrations.",
+                    ],
+                    "explanation":"Học liệu xác định phát biểu đúng về Python.",
+                })
+            content=json.dumps({"questions":questions},ensure_ascii=False)
+        elif "question stems" in system:
+            payload=json.loads(kwargs["prompt"])
+            questions=[{"question":f"Phát biểu nào mô tả nội dung thứ {i + 1} trong học liệu?"}
+                       for i,_candidate in enumerate(payload["question_candidates"])]
             content=json.dumps({"questions":questions})
-        elif "flashcards" in system:
+        elif "flashcard" in system.casefold():
             request=json.loads(kwargs["prompt"]); count=request["count"]
             review=request.get("review_question")
             cards=([{"front_text":review["question"],"back_text":review["explanation"],"topic":"model topic","difficulty":"medium"}]
@@ -75,7 +122,7 @@ def learning(runtime):
             content=json.dumps({"flashcards":cards})
         elif "already-known grading result" in system:
             content=json.dumps({"explanation":"Python is a language.","key_concept":"Programming"})
-        else: content="Grounded answer"
+        else: content="Python is a versatile programming language used to build software. [Nguồn 1]"
         return LLMResult("success","fake","fake",content,0)
     orch.generate=AsyncMock(side_effect=generate)
     app=FastAPI(); app.include_router(create_identity_router(auth)); app.include_router(create_verified_learning_router(auth,pub,store,orch,GroundedChatService(orch),RecommendationService(orch)))
@@ -84,6 +131,132 @@ def learning(runtime):
 
 def headers(user="A"): return {"Authorization":"Bearer "+user}
 def generation(): return {"question":"Explain Python","topic":"Python","count":1,"difficulty":"easy"}
+
+
+def test_targeted_flashcard_cannot_store_an_unrelated_answer_under_named_method(learning):
+    client,_,state,orch,_,_=learning
+    orch.generate.side_effect=None
+    orch.generate.return_value=LLMResult("success","fake","fake",json.dumps({"flashcards":[{
+        "front_text":"List có thể chứa các kiểu dữ liệu khác nhau không?",
+        "back_text":"List trong Python có thể chứa nhiều kiểu dữ liệu.",
+        "topic":"Phương thức append của list","difficulty":"easy",
+    }]}),0)
+    result=client.post("/learning/courses/INT1339/flashcards",headers=headers(),
+                       json={**generation(),"topic":"Phương thức append của list"})
+    assert result.status_code==502,result.text
+    assert result.json()["detail"]["code"]=="INVALID_FLASHCARD_SCHEMA"
+    assert not state["cards"] and not state["bindings"]
+
+
+def test_agent_profile_and_plan_are_course_authorized_and_persisted(learning):
+    client,store,state,_,_,_=learning
+    profile=client.get("/learning/courses/INT1339/agent/profile",headers=headers("A"))
+    assert profile.status_code==200,profile.text
+    assert profile.json()["course_id"]=="INT1339"
+    assert "owner_ref" not in profile.json()
+    assert profile.json()["overall_mastery_status"]=="unknown"
+
+    plan=client.post("/learning/courses/INT1339/agent/plan",headers=headers("A"))
+    assert plan.status_code==200,plan.text
+    payload=plan.json()
+    assert payload["cold_start"] is True
+    assert payload["tasks"] and all(task["task_type"]=="introductory_material" for task in payload["tasks"])
+    assert "owner_ref" not in payload
+    assert ("study_plan",payload["plan_id"]) in state["bindings"]
+    stored_owner,stored_course,_=state["bindings"][("study_plan",payload["plan_id"])]
+    assert stored_owner and stored_course=="INT1339"
+    current=client.get("/learning/courses/INT1339/agent/plan",headers=headers("A"))
+    assert current.status_code==200 and current.json()["plan"]["plan_id"]==payload["plan_id"]
+
+    foreign=client.get("/learning/courses/INT1339/agent/profile",headers=headers("B"))
+    assert foreign.status_code==403
+
+
+def test_agent_builds_distinct_scoped_profiles_and_plans_for_two_enrolled_students(learning,monkeypatch):
+    client,_,state,_,_,_=learning
+    monkeypatch.setattr("personalized_learning.assess_question",
+        lambda course, topic, question, sources: ("reliable", "synthetic_review", question["question_id"]))
+    def moodle_for_two_students(_url,**kwargs):
+        token=kwargs["data"]["wstoken"]
+        uid=1 if token=="A" else 2
+        if kwargs["data"]["wsfunction"]=="core_webservice_get_site_info":
+            return httpx.Response(200,json={"userid":uid,"siteurl":"https://moodle.test",
+                "functions":[{"name":"core_enrol_get_users_courses"}]})
+        return httpx.Response(200,json=[{"id":9,"shortname":"INT1339"}])
+    monkeypatch.setattr("deeptutor_integration.moodle_trust.requests.post",moodle_for_two_students)
+    owner_ids={token:sha256(("https://moodle.test\0"+str(uid)).encode()).hexdigest()
+               for token,uid in (("A",1),("B",2))}
+    question={"question_id":"q-while","question":"When does while repeat?","type":"mcq",
+        "options":[{"id":"correct","text":"while the condition is true"},
+                   {"id":"wrong","text":"only once"}],"correct_option_id":"correct",
+        "source_metadata":[{"source_id":"source-while"}]}
+    context=json.dumps({"sources":[{"source_id":"source-while","document_id":"1",
+        "title":"Python.pdf","page":7}]})
+    for token,owner in owner_ids.items():
+        quiz_id="quiz-"+token
+        for index in range(5):
+            quiz_id=f"quiz-{token}-{index}"
+            qid=f"q-{index}"
+            state["definitions"][quiz_id]=("INT1339","Python","easy",
+                json.dumps([{**question,"question_id":qid}]),context,None)
+            attempt_id=f"{token}-attempt-{index}"
+            state["attempts"][attempt_id]={"id":attempt_id,"quiz_id":quiz_id,"student_id":owner,
+                "course_id":"INT1339","status":"SUBMITTED","started_at":None,
+                "submitted_at":f"2026-12-12T09:0{index}:00"}
+            correct=token=="B" or index>=3
+            state["answers"][(attempt_id,qid)]=("correct" if correct else "wrong",correct)
+
+    profiles={token:client.get("/learning/courses/INT1339/agent/profile",
+        headers=headers(token)).json() for token in ("A","B")}
+    assert profiles["A"]["weak_topics"][0]["topic"]=="Python"
+    assert profiles["A"]["topic_mastery"][0]["mastery_score"]==40.0
+    assert profiles["B"]["weak_topics"]==[]
+    assert profiles["B"]["topic_mastery"][0]["mastery_score"]==100.0
+
+    plans={token:client.post("/learning/courses/INT1339/agent/plan",
+        headers=headers(token)).json() for token in ("A","B")}
+    assert {task["task_type"] for task in plans["A"]["tasks"]}=={
+        "review_material","targeted_quiz","generate_flashcard"}
+    assert all(task["topic_id"]==profiles["A"]["weak_topics"][0]["topic_id"] for task in plans["A"]["tasks"])
+    assert {task["task_type"] for task in plans["B"]["tasks"]}=={"introductory_material"}
+    assert state["bindings"][("study_plan",plans["A"]["plan_id"])][0]==owner_ids["A"]
+    assert state["bindings"][("study_plan",plans["B"]["plan_id"])][0]==owner_ids["B"]
+
+    evaluate_a=f"/learning/courses/INT1339/agent/plans/{plans['A']['plan_id']}/evaluate"
+    assert client.post(evaluate_a,headers=headers("B")).status_code==403
+    review_task=next(task for task in plans["A"]["tasks"] if task["task_type"]=="review_material")
+    review_path=evaluate_a.removesuffix("/evaluate")+f"/tasks/{review_task['task_id']}/reviewed"
+    checked=client.post(review_path,headers=headers("A"))
+    assert checked.status_code==200,checked.text
+    assert next(task for task in checked.json()["tasks"] if task["task_id"]==review_task["task_id"])["status"]=="completed"
+    practice=client.post("/learning/courses/INT1339/quizzes",headers=headers("A"),json=generation())
+    assert practice.status_code==200,practice.text
+    quiz=practice.json()
+    attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers("A")).json()
+    result=client.post(f"/learning/attempts/{attempt['attempt_id']}/submit",headers=headers("A"),
+                       json=submitted_answers(quiz,state,correct=True))
+    assert result.status_code==200,result.text
+
+    adjusted=client.post(evaluate_a,headers=headers("A"))
+    assert adjusted.status_code==200,adjusted.text
+    tasks={task["task_type"]:task["status"] for task in adjusted.json()["tasks"]}
+    assert tasks["targeted_quiz"]=="completed"
+    assert tasks["generate_flashcard"]=="superseded"
+    assert tasks["introductory_material"]=="pending"
+    assert adjusted.json()["weak_topics"]==[]
+    assert json.loads(state["bindings"][("study_plan",plans["A"]["plan_id"])][2])["weak_topics"]==[]
+
+
+def submitted_answers(quiz,state,*,correct):
+    """Build client answers from public options; answer keys stay repository-owned."""
+    internal=json.loads(state["definitions"][quiz["quiz_id"]][3])
+    answers=[]
+    for public,private in zip(quiz["questions"],internal):
+        correct_id=private["correct_option_id"]
+        selected=correct_id if correct else next(
+            option["id"] for option in public["options"] if option["id"]!=correct_id)
+        answers.append({"question_id":public["question_id"],"selected_option_id":selected})
+    return {"answers":answers}
 
 
 def test_question_citations_use_only_the_question_source_id():
@@ -125,16 +298,63 @@ def test_chat_quiz_grade_evidence_progress_and_explanation_vertical_flow(learnin
     question_id=quiz["questions"][0]["question_id"]
     spoof=client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":question_id,"selected_option_id":"B","correct_option_id":"B"}]})
     assert spoof.status_code==422
-    score=client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":question_id,"selected_option_id":"B"}]}).json()
+    score=client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]}).json()
     assert score["score_percent"]==0 and score["correct_count"]==0
     orch.generate.assert_not_awaited()
+
+
+def test_chat_retrieves_only_selected_active_publication(learning):
+    client,_,_,orch,pub,adapter=learning
+    scope=AuthorizedCourseScope(9,"INT1339","int1339-python","owner","https://moodle.test")
+    pub.publish(scope,document("Alternate document content.").model_copy(update={"document_id":"2","original_filename":"other.docx"}))
+    adapter.retrieve.reset_mock()
+    selected=client.post("/learning/courses/INT1339/chat",headers=headers(),json={
+        "question":"Python?","document_id":"1"})
+    assert selected.status_code==200,selected.text
+    assert {source["document_id"] for source in selected.json()["sources"]}=={"1"}
+    adapter.retrieve.assert_called_once()
+    adapter.retrieve.reset_mock(); orch.generate.reset_mock()
+    inactive=client.post("/learning/courses/INT1339/chat",headers=headers(),json={
+        "question":"Python?","document_id":"missing"})
+    assert inactive.status_code==422
+    adapter.retrieve.assert_not_called(); orch.generate.assert_not_awaited()
+
+
+def test_quiz_without_explicit_topic_uses_authorized_evidence_with_default_display_label(learning):
+    client,_,_,_,_,_=learning
+    response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={
+        "question":"Tạo câu hỏi từ Python trong học liệu ACTIVE.","count":1,"difficulty":"easy"})
+    assert response.status_code==200,response.text
+    assert response.json()["topic"]=="Kiến thức tổng hợp"
+    assert len(response.json()["questions"])==1
+
+
+@pytest.mark.asyncio
+async def test_clear_history_prevents_inflight_chat_from_repopulating_history(learning):
+    client,_,_,orch,_,_=learning
+    started=asyncio.Event(); release=asyncio.Event()
+    async def delayed_reply(**_kwargs):
+        started.set(); await release.wait()
+        return LLMResult("success","fake","fake","Python is a programming language. [Nguồn 1]",0)
+    orch.generate.side_effect=delayed_reply
+    transport=httpx.ASGITransport(app=client.app)
+    async with httpx.AsyncClient(transport=transport,base_url="http://test") as async_client:
+        pending=asyncio.create_task(async_client.post("/learning/courses/INT1339/chat",headers=headers(),json={"question":"Python language?"}))
+        await asyncio.wait_for(started.wait(),timeout=5)
+        cleared=await async_client.delete("/learning/courses/INT1339/history",headers=headers())
+        assert cleared.status_code==200
+        release.set()
+        late=await pending
+        assert late.status_code==409 and late.json()["detail"]["code"]=="chat_history_cleared"
+        history=await async_client.get("/learning/courses/INT1339/history",headers=headers())
+        assert history.status_code==200 and history.json()["history"]==[]
 
 
 def test_post_quiz_review_flashcards_uses_server_wrong_answers_and_is_idempotent(learning):
     client,_,state,orch,_,adapter=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={**generation(),"count":3}).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":item["question_id"],"selected_option_id":"B"} for item in quiz["questions"]]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json=submitted_answers(quiz,state,correct=False))
     adapter.retrieve.reset_mock(); adapter.manifest.reset_mock()
     adapter.retrieve.side_effect=lambda *_args,**_kwargs: {"chunks":[]}
     created=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
@@ -157,7 +377,7 @@ def test_post_quiz_review_reuses_and_reactivates_same_verified_card(learning,fin
     client,_,state,orch,_,_=learning
     first_quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     first_attempt=client.post(f"/learning/quizzes/{first_quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[{"question_id":first_quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[submitted_answers(first_quiz,state,correct=False)["answers"][0]]})
     first=client.post(f"/learning/attempts/{first_attempt}/review-flashcards",headers=headers()).json()
     card_id=first["flashcards"][0]["flashcard_id"]
     path=f"/learning/flashcards/{card_id}/reviews"
@@ -167,7 +387,7 @@ def test_post_quiz_review_reuses_and_reactivates_same_verified_card(learning,fin
 
     second_quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     second_attempt=client.post(f"/learning/quizzes/{second_quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{second_attempt}/submit",headers=headers(),json={"answers":[{"question_id":second_quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{second_attempt}/submit",headers=headers(),json={"answers":[submitted_answers(second_quiz,state,correct=False)["answers"][0]]})
     created=client.post(f"/learning/attempts/{second_attempt}/review-flashcards",headers=headers())
     assert created.status_code==200
     second=created.json(); assert [card["flashcard_id"] for card in second["flashcards"]]==[card_id]
@@ -191,12 +411,12 @@ def test_post_quiz_review_batch_can_mix_reused_and_new_cards(learning):
     client,_,state,_,_,_=learning
     original=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     first_attempt=client.post(f"/learning/quizzes/{original['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[{"question_id":original["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[submitted_answers(original,state,correct=False)["answers"][0]]})
     reused_id=client.post(f"/learning/attempts/{first_attempt}/review-flashcards",headers=headers()).json()["flashcards"][0]["flashcard_id"]
 
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={**generation(),"count":2}).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":question["question_id"],"selected_option_id":"B"} for question in quiz["questions"]]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json=submitted_answers(quiz,state,correct=False))
     created=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers()).json()
     identifiers={card["flashcard_id"] for card in created["flashcards"]}
     assert created["status"]=="READY" and reused_id in identifiers and len(identifiers)==2
@@ -208,12 +428,12 @@ def test_mixed_reuse_batch_rolls_back_without_partial_cards(learning):
     client,_,state,_,_,_=learning
     original=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     first_attempt=client.post(f"/learning/quizzes/{original['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[{"question_id":original["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{first_attempt}/submit",headers=headers(),json={"answers":[submitted_answers(original,state,correct=False)["answers"][0]]})
     client.post(f"/learning/attempts/{first_attempt}/review-flashcards",headers=headers())
     before_cards=set(state["cards"]); before_mappings=set(state["batch_cards"])
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={**generation(),"count":2}).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":question["question_id"],"selected_option_id":"B"} for question in quiz["questions"]]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json=submitted_answers(quiz,state,correct=False))
     state["fail_batch_card"]=True
     failed=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert failed.status_code==503 and set(state["cards"])==before_cards and state["batch_cards"]==before_mappings
@@ -221,10 +441,10 @@ def test_mixed_reuse_batch_rolls_back_without_partial_cards(learning):
 
 
 def test_post_quiz_review_flashcards_all_correct_skips_provider(learning):
-    client,_,_,orch,_,_=learning
+    client,_,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"A"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=True)["answers"][0]]})
     orch.generate.reset_mock()
     response=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert response.json()=={"attempt_id":attempt,"status":"NO_REVIEW_NEEDED","flashcards":[]}
@@ -232,12 +452,12 @@ def test_post_quiz_review_flashcards_all_correct_skips_provider(learning):
 
 
 def test_progress_recommendations_are_authenticated_ranked_and_public_safe(learning):
-    client,_,_,_,_,_=learning
+    client,_,state,_,_,_=learning
     empty=client.get("/learning/courses/INT1339/recommendations",headers=headers())
     assert empty.status_code==200 and empty.json()["recommendations"]==[]
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     response=client.get("/learning/courses/INT1339/recommendations?owner_ref=forged&mastery_score=100",headers=headers())
     assert response.status_code==200
     body=response.json(); assert body["mastery_policy"]["version"]=="p1-80-20-v1"
@@ -252,7 +472,7 @@ def test_progress_projects_current_documents_without_exposing_stale_topic_ids(le
                 document("Verified Java lessons.").model_copy(update={"document_id":"2","original_filename":"chapter-two.md"}))
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={**generation(),"scope_mode":"chapter","chapter_id":"1"}).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     state["mastery"][("A","INT1339","moodle:retired:resource:16")]=(99,"MASTERED","HIGH",8,"2026-01-01")
     response=client.get("/learning/courses/INT1339/progress",headers=headers())
     assert response.status_code==200
@@ -265,6 +485,26 @@ def test_progress_projects_current_documents_without_exposing_stale_topic_ids(le
     assert client.get("/learning/courses/OTHER/progress",headers=headers()).status_code==403
 
 
+def test_progress_maps_flashcard_reviews_only_to_exact_active_document(learning):
+    client,_,_,_,_,_=learning
+    created=client.post("/learning/courses/INT1339/flashcards",headers=headers(),json={
+        "question":"Python loop","topic":"Python loop","count":1,"difficulty":"easy",
+        "scope_mode":"chapter","chapter_id":"1",
+    })
+    assert created.status_code==200,created.text
+    card=created.json()["flashcards"][0]
+    assert card["sources"] and {source["document_id"] for source in card["sources"]}=={"1"}
+    reviewed=client.post(f"/learning/flashcards/{card['flashcard_id']}/reviews",headers=headers(),json={
+        "rating":"GOOD","review_id":"progress-map-review",
+    })
+    assert reviewed.status_code==200
+    result=client.get("/learning/courses/INT1339/progress",headers=headers()).json()
+    document=next(item for item in result["documents"] if item["title"]=="lecture.md")
+    assert result["summary"]["reviewed_flashcards"]==1
+    assert document["activity_count"]==1
+    assert document["mastery_score"] is None
+
+
 def test_post_quiz_review_flashcards_denies_foreign_owner_and_unsubmitted_attempt(learning):
     client,_,_,_,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
@@ -275,10 +515,10 @@ def test_post_quiz_review_flashcards_denies_foreign_owner_and_unsubmitted_attemp
 
 
 def test_post_quiz_review_flashcards_rechecks_revoked_course_access(learning):
-    client,_,_,orch,_,adapter=learning
+    client,_,state,orch,_,adapter=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     adapter.authorization_state["revoked"]=True; orch.generate.reset_mock()
     response=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert response.status_code==403 and response.json()["detail"]["code"]=="course_access_denied"
@@ -290,7 +530,7 @@ def test_post_quiz_review_flashcards_rejects_untrusted_provenance(learning,mutat
     client,_,state,_,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     definition=list(state["definitions"][quiz["quiz_id"]]); questions=json.loads(definition[3])
     if mutation=="legacy": questions[0].pop("trusted_provenance",None)
     else: questions[0]["trusted_provenance"]["bindings"].append({**questions[0]["trusted_provenance"]["bindings"][0],"chapter_id":"other-chapter"})
@@ -303,7 +543,7 @@ def test_post_quiz_review_flashcards_provider_failure_keeps_batch_unpublished(le
     client,_,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     orch.generate.side_effect=lambda **_: LLMResult("error","fake","fake","",0,error_code="HTTP_500")
     response=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert response.status_code==502 and response.json()["detail"]["code"]=="FLASHCARD_GENERATION_FAILED" and not state["cards"]
@@ -314,7 +554,7 @@ def test_post_quiz_review_flashcards_rejects_irrelevant_card_without_partial_pub
     client,_,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     orch.generate.side_effect=lambda **_: LLMResult("success","groq","qwen",json.dumps({"flashcards":[{"front_text":"Generic architecture","back_text":"General guidance","topic":"generic","difficulty":"medium"}]}),0)
     response=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert response.status_code==502 and response.json()["detail"]["code"]=="INVALID_FLASHCARD_SCHEMA"
@@ -322,10 +562,10 @@ def test_post_quiz_review_flashcards_rejects_irrelevant_card_without_partial_pub
 
 
 def test_post_quiz_review_flashcards_rejects_deleted_active_source(learning):
-    client,_,_,orch,pub,_=learning
+    client,_,state,orch,pub,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     record=next(iter(pub.ledger.snapshot().records.values()))
     from deeptutor_integration.contracts import AuthorizedCourseScope
     scope=AuthorizedCourseScope(record.moodle_course_id,record.course_id,record.kb_id,"owner",record.source_namespace)
@@ -339,7 +579,7 @@ def test_post_quiz_review_flashcards_rejects_stale_source_binding(learning):
     client,_,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     definition=list(state["definitions"][quiz["quiz_id"]]); questions=json.loads(definition[3])
     questions[0]["trusted_provenance"]["bindings"][0]["version"]="retired-version"
     definition[3]=json.dumps(questions); state["definitions"][quiz["quiz_id"]]=tuple(definition)
@@ -355,7 +595,7 @@ def test_post_quiz_review_flashcards_groups_distinct_trusted_chapters(learning):
                 document("Verified Java lessons cover classes interfaces modules.").model_copy(update={"document_id":"2","original_filename":"Chương 2.pdf"}))
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json={**generation(),"count":2}).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    answers=[{"question_id":question["question_id"],"selected_option_id":"B"} for question in quiz["questions"]]
+    answers=submitted_answers(quiz,state,correct=False)["answers"]
     client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":answers})
     chapter_one=next(record for record in pub.ledger.snapshot().records.values() if record.document_id=="1")
     chapter_two=next(record for record in pub.ledger.snapshot().records.values() if record.document_id=="2")
@@ -377,7 +617,7 @@ def test_post_quiz_review_flashcards_reports_active_reservation_as_pending(learn
     client,store,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[{"question_id":quiz["questions"][0]["question_id"],"selected_option_id":"B"}]})
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     row=state["attempts"][attempt]
     scope=AuthorizedCourseScope(9,"INT1339","int1339-python",row["student_id"],"https://moodle.test")
     reserved=store.reserve_review_batch(attempt,scope,{"chapters":["1"]})
@@ -388,15 +628,14 @@ def test_post_quiz_review_flashcards_reports_active_reservation_as_pending(learn
 
 
 def test_three_question_review_is_mapped_by_question_id(learning):
-    client,_,_,orch,_,_=learning
+    client,_,state,orch,_,_=learning
     response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),
                          json={**generation(),"count":3})
     assert response.status_code==200, response.json().get("detail",{}).get("code")
     quiz=response.json()
     assert len(quiz["questions"])==3
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    answers=[{"question_id": question["question_id"], "selected_option_id": "A"}
-             for question in quiz["questions"]]
+    answers=submitted_answers(quiz,state,correct=True)["answers"]
     client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":answers})
     review=client.get(f"/learning/attempts/{attempt}/review",headers=headers()).json()["results"]
     assert [item["question_id"] for item in review] == [item["question_id"] for item in answers]
@@ -405,15 +644,14 @@ def test_three_question_review_is_mapped_by_question_id(learning):
 
 
 def test_review_can_request_only_unavailable_question_without_reordering(learning):
-    client,_,_,_,_,_=learning
+    client,_,state,_,_,_=learning
     response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),
                          json={**generation(),"count":3})
     assert response.status_code==200, response.json().get("detail",{}).get("code")
     quiz=response.json()
     assert len(quiz["questions"])==3
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
-    answers=[{"question_id": question["question_id"], "selected_option_id": "A"}
-             for question in quiz["questions"]]
+    answers=submitted_answers(quiz,state,correct=True)["answers"]
     client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),json={"answers":answers})
     requested=answers[1]["question_id"]
     review=client.get(f"/learning/attempts/{attempt}/review?question_id={requested}",headers=headers()).json()["results"]
@@ -421,12 +659,12 @@ def test_review_can_request_only_unavailable_question_without_reordering(learnin
 
 
 def test_review_provider_failure_is_not_reported_as_publication_failure(learning):
-    client,_,_,orch,_,_=learning
+    client,_,state,orch,_,_=learning
     quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
     attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
     question_id=quiz["questions"][0]["question_id"]
     client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),
-                json={"answers":[{"question_id":question_id,"selected_option_id":"B"}]})
+                json={"answers":[submitted_answers(quiz,state,correct=False)["answers"][0]]})
     orch.generate.side_effect=lambda **kwargs: LLMResult(
         "error","groq","model","",0,error_code="HTTP_429")
     review=client.get(f"/learning/attempts/{attempt}/review",headers=headers()).json()["results"]
@@ -522,22 +760,22 @@ def test_malformed_provider_output_creates_no_trusted_artifact(learning):
     assert not state["definitions"] and not state["bindings"]
 
 
-def test_grounding_rejection_is_422_with_safe_counts_and_no_persistence(learning):
+def test_provider_answer_keys_and_spans_cannot_override_server_grounding(learning):
     client,_,state,orch,_,_=learning
-    async def unsupported_span(**kwargs):
+    async def forged_fields(**kwargs):
         payload=json.loads(kwargs["prompt"])
+        if "original_request" in payload: payload=payload["original_request"]
         return LLMResult("success","fake","fake",json.dumps({"questions":[{
-            "question":"Nội dung nào được nêu trong tài liệu?","type":"mcq",
-            "evidence_id":payload["verified_evidence"][0]["evidence_id"],"answer_span_id":"not-a-span",
-            "options":[{"id":"A","text":"unsupported"},{"id":"B","text":"one"},
-                       {"id":"C","text":"two"},{"id":"D","text":"three"}],
-            "correct_option_id":"A","explanation":"Không được xác minh.",
+            "question":"Phát biểu nào mô tả Python?",
+            "correct_answer":"forged provider answer",
+            "distractors":["Python is a database server.","Python is a hardware device.","Python is an image editor."],
+            "explanation":"untrusted provider explanation",
+            "answer_span_id":"not-a-span","evidence_id":"forged",
         }]}),0)
-    orch.generate.side_effect=unsupported_span
+    orch.generate.side_effect=forged_fields
     response=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation())
-    assert response.status_code==422
-    assert response.json()["detail"] == {"code":"QUIZ_GROUNDING_FAILED",
-        "message":"Learning request could not be completed.","requested_count":1,"validated_count":0}
+    assert response.status_code==502,response.text
+    assert response.json()["detail"]["code"]=="INVALID_QUIZ_SCHEMA"
     assert not state["definitions"] and not state["bindings"]
 
 
@@ -626,7 +864,7 @@ def test_success_observability_reaches_persistence_without_private_content(learn
     assert len({event["correlation_id"] for event in events})==1
     assert "trusted full lecture context" not in caplog.text
     assert "correct_option_id" not in caplog.text
-    orch.generate.assert_awaited_once()
+    assert orch.generate.await_count==2  # initial structured generation plus independent review
 
 
 def test_quiz_persistence_failure_is_sanitized_and_observable(learning,caplog):
@@ -642,7 +880,7 @@ def test_quiz_persistence_failure_is_sanitized_and_observable(learning,caplog):
     assert not state["definitions"] and not state["bindings"]
     assert "trusted full lecture context" not in caplog.text
     assert "correct_option_id" not in caplog.text
-    orch.generate.assert_awaited_once()
+    assert orch.generate.await_count==2  # initial structured generation plus independent review
 
 
 def test_artifact_persistence_failure_is_sanitized_and_observable(learning,caplog):
@@ -660,7 +898,7 @@ def test_artifact_persistence_failure_is_sanitized_and_observable(learning,caplo
     assert len(state["definitions"])==1 and not state["bindings"]
     assert "trusted full lecture context" not in caplog.text
     assert "correct_option_id" not in caplog.text
-    orch.generate.assert_awaited_once()
+    assert orch.generate.await_count==2  # initial structured generation plus independent review
 
 
 @pytest.mark.parametrize("path",["quizzes","flashcards"])
@@ -672,7 +910,10 @@ def test_learning_update_delete_never_sends_old_context_to_provider(learning,pat
     pub.publish(authorized,document(
         "NEW_VERSION_ONLY establishes the sole active verified context for this test."))
     orch.generate.reset_mock()
-    response=client.post("/learning/courses/INT1339/"+path,headers=headers(),json=generation())
+    request=({"question":"Explain NEW_VERSION_ONLY in the current active material.",
+              "topic":"NEW_VERSION_ONLY","count":1,"difficulty":"easy"}
+             if path=="quizzes" else generation())
+    response=client.post("/learning/courses/INT1339/"+path,headers=headers(),json=request)
     assert response.status_code==200, response.json().get("detail",{}).get("code")
     prompt=orch.generate.call_args.kwargs["prompt"]
     assert "NEW_VERSION_ONLY" in prompt and "trusted full lecture context" not in prompt
@@ -687,6 +928,18 @@ def test_owner_history_and_progress_are_never_taken_from_client(learning):
     assert client.get("/learning/courses/INT1339/history",headers=headers("B")).status_code==403
     assert client.get("/learning/courses/OTHER/history",headers=headers("B")).json()["history"]==[]
     assert client.get("/learning/courses/OTHER/progress?student_id=A",headers=headers("B")).json()["topics"]==[]
+
+
+def test_clear_history_deletes_only_the_authenticated_course_scope(learning):
+    client,_,_,_,_,_=learning
+    assert client.post("/learning/courses/INT1339/chat",headers=headers(),json={"question":"Python?"}).status_code==200
+    assert client.post("/learning/courses/OTHER/chat",headers=headers("B"),json={"question":"No source available"}).status_code==200
+    assert len(client.get("/learning/courses/OTHER/history",headers=headers("B")).json()["history"])==1
+    deleted=client.delete("/learning/courses/INT1339/history",headers=headers())
+    assert deleted.status_code==200 and deleted.json()=={"status":"cleared"}
+    assert client.get("/learning/courses/INT1339/history",headers=headers()).json()["history"]==[]
+    other=client.get("/learning/courses/OTHER/history",headers=headers("B"))
+    assert other.status_code==200 and len(other.json()["history"])==1
 
 
 def test_course_overview_is_authorized_active_only_and_has_no_private_learner_data(learning):
@@ -729,3 +982,66 @@ def test_lecturer_sync_requires_actual_capability_before_discovery(learning,monk
     assert client.post("/learning/courses/INT1339/documents/1/sync",headers=headers()).status_code==503
     assert client.post("/learning/courses/INT1339/documents/1/sync",headers=headers("B")).status_code==403
     discovery.assert_not_called(); assert engine.publish.call_count==before
+
+
+def test_publication_unpublish_checks_management_scope_and_supports_resync(learning,runtime):
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+
+    _,store,state,orch,pub,_=learning
+    _,_,scope,_,_,_=runtime
+    pub.publish(scope,document("Verified Moodle test source content. "*20))
+    learning_state_before=deepcopy(state)
+    calls=[]
+
+    class Access:
+        def __init__(self):
+            self.owner_ref=scope.owner_ref
+            self.boundary=SimpleNamespace(capability_evidence=object())
+            self._token="test-token"
+            self.can_manage=False
+
+        def scope(self,course_id,action=CourseAction.QUERY_COURSE):
+            calls.append(action)
+            if course_id!=scope.course_key or (action==CourseAction.SYNC_COURSE_RESOURCE and not self.can_manage):
+                raise HTTPException(403,detail={"code":"course_access_denied"})
+            return scope
+
+        def project(self,context):
+            return scope
+
+        def reauthorize(self,authorized_scope,action=CourseAction.QUERY_COURSE):
+            if authorized_scope!=scope:
+                raise HTTPException(403,detail={"code":"course_access_denied"})
+            return self.scope(scope.course_key,action)
+
+    access=Access()
+    resource=SimpleNamespace(document_id="1",resource_id=1,filename="lecture.md")
+    access.boundary.discover=MagicMock(return_value=(object(),[resource]))
+    access.boundary.download=MagicMock(return_value=SourceDocument(
+        document_id="1",course_id=scope.course_key,filename="lecture.md",mime_type="text/markdown",
+        source="moodle",metadata={"moodle_namespace":scope.source_namespace,
+                                  "moodle_course_id":scope.moodle_course_id,"moodle_resource_id":1},
+        content=("Verified Moodle test source content. "*20).encode("utf-8")))
+    app=FastAPI()
+    app.include_router(create_verified_learning_router(
+        lambda:access,pub,store,orch,GroundedChatService(orch),RecommendationService(orch)))
+    client=TestClient(app)
+
+    denied=client.delete(f"/learning/courses/{scope.course_key}/documents/1")
+    assert denied.status_code==403
+    assert len(pub.documents(scope))==1
+    access.boundary.discover.assert_not_called()
+
+    access.can_manage=True
+    deleted=client.delete(f"/learning/courses/{scope.course_key}/documents/1")
+    assert deleted.status_code==200 and deleted.json()["retired_versions"]==1
+    assert client.get(f"/learning/courses/{scope.course_key}/documents").json()["publications"]==[]
+
+    restored=client.post(f"/learning/courses/{scope.course_key}/documents/1/sync")
+    assert restored.status_code==200,restored.text
+    assert restored.json()["status"]=="ACTIVE"
+    assert len(client.get(f"/learning/courses/{scope.course_key}/documents").json()["publications"])==1
+    access.boundary.discover.assert_called_once()
+    assert CourseAction.SYNC_COURSE_RESOURCE in calls
+    assert state==learning_state_before

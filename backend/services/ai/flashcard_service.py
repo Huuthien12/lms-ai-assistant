@@ -124,10 +124,21 @@ class FlashcardService:
         correlation_id = correlation_id or uuid4().hex
         started = time.monotonic()
         record_generation_stage("flashcard",correlation_id,"provider","started",0)
+        response_format={"type":"json_schema","schema":{
+            "type":"object",
+            "properties":{"flashcards":{"type":"array","minItems":count,
+                "maxItems":count,"items":{"type":"object","properties":{
+                    "front_text":{"type":"string"},"back_text":{"type":"string"},
+                    "topic":{"type":"string"},
+                    "difficulty":{"type":"string","enum":["easy","medium","hard","mixed"]},
+                },"required":["front_text","back_text","topic","difficulty"],
+                "additionalProperties":False}}},
+            "required":["flashcards"],"additionalProperties":False,
+        }}
         try:
             result = await self.orchestrator.generate(
                 prompt=prompt, system_prompt=system_prompt,
-                response_format={"type":"json_object"}, **kwargs
+                response_format=response_format, **kwargs
             )
         except Exception:
             record_generation_stage("flashcard",correlation_id,"provider","failed",
@@ -173,6 +184,12 @@ class FlashcardService:
             f"Generate exactly {count} flashcards. Return valid JSON only with a "
             "'flashcards' list. Each card must contain non-empty front_text, back_text, "
             "topic, and difficulty (easy, medium, hard, or mixed). "
+            "Write both front_text and back_text in clear natural Vietnamese. front_text must be a concise, "
+            "standalone learner-facing question ending in a question mark, not a copied fragment or a question "
+            "about where information appears in the supplied text. back_text must answer that question directly. "
+            "Do not refer to a document, paragraph, page, section, or supplied excerpt. Keep specialist terms, "
+            "function names, identifiers, formulas, and code in their original form. "
+            "Use only distinct, useful learning points from the supplied trusted context; do not repeat one concept. "
             "Do not invent citations or source metadata; do not output source_metadata. "
             "Use this exact JSON shape and no Markdown code fence: "
             '{"flashcards":[{"front_text":"...","back_text":"...",'

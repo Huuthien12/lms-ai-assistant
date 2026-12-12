@@ -147,6 +147,54 @@ class LearningEvidenceRepository:
                 "last_reviewed_at":row[1].isoformat() if row and hasattr(row[1],"isoformat") else (str(row[1]) if row else None),
                 "needs_review":row is None or row[0]=="AGAIN","review_schedule_supported":False}
 
+    def document_review_counts(self, scope: LearningScope, active_source_bindings: dict[str, set]) -> tuple[dict[str, int], dict[str, int]]:
+        """Map persisted reviews only through exact, current ACTIVE card provenance."""
+        with self.connect() as conn:
+            rows=conn.cursor().execute(
+                "SELECT r.flashcard_id, f.topic, f.artifact_json "
+                "FROM dbo.FlashcardReviews r "
+                "JOIN dbo.Flashcards f ON f.flashcard_id=r.flashcard_id "
+                "WHERE r.student_id=? AND f.course_id=?",
+                scope.owner_id,scope.course_id).fetchall()
+        counts={document_id:0 for document_id in active_source_bindings}
+        topic_counts={document_id:0 for document_id in active_source_bindings}
+        for _,topic,artifact in rows:
+            if not isinstance(artifact,str) or not artifact.strip():
+                continue
+            try:
+                card=FlashcardRegistration.model_validate_json(artifact)
+            except (TypeError,ValueError):
+                continue
+            if card.learning_context is None:
+                continue
+            try:
+                scope.require(card.owner_id,card.course_id)
+                if card.learning_context.scope!=scope:
+                    continue
+            except ValueError:
+                continue
+            sources=card.learning_context.sources
+            if not sources or any(
+                source.provenance_status!="verified" or not source.document_id
+                or not source.version or not source.content_hash or not source.source_id
+                for source in sources
+            ):
+                continue
+            document_ids={source.document_id for source in sources}
+            if len(document_ids)!=1:
+                continue
+            document_id=next(iter(document_ids))
+            active=active_source_bindings.get(document_id)
+            if not active or any(
+                (source.source_id,source.version,source.content_hash) not in active
+                for source in sources
+            ):
+                continue
+            counts[document_id]+=1
+            if topic==document_id:
+                topic_counts[document_id]+=1
+        return counts,topic_counts
+
     def review(self, flashcard_id: str, request: FlashcardReviewRequest, *, scope: LearningScope) -> dict[str, Any]:
         scope.require(request.student_id, scope.course_id)
         if request.rating not in ("AGAIN", "HARD", "GOOD", "EASY") or not isinstance(request.student_id, str) or not request.student_id.strip() or not isinstance(request.review_id, str) or not request.review_id.strip():

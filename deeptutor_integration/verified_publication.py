@@ -85,6 +85,16 @@ class VerifiedPublicationService:
                  "filename":r.original_filename,"status":"ACTIVE","source_sha256":r.source_sha256,"resource_id":r.moodle_resource_id}
                 for r in active_records(self.ledger.snapshot(),scope)]
 
+    def active_source_bindings(self, scope):
+        """Return exact chunk bindings for current ACTIVE versions in this scope."""
+        return {
+            record.document_id: {
+                (chunk.source_ref, record.document_version_id, chunk.content_sha256)
+                for chunk in record.chunk_manifest
+            }
+            for record in active_records(self.ledger.snapshot(),scope)
+        }
+
     @contextmanager
     def context(self, scope, question, *, deadline=None, document_id=None):
         # Hold the existing OS ledger lock through the consumer's provider call.

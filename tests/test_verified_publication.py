@@ -53,6 +53,43 @@ def test_publish_idempotent_full_chunk_update_delete(publication):
     with service.context(scope,"question") as context: assert not context.chunks
 
 
+def test_publication_course_shortname_case_does_not_hide_verified_source(publication):
+    service,scope,_=publication
+    lower_scope=replace(scope,course_key=scope.course_key.lower())
+    service.publish(lower_scope,doc())
+
+    assert len(service.documents(scope))==1
+    with service.context(scope,"question") as context:
+        assert len(context.chunks)==1
+    assert service.documents(replace(scope,moodle_course_id=10))==[]
+
+
+def test_unpublish_removes_active_retrieval_binding_and_allows_a_new_version(publication):
+    service,scope,adapter=publication
+    source=doc()
+    first=service.publish(scope,source)
+    assert first["status"]=="ACTIVE"
+    previous_bindings=service.active_source_bindings(scope)
+    assert previous_bindings and service.documents(scope)
+
+    result=service.delete(scope,source.document_id)
+
+    assert result=={"document_id":"1","status":"DELETED","retired_versions":1}
+    assert service.documents(scope)==[]
+    assert service.active_source_bindings(scope)=={}
+    with service.context(scope,"question") as context:
+        assert context.chunks==()
+    assert any(record.lifecycle.value=="DELETED" for record in service.ledger.snapshot().records.values())
+
+    replacement=service.publish(scope,source)
+
+    assert replacement["status"]=="ACTIVE"
+    assert replacement["document_version_id"]!=first["document_version_id"]
+    assert len(service.documents(scope))==1
+    assert service.documents(scope)[0]["document_version_id"]==replacement["document_version_id"]
+    assert len(adapter.publish.call_args_list)==2
+
+
 def test_failed_update_keeps_previous_active(publication):
     service,scope,adapter=publication; service.publish(scope,doc())
     adapter.publish.side_effect=DeepTutorError("retrieval_failure","Safe failure.",status_code=502)

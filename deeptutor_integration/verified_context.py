@@ -52,7 +52,7 @@ class VerifiedRetrievalContext:
 def active_records(state, scope):
     return [r for r in state.records.values() if r.lifecycle is LedgerV2Lifecycle.ACTIVE
             and r.source_namespace==scope.source_namespace and r.moodle_course_id==scope.moodle_course_id
-            and r.course_id==scope.course_key and r.kb_id==scope.kb_name]
+            and r.course_id.casefold()==scope.course_key.casefold() and r.kb_id==scope.kb_name]
 
 
 def verify_raw_chunks(record, scope, raw):

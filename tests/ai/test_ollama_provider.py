@@ -12,16 +12,16 @@ from types import MappingProxyType
 @pytest.mark.asyncio
 async def test_ollama_grounded_chat_preserves_context_and_reports_local_metadata():
     provider = OllamaProvider()
-    response = httpx.Response(200, json={"message": {"content": "Grounded local answer."}, "eval_count": 4})
+    response = httpx.Response(200, json={"message": {"content": "Python is a programming language. [Nguồn 1]"}, "eval_count": 4})
     with patch("httpx.AsyncClient.post", new_callable=AsyncMock, return_value=response) as post:
         result = await GroundedChatService(AIOrchestrator(provider)).chat(GroundedChatRequest(
-            query="Question", contexts=[RetrievedContextItem(text="Retrieved excerpt")],
+            query="Python language?", contexts=[RetrievedContextItem(text="Python is a programming language.")],
             course_id="INT1339", kb_name="int1339-python",
         ))
 
-    assert result.answer == "Grounded local answer."
+    assert result.answer == "Python is a programming language. [Nguồn 1]"
     assert result.ai == {"provider": "ollama", "model": "qwen2.5:3b", "fallback_used": False}
-    assert "Retrieved excerpt" in post.await_args.kwargs["json"]["messages"][-1]["content"]
+    assert "Python is a programming language" in post.await_args.kwargs["json"]["messages"][-1]["content"]
 
 
 @pytest.mark.asyncio
@@ -96,6 +96,33 @@ async def test_json_response_format_uses_ollama_json_mode():
         "response_length":16,"json_parse_category":"object",
         "top_level_keys":["questions"],"done_reason":"length","completion_tokens":20,
     }
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("content,category", [("not json", "invalid_json"), ("[1,2]", "non_object")])
+async def test_structured_ollama_response_rejects_invalid_or_non_object_json(content, category):
+    with patch("httpx.AsyncClient.post",new_callable=AsyncMock,return_value=httpx.Response(
+        200,json={"message":{"content":content},"done_reason":"stop"})):
+        result=await OllamaProvider().generate("synthetic JSON request",response_format={"type":"json_object"})
+    assert result.status=="error" and result.error_code=="INVALID_RESPONSE"
+    assert result.content==""
+
+
+@pytest.mark.asyncio
+async def test_json_schema_response_format_passes_bounded_schema_to_ollama():
+    schema={"type":"object","properties":{"questions":{"type":"array","minItems":1,"maxItems":1}},
+            "required":["questions"],"additionalProperties":False}
+    with patch("httpx.AsyncClient.post",new_callable=AsyncMock,return_value=httpx.Response(
+        200,json={"message":{"content":"{\"questions\":[]}"},"done_reason":"stop","eval_count":2})) as post:
+        result=await OllamaProvider().generate("JSON",response_format={"type":"json_schema","schema":schema})
+    assert result.status=="success"
+    assert post.await_args.kwargs["json"]["format"]==schema
+
+
+@pytest.mark.asyncio
+async def test_ollama_rejects_unknown_response_format():
+    result=await OllamaProvider().generate("JSON",response_format={"type":"json_schema"})
+    assert result.status=="error" and result.error_code=="INVALID_REQUEST"
 
 
 @pytest.mark.asyncio

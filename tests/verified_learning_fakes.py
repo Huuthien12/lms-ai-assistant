@@ -1,5 +1,6 @@
 """DB-API contract fake; reuses existing Quan lifecycle/evidence cursor fixtures."""
 from datetime import datetime
+import json
 from test_quiz_lifecycle import MemoryConnection, MemoryCursor, EvidenceCursor, Row
 
 
@@ -10,7 +11,35 @@ class LearningConnection(MemoryConnection):
 class LearningCursor(MemoryCursor):
     def execute(self, sql, *values):
         statement=" ".join(sql.split()); s=self.conn.state
-        if statement.startswith("SELECT MAX(b.updated_at) FROM dbo.ReviewBatchCards"):
+        if statement.startswith("SELECT a.attempt_id,d.topic,d.questions_json,x.question_id"):
+            rows=[]
+            for attempt_id,attempt in s["attempts"].items():
+                if (attempt["student_id"],attempt["course_id"],attempt["status"])!=(values[0],values[1],"SUBMITTED"):
+                    continue
+                definition=s["definitions"].get(attempt["quiz_id"])
+                if not definition or definition[0]!=attempt["course_id"]: continue
+                receipt=s["bindings"].get(("quiz",attempt["quiz_id"]))
+                payload=receipt[2] if receipt and receipt[:2]==values else None
+                for (answer_attempt,question_id),(selected,correct) in s["answers"].items():
+                    if answer_attempt==attempt_id:
+                        rows.append(Row((attempt_id,definition[1],definition[3],question_id,selected,correct,
+                                         attempt.get("submitted_at"),definition[4],payload)))
+            self.result=rows
+        elif statement.startswith("SELECT r.flashcard_id,f.topic,r.rating,r.reviewed_at,f.created_at,f.artifact_json,v.payload_json"):
+            self.result=[Row((review[1],s["cards"][review[1]][1],review[2],review[3],
+                              s["cards"][review[1]][3] if len(s["cards"][review[1]])>3 else datetime.min,
+                              s["cards"][review[1]][2],receipt[2] if receipt and receipt[:2]==values else None))
+                         for review in s["reviews"].values()
+                         for receipt in [s["bindings"].get(("flashcard",review[1]))]
+                         if review[0]==values[0] and s["cards"].get(review[1],(None,))[0]==values[1]]
+        elif statement.startswith("SELECT topic,mastery_score,mastery_level,confidence_level,evidence_count,last_updated_at FROM dbo.TopicMastery"):
+            self.result=[]
+        elif statement.startswith("UPDATE dbo.VerifiedLearningArtifacts SET payload_json="):
+            payload,identifier,owner,course,original=values
+            row=s["bindings"].get(("study_plan",identifier))
+            self.rowcount=int(row is not None and row==(owner,course,original))
+            if self.rowcount: s["bindings"][("study_plan",identifier)]=(owner,course,payload)
+        elif statement.startswith("SELECT MAX(b.updated_at) FROM dbo.ReviewBatchCards"):
             rows=[batch[6] for batch_id,card_id,_ in s.get("batch_cards",set()) if card_id==values[0]
                   for batch in [s["batches"][batch_id]] if batch[1:4]==(values[1],values[2],"READY")]
             self.result=Row((max(rows),)) if rows else Row((None,))
@@ -55,6 +84,10 @@ class LearningCursor(MemoryCursor):
                 s["bindings"][(kind,identifier)]=(owner,course,payload)
             elif statement.startswith("SELECT owner_ref"):
                 row=s["bindings"].get(tuple(values)); self.result=Row(row) if row else None
+            elif statement.startswith("SELECT TOP (1) payload_json"):
+                matches=[Row((row[2],)) for (kind,_),row in s["bindings"].items()
+                         if kind=="study_plan" and row[:2]==values]
+                self.result=matches[-1] if matches else None
             elif statement.startswith("SELECT TOP"):
                 kind,owner,course=values
                 self.result=[Row((identifier,row[2])) for (k,identifier),row in s["bindings"].items() if k==kind and row[:2]==(owner,course)]

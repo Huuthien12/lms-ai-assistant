@@ -1,9 +1,9 @@
 """Shared visual language for the LMS Streamlit demo."""
 
-PRIMARY = "#1565C0"
-PRIMARY_DARK = "#0D47A1"
-PRIMARY_LIGHT = "#E3F2FD"
-BACKGROUND = "#F6F8FB"
+PRIMARY = "#548d05"
+PRIMARY_DARK = "#365f00"
+PRIMARY_LIGHT = "#eef6e5"
+BACKGROUND = "#F7F7F7"
 SURFACE = "#FFFFFF"
 TEXT_PRIMARY = "#1F2937"
 TEXT_MUTED = "#64748B"
@@ -98,6 +98,8 @@ def inject_theme(st) -> None:
         .flashcard-study span {{ color:#1565C0; font-size:.75rem; font-weight:800; letter-spacing:.08em; }} .flashcard-study h3 {{ margin:0; color:#102A55; font-size:1.5rem; line-height:1.35; }} .flashcard-study.answer {{ min-height:auto; margin-top:1rem; background:#FFFFFF; }} .flashcard-study.answer p {{ margin:0; color:#334155; line-height:1.6; overflow-wrap:anywhere; }}
         [data-testid="stVerticalBlockBorderWrapper"]:has(.flashcard-study) {{ border-radius:20px; border-color:#DCE6F5; background:#FFFFFF; padding:1rem; box-shadow:0 8px 22px rgba(21,101,192,.06); }}
         [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .flashcard-study) [data-testid="stButton"] button {{ min-height:42px; border-radius:10px; }}
+        @media (max-width: 850px) {{ :is([class*="st-key-previous_"], [class*="st-key-reveal_"], [class*="st-key-next_"]) :is([data-testid="stMarkdownContainer"], p) {{ white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }} }}
+        @media (max-width: 850px) {{ [data-testid="stMetricValue"] :is([data-testid="stMarkdownContainer"], p) {{ white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }} }}
         [class*="st-key-course_card_"] {{ padding:.35rem; border:1px solid #DCE6F5; border-radius:15px; background:#fff;
           box-shadow:0 2px 10px rgba(15,23,42,.045); transition:transform 160ms ease,box-shadow 160ms ease,border-color 160ms ease; }}
         [class*="st-key-course_card_"]:hover {{ transform:translateY(-2px); border-color:#A5B4FC; box-shadow:0 10px 24px rgba(49,46,129,.10); }}
@@ -172,12 +174,75 @@ def inject_theme(st) -> None:
         [class*="st-key-quiz_answer_"] [data-testid="stRadio"], [class*="st-key-quiz_answer_"] [data-testid="stRadioGroup"] {{ width:100%; }}
         [class*="st-key-quiz_answer_"] [data-testid="stRadioGroup"] {{ display:grid; gap:.6rem; }}
         [class*="st-key-quiz_answer_"] [data-testid="stRadioOption"] {{ min-height:48px; width:100%; box-sizing:border-box; align-items:center; border-radius:12px; padding:.7rem .9rem; }}
-        [class*="st-key-card_review_"] [data-testid="stRadioGroup"] {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; width:100%; }}
-        [class*="st-key-card_review_"] [data-testid="stRadio"] label {{ min-height:44px; justify-content:center; padding:.55rem .35rem; text-align:center; white-space:nowrap; }}
+        [class*="st-key-card_review_"] [data-testid="stRadioGroup"] {{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; width:100%; }}
+        [class*="st-key-card_review_"] [data-testid="stRadio"] label {{ min-height:44px; justify-content:center; padding:.55rem .35rem; text-align:center; white-space:normal; }}
         [data-testid="stRadio"] label:has(input:focus-visible) {{ outline:3px solid rgba(21,101,192,.38); outline-offset:2px; }}
         @media (prefers-reduced-motion: reduce) {{ *,*::before,*::after {{ scroll-behavior:auto !important; transition-duration:0.01ms !important; animation-duration:0.01ms !important; }} }}
         @media (max-width: 850px) {{ .block-container {{ padding:1rem 1rem 2rem; }} [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {{ min-width:auto !important; width:auto !important; }} [data-testid="stSidebarCollapsedControl"] {{ display:flex !important; }} .metric-card {{ flex-direction:column; }} .metric-item + .metric-item {{ border-left:0; border-top:1px solid #E2E8F0; }} .student-welcome {{ padding:1.35rem; }} .verified-topbar,.verified-dashboard-header,.learning-tab-header,.document-workspace-header {{ align-items:flex-start; flex-direction:column; }} .verified-session-status {{ white-space:normal; }} .learning-tab-header > span {{ white-space:normal; }} .document-publication-card {{ flex-wrap:wrap; }} .document-publication-status {{ margin-left:46px; }} .login-shell {{ margin:1rem 0; padding:1.35rem; }} .login-shell h1 {{ font-size:1.55rem; }} [data-testid="stTabs"] [role="tab"] {{ padding:0 .55rem; font-size:.82rem; }} }}
         @media (max-width: 640px) {{ [class*="st-key-card_review_"] [data-testid="stRadio"] > div {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
+        /* Shared education dashboard treatment across verified learning screens. */
+        .stApp {{ background:#f5f8fc; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }}
+        .login-shell, .learning-tab-header, .ai-tutor-header, .student-welcome {{ background:#fff; box-shadow:none; border:1px solid #dbe5ef; }}
+        .student-welcome, .student-welcome h1 {{ color:#12304e; }}
+        .student-welcome p, .student-welcome span {{ color:#455f78; opacity:1; }}
+        .login-shell, .verified-dashboard-header, .learning-tab-header, .document-workspace-header,
+        .document-publication-card, .flashcard-study, [data-testid="stChatMessage"], [data-testid="stForm"] {{ border-radius:12px; box-shadow:none; }}
+        .verified-topbar-kicker, .verified-dashboard-header p, .learning-tab-header p,
+        .document-workspace-header p, .login-shell p {{ color:#245b83; letter-spacing:normal; }}
+        [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {{ background:#155b83 !important; border-color:#155b83 !important; }}
+        [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button {{ min-height:44px; }}
+        button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible {{ outline:3px solid #137aaf !important; outline-offset:2px; }}
+        [data-testid="stChatMessage"] p, .document-publication-card p, .flashcard-study p {{ line-height:1.6; overflow-wrap:anywhere; }}
+        [data-testid="stTabs"] [role="tablist"] {{ overflow-x:auto; flex-wrap:nowrap; }}
+        [data-testid="stTabs"] [role="tab"] {{ flex:none; min-height:44px; }}
+        [data-testid="stAlert"] {{ line-height:1.5; }}
+        @media (max-width:768px) {{
+          .block-container {{ padding:1rem 1rem 2rem; }}
+          .flashcard-study {{ padding:1rem; }}
+          .flashcard-study h3 {{ font-size:1.2rem; }}
+          [class*="st-key-card_review_"] [data-testid="stRadioGroup"] {{ grid-template-columns:repeat(2,minmax(0,1fr)); }}
+        }}
+        /* University LMS-inspired presentation; DeepTutor remains a separate application. */
+        .stApp {{ background:#f7f7f7; color:#30363b; }}
+        [data-testid="stSidebar"] {{ background:#f1f3ef; border-right:1px solid #d8dfd2; }}
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] p,
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] label,
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] [data-testid="stWidgetLabel"] p {{ color:#303b2b; }}
+        .sidebar-brand, .sidebar-brand strong {{ color:#365f00; }}
+        .sidebar-brand small {{ color:#526349; }}
+        [data-testid="stSidebar"] .stButton button,
+        [data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {{ color:#303b2b; }}
+        [data-testid="stSidebar"] .stButton button:hover,
+        [data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {{ background:#dfead5; color:#274700; }}
+        [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {{ background:#548d05 !important; border-color:#548d05 !important; color:white !important; }}
+        .verified-topbar {{ background:#fff; border-top:3px solid #639d0a; padding:1rem; }}
+        .verified-topbar-kicker, .verified-dashboard-header p, .learning-tab-header p,
+        .document-workspace-header p, .login-shell p {{ color:#527e16; letter-spacing:normal; }}
+        .verified-dashboard-header, .learning-tab-header, .document-workspace-header,
+        .login-shell, .document-publication-card, .flashcard-study {{ background:#fff; border-radius:4px; border-color:#dce1d8; box-shadow:none; }}
+        .learning-tab-header h2, .verified-dashboard-header h1, .document-workspace-header h1,
+        .login-shell h1, .document-publication-card h3 {{ color:#343b3f; }}
+        [data-testid="stTabs"] [role="tablist"] {{ background:#252a2e; gap:0; }}
+        [data-testid="stTabs"] [role="tab"] {{ color:#fff; }}
+        [data-testid="stTabs"] [aria-selected="true"] {{ color:#fff; background:#548d05; }}
+        .lms-note {{ background:#eef6e5; border-left-color:#548d05; }}
+        button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible {{ outline:3px solid #b35b00 !important; outline-offset:2px; }}
+        .dlu-brand-banner {{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem; padding:1rem; background:#fff; border-top:3px solid #679c08; }}
+        .dlu-brand-banner strong {{ color:#4f7900; font-size:1.35rem; }}
+        .dlu-brand-banner span {{ color:#4b5550; font-size:.9rem; }}
+        .dlu-breadcrumb {{ padding:.8rem 0; color:#52634a; overflow-wrap:anywhere; }}
+        .dlu-section-strip {{ margin:1rem 0; padding:.7rem 1rem; border-left:4px solid #679c08; background:#eff3eb; color:#34442c; font-weight:700; }}
+        .dlu-guide {{ padding:1.4rem; background:#f1f3ef; border-top:3px solid #679c08; color:#333; line-height:1.6; }}
+        .dlu-guide h2 {{ color:#365f00; font-size:1.2rem; }}
+        .dlu-demo-footer {{ margin-top:2rem; padding:1.4rem; color:white; background:#4f7900; line-height:1.6; }}
+        [data-testid="stProgressBar"] > div > div {{ background:#548d05; }}
+        [data-testid="stTabs"] [role="tablist"] {{ overflow-x:auto; scrollbar-width:thin; }}
+        [data-testid="stTabs"] [role="tab"] {{ white-space:nowrap; min-width:max-content; }}
+        @media (max-width:640px) {{
+          [data-testid="stChatInput"] {{ bottom:0; }}
+          .dlu-brand-banner {{ align-items:flex-start; flex-direction:column; }}
+          .dlu-guide {{ margin-top:1rem; }}
+        }}
         </style>
         """,
         unsafe_allow_html=True,

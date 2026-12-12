@@ -33,7 +33,17 @@ class OllamaProvider(LLMProvider):
             if not isinstance(supplied_options, Mapping):
                 raise ValueError("invalid options")
             response_format = kwargs.pop("response_format", None)
-            if response_format not in (None, {"type": "json_object"}):
+            if response_format is None:
+                ollama_format = None
+            elif response_format == {"type": "json_object"}:
+                ollama_format = "json"
+            elif (isinstance(response_format, dict)
+                  and response_format.get("type") == "json_schema"
+                  and isinstance(response_format.get("schema"), dict)
+                  and response_format["schema"].get("type") == "object"):
+                # Ollama accepts a JSON Schema object directly as `format`.
+                ollama_format = response_format["schema"]
+            else:
                 raise ValueError("invalid response format")
             options = dict(supplied_options)
             for key in ("temperature", "top_p", "seed"):
@@ -43,8 +53,8 @@ class OllamaProvider(LLMProvider):
                 options["num_predict"] = kwargs.pop("max_tokens")
             payload = {**kwargs, "options": options, "model": self.model,
                        "messages": messages, "stream": False}
-            if response_format is not None:
-                payload["format"] = "json"
+            if ollama_format is not None:
+                payload["format"] = ollama_format
         except Exception:
             return LLMResult("error", self.provider, self.model, "",
                              (time.monotonic() - start) * 1000,
@@ -80,13 +90,16 @@ class OllamaProvider(LLMProvider):
                                         if isinstance(parsed,dict) else [])
                     except (ValueError,TypeError):
                         parse_category,top_level_keys="invalid_json",[]
-                    return LLMResult("success", self.provider, self.model,
-                                     content,(time.monotonic() - start) * 1000, usage=usage,
-                                     metadata={"response_length":len(content),
-                                               "json_parse_category":parse_category,
-                                               "top_level_keys":top_level_keys,
-                                               "done_reason":data.get("done_reason"),
-                                               "completion_tokens":data.get("eval_count")})
+                    if ollama_format is not None and parse_category != "object":
+                        code = "INVALID_RESPONSE"
+                    else:
+                        return LLMResult("success", self.provider, self.model,
+                                         content,(time.monotonic() - start) * 1000, usage=usage,
+                                         metadata={"response_length":len(content),
+                                                   "json_parse_category":parse_category,
+                                                   "top_level_keys":top_level_keys,
+                                                   "done_reason":data.get("done_reason"),
+                                                   "completion_tokens":data.get("eval_count")})
         except (httpx.TimeoutException, httpx.NetworkError):
             code = "TIMEOUT_OR_NETWORK_ERROR"
         except (ValueError, TypeError, KeyError):

@@ -32,7 +32,7 @@ def render_verified_topbar(st, course_name: str) -> None:
     st.markdown(
         f"""
         <div class="verified-topbar">
-          <div><span class="verified-topbar-kicker">DEEPTUTOR VERIFIED</span>
+          <div><span class="verified-topbar-kicker">DeepTutor · Ứng dụng minh họa tích hợp Moodle</span>
           <strong>{escape(course_name)}</strong></div>
           <span class="verified-session-status">● Phiên Moodle đã xác minh</span>
         </div>
@@ -47,7 +47,7 @@ def render_learning_tab_header(st, title: str, description: str, status: str = "
     st.markdown(
         f"""
         <div class="learning-tab-header">
-          <div><p>KHÔNG GIAN HỌC TẬP</p><h2>{escape(title)}</h2><small>{escape(description)}</small></div>
+          <div><p>Không gian học tập</p><h2>{escape(title)}</h2><small>{escape(description)}</small></div>
           {badge}
         </div>
         """,
@@ -366,4 +366,4 @@ def render_citations(st, sources: list[dict[str, Any]]) -> None:
     if not titles:
         return
     names="; ".join(escape(title) for title in titles)
-    st.markdown(f"<div class='lms-note'>Tài liệu tham khảo: {names}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='lms-note'><strong>Nguồn tham khảo</strong><br>{names}</div>", unsafe_allow_html=True)

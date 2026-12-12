@@ -259,6 +259,10 @@ class EvidenceCursor:
     def execute(self, sql, *values):
         sql, s = " ".join(sql.split()), self.conn.state
         if sql.startswith("SET XACT_ABORT"): self.conn.snapshot = copy.deepcopy(s)
+        elif sql.startswith("SELECT r.flashcard_id, f.topic, f.artifact_json FROM dbo.FlashcardReviews"):
+            self.result=[Row((review[1],s["cards"][review[1]][1],s["cards"][review[1]][2]))
+                         for review in s["reviews"].values()
+                         if review[0]==values[0] and s["cards"].get(review[1],(None,))[0]==values[1]]
         elif sql.startswith("SELECT course_id, topic, artifact_json FROM dbo.Flashcards"):
             row = s["cards"].get(values[0]); self.result = Row(row) if row else None
         elif sql.startswith("INSERT INTO dbo.Flashcards"):
@@ -313,6 +317,34 @@ def test_flashcard_registry_review_idempotency_and_server_scope():
         repo.review("card-1", FlashcardReviewRequest(student_id="student-2", rating="GOOD", review_id="review-1"), scope=SCOPE)
     with pytest.raises(ValueError, match="idempotency_conflict"):
         repo.review("card-1", FlashcardReviewRequest(student_id="student-1", rating="EASY", review_id="review-1"), scope=SCOPE)
+
+
+def test_document_review_counts_require_current_single_document_provenance():
+    state, repo = evidence_repo()
+    def register_and_review(card_id, topic, sources):
+        context=VerifiedLearningContext(scope=SCOPE,kb_id="kb",retrieval_id="receipt-"+card_id,
+            text="Verified learning context.",sources=tuple(sources))
+        repo.register_flashcard(FlashcardRegistration(flashcard_id=card_id,course_id=SCOPE.course_id,
+            topic=topic,front_text="Front",back_text="Back",owner_id=SCOPE.owner_id,learning_context=context))
+        repo.review(card_id,FlashcardReviewRequest(student_id=SCOPE.owner_id,rating="GOOD",
+            review_id="review-"+card_id),scope=SCOPE)
+    register_and_review("current", "loop", [LearningSource(source_id="source-17/chunk-a",document_id="17",
+        version="v1",content_hash="hash-a",provenance_status="verified")])
+    register_and_review("stale", "loop", [LearningSource(source_id="source-17/chunk-old",document_id="17",
+        version="v0",content_hash="hash-old",provenance_status="verified")])
+    register_and_review("ambiguous", "loop", [
+        LearningSource(source_id="source-17/chunk-b",document_id="17",version="v1",
+            content_hash="hash-b",provenance_status="verified"),
+        LearningSource(source_id="source-18/chunk-a",document_id="18",version="v1",
+            content_hash="hash-c",provenance_status="verified"),
+    ])
+    counts, topic_counts=repo.document_review_counts(SCOPE,{
+        "17":{("source-17/chunk-a","v1","hash-a"),("source-17/chunk-b","v1","hash-b")},
+        "18":{("source-18/chunk-a","v1","hash-c")},
+    })
+    assert counts=={"17":1,"18":0}
+    assert topic_counts=={"17":0,"18":0}
+    assert len(state["reviews"])==len(state["events"])==3
 
 
 def test_unknown_card_and_event_failure_roll_back_review_path():

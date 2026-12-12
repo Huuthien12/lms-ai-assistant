@@ -29,6 +29,7 @@ class FallbackAIProvider(LLMProvider):
         return isinstance(error_code, str) and error_code in {
             "HTTP_429", "HTTP_500", "HTTP_502", "HTTP_503", "HTTP_504",
             "TIMEOUT_OR_NETWORK_ERROR", "RATE_LIMIT", "SERVICE_UNAVAILABLE",
+            "INVALID_RESPONSE",
         }
 
     async def generate(self, prompt: str, system_prompt: Optional[str] = None, **kwargs: Any) -> LLMResult:

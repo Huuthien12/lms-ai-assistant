@@ -1,6 +1,7 @@
 """One verified application flow into Quan's existing learning domains."""
 from contextlib import asynccontextmanager
 from dataclasses import asdict
+import asyncio
 import os
 import re
 import time
@@ -24,6 +25,7 @@ from learning_evidence import FlashcardRegistration, FlashcardReviewRequest
 from verified_learning_repository import context_payload, restore_context
 from verified_chat import verified_chat
 from backend.services.ai.learning_context import LearningScope
+from personalized_learning import PersonalizedLearningService, order_study_tasks
 from learning_generation import LearningGenerationService
 from deeptutor_integration.moodle_publication import MoodlePublicationAdapter
 from deeptutor_integration.auth_contracts import AuthContractError
@@ -66,13 +68,25 @@ class SafeLearningRoute(APIRoute):
                        "LEARNING_RATE_LIMITED":429,"invalid_chapter":422,"NO_NEW_FLASHCARDS":409}
                 known.update({"attempt_not_submitted":409,"trusted_topic_mapping_unavailable":409,
                               "review_batch_lease_lost":409,"review_batch_not_found":404,
-                              "invalid_flashcard":422})
+                              "invalid_flashcard":422,"invalid_plan_activity":422,
+                              "plan_update_conflict":409})
                 status=known.get(code,503)
                 if code not in known: code="learning_dependency_unavailable"
                 detail={"code":code,"message":"Learning request could not be completed."}
                 if code in {"QUIZ_GROUNDING_FAILED","QUIZ_ANSWER_SPAN_MISMATCH"}:
                     for key in ("requested_count","validated_count"):
                         value=diagnostics.get(key) if isinstance(diagnostics,dict) else None
+                        if type(value) is int and value >= 0:
+                            detail[key]=value
+                if code in {"INVALID_QUIZ_SCHEMA","INVALID_FLASHCARD_SCHEMA"}:
+                    requested=(diagnostics.get("requested_count") if isinstance(diagnostics,dict) else None)
+                    validated=(diagnostics.get("validated_count") if isinstance(diagnostics,dict) else None)
+                    generated=(diagnostics.get("generated_count") if isinstance(diagnostics,dict) else None)
+                    requested=requested if type(requested) is int else getattr(error,"expected_count",None)
+                    generated=generated if type(generated) is int else getattr(error,"actual_count",None)
+                    validated=validated if type(validated) is int else 0
+                    for key,value in (("requested_count",requested),("generated_count",generated),
+                                      ("validated_count",validated)):
                         if type(value) is int and value >= 0:
                             detail[key]=value
                 raise HTTPException(status,detail=detail) from None
@@ -95,7 +109,8 @@ class ChatInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     question: str=Field(min_length=1,max_length=8000)
     kb_name: str | None=None
-    @field_validator("question","kb_name")
+    document_id: str | None=Field(default=None,min_length=1,max_length=200)
+    @field_validator("question","kb_name","document_id")
     @classmethod
     def nonblank(cls,value):
         if value is not None:
@@ -105,7 +120,8 @@ class ChatInput(BaseModel):
 
 
 class GenerationInput(ChatInput):
-    topic: str=Field(min_length=1,max_length=256)
+    question: str=Field(default="Tạo nội dung ôn tập từ các kiến thức trọng tâm trong học liệu ACTIVE.",min_length=1,max_length=8000)
+    topic: str | None=Field(default=None,min_length=1,max_length=256)
     count: int=Field(default=3,ge=1,le=20,strict=True)
     difficulty: Literal["easy","medium","hard","mixed"]="medium"
     scope_mode: Literal["course","chapter"]="course"
@@ -113,6 +129,7 @@ class GenerationInput(ChatInput):
     @field_validator("topic")
     @classmethod
     def topic_nonblank(cls,value):
+        if value is None: return value
         value=value.strip()
         if not value: raise ValueError("Topic must not be blank.")
         return value
@@ -182,6 +199,21 @@ def display_document_title(value, fallback):
     return title
 
 
+def generation_topic(request, publications, scope):
+    """Use an optional legacy topic or a title derived from current ACTIVE publications."""
+    if isinstance(request.topic,str) and request.topic.strip():
+        return request.topic.strip()
+    selected=request.selected_document_id
+    documents=publications.documents(scope)
+    if selected is not None:
+        document=next((item for item in documents if item.get("document_id")==selected),None)
+        filename=document.get("filename") if isinstance(document,dict) else None
+        if isinstance(filename,str) and filename.strip():
+            return os.path.splitext(filename.strip())[0][:256] or "Học liệu đã chọn"
+        raise HTTPException(422,detail={"code":"invalid_chapter","message":"The selected active document is unavailable."})
+    return "Kiến thức tổng hợp"
+
+
 def chapter_labels(documents):
     """Label only current verified documents; identifiers remain server-side."""
     labels={}; used=set()
@@ -237,17 +269,20 @@ async def trusted_question_context(publications,access,scope,questions):
 
 def create_verified_learning_router(authorizer,publications,repository,orchestrator,chat_service,recommendations,
                                     *,request_timeout_seconds=None,retrieval_timeout_seconds=None,
-                                    persistence_reserve_seconds=None):
+                                    persistence_reserve_seconds=None,plan_provider=None):
     router=APIRouter(prefix="/learning",tags=["verified-learning"],route_class=SafeLearningRoute)
     quizzes=QuizService(orchestrator); cards=FlashcardService(orchestrator); explanations=ExplanationService(orchestrator)
     grader=GradingService(); moodle=MoodlePublicationAdapter(publications)
+    personalized=PersonalizedLearningService(repository.connect,repository,publications)
     request_timeout=float(request_timeout_seconds or os.getenv("LEARNING_REQUEST_TIMEOUT_SECONDS","150"))
+    chat_history_lock=asyncio.Lock()
+    chat_history_epochs={}
     retrieval_timeout=float(retrieval_timeout_seconds or os.getenv("LEARNING_RETRIEVAL_TIMEOUT_SECONDS","60"))
     persistence_reserve=float(persistence_reserve_seconds or os.getenv("LEARNING_PERSISTENCE_RESERVE_SECONDS","20"))
     if min(request_timeout,retrieval_timeout,persistence_reserve)<=0 or retrieval_timeout+persistence_reserve>=request_timeout:
         raise ValueError("Invalid learning timeout configuration")
 
-    async def generate_with_authority(access,context,kind,request,correlation_id,deadline,timeout_seconds,
+    async def generate_with_authority(access,context,kind,request,topic,correlation_id,deadline,timeout_seconds,
                                       existing_pairs=None):
         failures=[]
         def validate(scope,learning):
@@ -258,17 +293,80 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         learning=publications.learning_context(context)
         try:
             if kind=="quiz":
-                return await generation.generate_quiz(learning.scope,learning,topic=request.topic,
+                return await generation.generate_quiz(learning.scope,learning,topic=topic,
                     question_count=request.count,difficulty=request.difficulty,correlation_id=correlation_id,
-                    deadline=deadline,timeout_seconds=timeout_seconds)
-            return await generation.generate_flashcards(learning.scope,learning,topic=request.topic,
+                    deadline=deadline,timeout_seconds=timeout_seconds,
+                    require_topic_match=request.topic is not None)
+            return await generation.generate_flashcards(learning.scope,learning,topic=topic,
                 count=request.count,difficulty=request.difficulty,correlation_id=correlation_id,
-                deadline=deadline,timeout_seconds=timeout_seconds,existing_pairs=existing_pairs)
+                deadline=deadline,timeout_seconds=timeout_seconds,existing_pairs=existing_pairs,
+                explicit_topic=request.topic)
         except ValueError:
             if failures: raise failures[-1]
             raise
 
     def learning_scope(scope): return LearningScope(owner_id=scope.owner_ref,course_id=scope.course_key)
+    def public_agent_profile(profile): return {key:value for key,value in profile.items() if key!="owner_ref"}
+    def public_agent_plan(plan): return ({key:value for key,value in plan.items() if key!="owner_ref"}
+                                         if plan is not None else None)
+
+    @router.get("/courses/{course_id}/agent/profile")
+    async def agent_profile(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        return public_agent_profile(profile)
+
+    @router.get("/courses/{course_id}/agent/wrong-answers")
+    async def agent_wrong_answers(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        return {"course_id":scope.course_key,"wrong_answers":profile["wrong_answers"]}
+
+    @router.get("/courses/{course_id}/agent/weak-topics")
+    async def agent_weak_topics(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        return {"course_id":scope.course_key,"weak_topics":profile["weak_topics"],
+                "under_assessed_topics":profile["under_assessed_topics"]}
+
+    @router.get("/courses/{course_id}/agent/materials")
+    async def agent_materials(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        return {"course_id":scope.course_key,"materials":await run_in_threadpool(personalized.course_materials,scope)}
+
+    @router.get("/courses/{course_id}/agent/plan")
+    async def agent_current_plan(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        plan=await run_in_threadpool(personalized.current_plan,scope)
+        return {"course_id":scope.course_key,"plan":public_agent_plan(plan)}
+
+    @router.post("/courses/{course_id}/agent/plan")
+    async def agent_create_plan(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        current=await run_in_threadpool(personalized.current_plan,scope)
+        if current and current.get("status")=="active":
+            return public_agent_plan(current)
+        tasks=await run_in_threadpool(personalized.plan_tasks,scope,profile)
+        tasks=await order_study_tasks(plan_provider,tasks)
+        await run_in_threadpool(access.reauthorize,scope)
+        plan=await run_in_threadpool(personalized.create_plan,scope,profile,tasks)
+        return public_agent_plan(plan)
+
+    @router.post("/courses/{course_id}/agent/plans/{plan_id}/evaluate")
+    async def agent_evaluate_plan(course_id:str,plan_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        plan=await run_in_threadpool(personalized.evaluate_plan,scope,plan_id,profile)
+        return public_agent_plan(plan)
+
+    @router.post("/courses/{course_id}/agent/plans/{plan_id}/tasks/{task_id}/reviewed")
+    async def agent_mark_material_reviewed(course_id:str,plan_id:str,task_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        plan=await run_in_threadpool(personalized.evaluate_plan,scope,plan_id,profile,
+                                     reviewed_task_id=task_id)
+        return public_agent_plan(plan)
 
     def saved_flashcard_pairs(scope):
         # shortcut: concurrent generation can race without a normalized DB key, add one in a future additive migration.
@@ -358,8 +456,15 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     @router.post("/courses/{course_id}/chat")
     async def chat(course_id:str,request:ChatInput,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id,request.kb_name)
-        response=await verified_chat(publications,access,request.question,scope.course_key,scope.kb_name,chat_service)
-        await run_in_threadpool(repository.put,"chat",uuid4().hex,scope,{"question":request.question,"response":response})
+        history_key=(scope.owner_ref,scope.course_key)
+        async with chat_history_lock:
+            request_epoch=chat_history_epochs.get(history_key,0)
+        response=await verified_chat(publications,access,request.question,scope.course_key,scope.kb_name,chat_service,
+                                     document_id=request.document_id)
+        async with chat_history_lock:
+            if chat_history_epochs.get(history_key,0)!=request_epoch:
+                raise HTTPException(409,detail={"code":"chat_history_cleared","message":"Chat history was cleared while this response was processing."})
+            await run_in_threadpool(repository.put,"chat",uuid4().hex,scope,{"question":request.question,"response":response})
         return response
 
     @router.get("/courses/{course_id}/history")
@@ -368,8 +473,13 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         return {"history":[item["payload"] for item in repository.list("chat",scope)]}
 
     @router.delete("/courses/{course_id}/history")
-    def clear_history(course_id:str,access=Depends(authorizer)):
-        repository.clear_history(access.scope(course_id)); return {"status":"cleared"}
+    async def clear_history(course_id:str,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        history_key=(scope.owner_ref,scope.course_key)
+        async with chat_history_lock:
+            chat_history_epochs[history_key]=chat_history_epochs.get(history_key,0)+1
+            await run_in_threadpool(repository.clear_history,scope)
+        return {"status":"cleared"}
 
     @router.post("/courses/{course_id}/quizzes")
     async def generate_quiz(course_id:str,request:GenerationInput,http_request:Request,access=Depends(authorizer)):
@@ -377,6 +487,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         request_started=getattr(http_request.state,"learning_started_at",time.monotonic())
         deadline=request_started+request_timeout
         scope=await run_in_threadpool(access.scope,course_id,request.kb_name)
+        topic=generation_topic(request,publications,scope)
         record_quiz_stage(correlation_id,"authorization_pre_generation","passed",(time.monotonic()-request_started)*1000)
         http_request.state.learning_authorization_recorded=True
         retrieval_started=time.monotonic(); retrieval_finished=False
@@ -388,7 +499,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 retrieval_finished=True
                 provider_timeout=deadline-time.monotonic()-persistence_reserve
                 if provider_timeout<=0: raise ValueError("LEARNING_GENERATION_TIMEOUT")
-                generated=await generate_with_authority(access,context,"quiz",request,correlation_id,deadline,provider_timeout)
+                generated=await generate_with_authority(access,context,"quiz",request,topic,correlation_id,deadline,provider_timeout)
                 artifact_started=time.monotonic()
                 record_quiz_stage(correlation_id,"artifact_persistence","started",0)
                 try:
@@ -401,7 +512,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                     raise
                 record_quiz_stage(correlation_id,"artifact_persistence","passed",(time.monotonic()-artifact_started)*1000)
                 # Public projection comes from Quan, with stable IDs and no raw context.
-                result={**generated,"topic":request.topic,"context_id":context.context_id,
+                result={**generated,"topic":topic,"context_id":context.context_id,
                         "scope_mode":request.scope_mode,
                         "sources":publications.learning_context(context).source_metadata()}
                 if request.selected_document_id is not None: result["chapter_id"]=request.selected_document_id
@@ -545,6 +656,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         request_started=getattr(http_request.state,"learning_started_at",time.monotonic())
         deadline=request_started+request_timeout
         scope=await run_in_threadpool(access.scope,course_id,request.kb_name)
+        topic=generation_topic(request,publications,scope)
         record_generation_stage("flashcard",correlation_id,"authorization","passed",(time.monotonic()-request_started)*1000)
         http_request.state.learning_authorization_recorded=True
         retrieval_started=time.monotonic(); retrieval_finished=False
@@ -557,7 +669,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 provider_timeout=deadline-time.monotonic()-persistence_reserve
                 if provider_timeout<=0: raise ValueError("LEARNING_GENERATION_TIMEOUT")
                 existing_pairs=await run_in_threadpool(saved_flashcard_pairs,scope)
-                generated=await generate_with_authority(access,context,"flashcard",request,correlation_id,
+                generated=await generate_with_authority(access,context,"flashcard",request,topic,correlation_id,
                     deadline,provider_timeout,existing_pairs)
                 artifact_started=time.monotonic()
                 record_generation_stage("flashcard",correlation_id,"artifact_persistence","started",0)
@@ -611,16 +723,20 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         topics_by_document={item["topic"]:item for item in topics if isinstance(item.get("topic"),str)}
         ranked=recommendations.rank_rule_first(topics)
         recommendations_by_document={item["topic"]:item for item in ranked if isinstance(item.get("topic"),str)}
+        review_counts,topic_review_counts=repository.evidence.document_review_counts(
+            learning_scope(scope),publications.active_source_bindings(scope))
         projected=[]
         for document in documents:
             document_id=document["document_id"]
             mastery=topics_by_document.get(document_id)
             recommendation=recommendations_by_document.get(document_id)
+            activity_count=(mastery.get("evidence_count",0) if mastery else 0)
+            activity_count+=review_counts.get(document_id,0)-topic_review_counts.get(document_id,0)
             projected.append({"title":display_document_title(document.get("filename"),"Tài liệu đã xác minh"),
                               "mastery_score":mastery.get("mastery_score") if mastery else None,
                               "level":mastery.get("level") if mastery else None,
                               "confidence":mastery.get("confidence") if mastery else None,
-                              "activity_count":mastery.get("evidence_count") if mastery else 0,
+                              "activity_count":activity_count,
                               "recommendation":recommendation})
         scored=[item for item in projected if isinstance(item["mastery_score"],(int,float)) and type(item["activity_count"]) is int and item["activity_count"]>0]
         overall=(sum(item["mastery_score"]*item["activity_count"] for item in scored)/sum(item["activity_count"] for item in scored)

@@ -214,7 +214,7 @@ app.include_router(create_quiz_router(QUIZ_REPOSITORY,scope_dependency=_LEARNING
 app.include_router(create_learning_router(LEARNING_EVIDENCE,scope_dependency=_LEARNING_SCOPE,writer_dependency=_LEARNING_WRITER))
 app.include_router(create_verified_learning_router(QUERY_AUTHORIZER,VERIFIED_PUBLICATIONS,VERIFIED_LEARNING,
     LEARNING_GENERATION_ORCHESTRATOR,GROUNDED_CHAT_SERVICE,
-    RecommendationService(GROUNDED_CHAT_SERVICE.orchestrator)))
+    RecommendationService(GROUNDED_CHAT_SERVICE.orchestrator),plan_provider=_ollama_provider))
 app.include_router(create_workflow_router(
     LearningWorkflowRepository(get_connection, LEARNING_EVIDENCE),
     RecommendationService(GROUNDED_CHAT_SERVICE.orchestrator),scope_dependency=_LEARNING_SCOPE,

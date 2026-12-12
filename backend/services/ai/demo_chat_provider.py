@@ -20,7 +20,16 @@ def build_demo_chat_orchestrator(deeptutor_dir: Path, settings: Mapping[str, str
         timeout_seconds=timeout,
     )
     if provider == "ollama":
-        return AIOrchestrator(ollama)
+        fallback = (settings.get("DEMO_CHAT_FALLBACK") or "none").strip().lower()
+        if fallback in {"", "none"}:
+            return AIOrchestrator(ollama)
+        if fallback != "groq":
+            raise ValueError("DEMO_CHAT_FALLBACK must be groq or none when Ollama is primary")
+        groq = DeepTutorProvider(ModelConfig(
+            provider="groq", model=(settings.get("DEMO_CHAT_MODEL") or "qwen/qwen3.8-27b").strip(),
+            timeout_seconds=timeout, api_key_env="GROQ_API_KEY", allow_cloud_document_content=True,
+        ), deeptutor_dir)
+        return AIOrchestrator(FallbackAIProvider(ollama, groq))
     if provider != "groq":
         raise ValueError("DEMO_CHAT_PROVIDER must be ollama or groq")
     groq = DeepTutorProvider(ModelConfig(
@@ -32,4 +41,4 @@ def build_demo_chat_orchestrator(deeptutor_dir: Path, settings: Mapping[str, str
         return AIOrchestrator(FallbackAIProvider(groq, ollama))
     if fallback in {"", "none"}:
         return AIOrchestrator(groq)
-    raise ValueError("DEMO_CHAT_FALLBACK must be ollama or none")
+    raise ValueError("DEMO_CHAT_FALLBACK must be ollama or none when Groq is primary")

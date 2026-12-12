@@ -51,7 +51,12 @@ def runtime(tmp_path,monkeypatch):
         return httpx.Response(200,json=courses)
     monkeypatch.setattr("deeptutor_integration.moodle_trust.requests.post",moodle)
     authorizer=create_moodle_query_authorizer(service,"https://moodle.test")
-    orch=MagicMock(); orch.generate=AsyncMock(return_value=LLMResult("success","fake","fake","Answer",0))
+    orch=MagicMock()
+    async def grounded_answer(**kwargs):
+        references=json.loads(kwargs["prompt"])["reference_data"]
+        content="\n".join(f"{item['content']} [Nguồn {index}]" for index,item in enumerate(references,1))
+        return LLMResult("success","fake","fake",content,0)
+    orch.generate=AsyncMock(side_effect=grounded_answer)
     app=FastAPI(); app.include_router(create_router(service,query_authorizer=authorizer,publication_service=publications))
     app.include_router(create_grounded_chat_router(service,GroundedChatService(orch),query_authorizer=authorizer,publication_service=publications))
     return TestClient(app),publications,scope,adapter,orch,indexed
@@ -61,14 +66,14 @@ def runtime(tmp_path,monkeypatch):
 def test_full_verified_context_citations_update_and_delete_never_send_old_text(runtime,path):
     client,pub,scope,adapter,orch,_=runtime
     pub.publish(scope,document("OLD " + "complete text "*50+"TAIL_AFTER_200"))
-    body={"question":"Question","course_id":"int1339"}; headers={"Authorization":"Bearer A"}
+    body={"question":"What is complete text?","course_id":"int1339"}; headers={"Authorization":"Bearer A"}
     first=client.post(path,json=body,headers=headers)
     assert first.status_code==200
     assert "TAIL_AFTER_200" in orch.generate.call_args.kwargs["prompt"]
     citation=first.json()["sources"][0]
     assert citation["document_id"]=="1" and citation["verification_status"]=="VERIFIED_ACTIVE"
     assert citation["source_ref"] == json.loads(orch.generate.call_args.kwargs["prompt"])["reference_data"][0]["source_id"]
-    pub.publish(scope,document("NEW only"))
+    pub.publish(scope,document("NEW only complete text"))
     assert client.post(path,json=body,headers=headers).status_code==200
     assert "NEW only" in orch.generate.call_args.kwargs["prompt"] and "OLD" not in orch.generate.call_args.kwargs["prompt"]
     pub.delete(scope,"1"); orch.generate.reset_mock(); adapter.retrieve.reset_mock()
@@ -131,7 +136,7 @@ def test_cleanup_and_selection_preserve_exact_verified_provenance(runtime):
     scores = [0.1, 0.95, 0.9, 0.8, 0.7]
     for raw,score in zip(indexed.values(),scores):
         raw["chunks"][0]["score"]=score
-    response=client.post("/lms/chat",json={"question":"Giải thích phép toán","course_id":"INT1339"},
+    response=client.post("/lms/chat",json={"question":"Giải thích phép toán, điều kiện và chia cho 0","course_id":"INT1339"},
                          headers={"Authorization":"Bearer A"})
     assert response.status_code==200
     sources=response.json()["sources"]

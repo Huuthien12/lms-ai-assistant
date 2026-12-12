@@ -6,7 +6,7 @@ from typing import List, Optional, Dict, Any
 from backend.services.ai.orchestrator import AIOrchestrator
 from backend.services.ai.provider_base import LLMResult
 from backend.services.ai.context_text import clean_context_text, contains_prompt_override
-from backend.services.ai.quality import displayed_answer, evaluate_answer
+from backend.services.ai.quality import displayed_answer, evaluate_answer, query_has_evidence_anchor
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +66,7 @@ class GroundedChatService:
             if contains_prompt_override(item.text) or contains_prompt_override(item.title or ""):
                 continue
             text = clean_context_text(item.text)
-            if text and text not in seen:
+            if text and text not in seen and query_has_evidence_anchor(request.query, text):
                 contexts.append((item, text))
                 seen.add(text)
             if len(contexts) == limit:
@@ -158,14 +158,20 @@ class GroundedChatService:
         logger.info("grounded_chat_generation provider=%s model=%s latency_ms=%.1f fallback=%s",
                     result.provider, result.model, result.latency_ms, result.fallback_used)
         raw = result.content if result.status == "success" else ""
-        evaluation = evaluate_answer(result.status, raw, len(prepared.sources))
+        prompt_data = json.loads(prepared.prompt)
+        source_texts = [block["content"] for block in prompt_data["reference_data"]]
+        evaluation = evaluate_answer(result.status, raw, len(prepared.sources),
+                                     question=request.query, source_texts=source_texts)
         answer = displayed_answer(result.status, raw, evaluation)
+        cited_indices = evaluation.get("cited_source_indices", [])
+        used_sources = ([prepared.sources[index - 1] for index in cited_indices]
+                        if evaluation.get("citation_support_status") == "supported" else [])
         return GroundedChatResponse(
             status=result.status,
             answer=answer,
             course_id=request.course_id,
             kb_name=request.kb_name,
-            sources=list(prepared.sources),
+            sources=list(used_sources),
             ai={
                 "provider": result.provider,
                 "model": result.model,
