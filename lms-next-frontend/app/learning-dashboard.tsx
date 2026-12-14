@@ -1,6 +1,9 @@
 type Topic = { topic_id: string; topic: string; parent_topic_id?: string | null };
 type Evidence = 'reliable' | 'unverified' | 'invalid';
-type Answer = { question: string; topic: string; assessment_quality: Evidence; selected_answer?: string; correct_answer?: string };
+type Answer = { question: string; topic: string; assessment_quality: Evidence; selected_answer?: string; correct_answer?: string;
+  knowledge_entries?: { id: string; title: string; explanation: string; common_mistake: string; correction: string;
+    example?: { text: string }; related_activities?: { quiz_ids: string[]; flashcard_ids: string[] };
+    authorized_source: { document_id: string; title: string; pdf_pages: number[] } }[] };
 export type AgentProfile = {
   quiz_answer_count: number; incorrect_answer_count: number; flashcard_review_count: number;
   overall_mastery: number | null;
@@ -11,10 +14,16 @@ export type AgentProfile = {
   wrong_answers: Answer[];
   repeated_mistakes: { topic: string; question: string; wrong_count: number; reliable_wrong_count: number;
     possible_misconception?: string; recommendation: string; observed_choices: string[]; correct_answer?: string }[];
+  mistake_analysis?: { topic_id?: string; mistake_category: string; evidence_strength: string;
+    possible_misunderstanding?: string | null; recommended_remediation: string }[];
+  last_activity_at?: string | null; activity_recency_days?: number | null;
+  data_sufficiency?: { assessment: string; practice: string; activity: string };
+  learning_tasks?: { available: boolean; completed_count: number; pending_count: number };
 };
 export type AgentTask = { task_id: string; topic_id: string; topic: string; task_type: string;
   estimated_minutes: number; quiz_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; flashcard_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; source_materials: { document_id?: string; title?: string; pages?: string | number }[];
-  status: string; reason: string };
+  status: string; reason: string; priority?: number; reason_code?: string;
+  recommendation_explanation?: string; supporting_evidence?: Record<string, unknown> };
 export type AgentPlan = { plan_id: string; status: string; cold_start: boolean; tasks: AgentTask[];
   learning_objectives: string[]; updated_at?: string };
 
@@ -82,7 +91,8 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
   const tasks = plan?.tasks.filter(task => task.status !== 'superseded') ?? [];
   const archived = plan?.tasks.filter(task => task.status === 'superseded') ?? [];
   const completed = tasks.filter(task => task.status === 'completed').length;
-  const next = tasks.find(task => task.status === 'pending' && activities[task.task_type]);
+  const next = tasks.filter(task => task.status === 'pending' && activities[task.task_type])
+    .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))[0];
   const observed = profile?.repeated_mistakes?.find(group => group.reliable_wrong_count >= 2);
   const coverage = profile?.assessment_coverage;
   const quality = profile?.assessment_quality;
@@ -99,8 +109,11 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
     <section className="agent-insight"><h2>Nhận xét từ Learning Agent</h2>
       {observed && <p><strong>Đã quan sát:</strong> {observed.reliable_wrong_count} lần trả lời sai cùng một câu đã đối chiếu về {observed.topic}.</p>}
       {observed?.possible_misconception && <p><strong>Giả thuyết:</strong> {observed.possible_misconception}</p>}
-      {next ? <p><strong>Ưu tiên:</strong> {next.topic}. {next.reason}</p>
+      {next ? <p><strong>Ưu tiên:</strong> {next.topic}. {next.recommendation_explanation || next.reason}
+        {next.priority != null && <small> · Mức ưu tiên nội bộ {next.priority} (quy tắc thử nghiệm)</small>}</p>
         : <p>{profile ? 'Kế hoạch sẽ gợi ý bước tiếp theo từ học liệu và kết quả hiện có.' : 'Chưa tải được hồ sơ học tập.'}</p>}
+      {profile?.data_sufficiency && <small>Dữ liệu: đánh giá {profile.data_sufficiency.assessment}, practice {profile.data_sufficiency.practice}, hoạt động {profile.data_sufficiency.activity}.</small>}
+      {profile?.learning_tasks?.available && <small> Kế hoạch đã lưu: {profile.learning_tasks.completed_count} hoàn thành, {profile.learning_tasks.pending_count} đang chờ.</small>}
     </section>
     {profile && <section className="agent-metrics" aria-label="Tổng quan học tập">
       <article><span>Mức thành thạo đã đánh giá</span><strong>{profile.overall_mastery == null ? 'Chưa đủ dữ liệu' : `${profile.overall_mastery}%`}</strong>
@@ -147,6 +160,15 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
         {profile.wrong_answers.map((answer, i) => <article key={i}>
           <strong>{answer.topic} · {evidenceLabels[answer.assessment_quality] ?? 'Chưa xác minh'}</strong>
           <p>{answer.question}</p><small>Đã chọn: {answer.selected_answer || '—'} · Đáp án đã lưu: {answer.correct_answer || '—'}</small>
+          {answer.knowledge_entries?.map(entry => <section key={entry.id} className="agent-knowledge-remediation">
+            <h3>{entry.title}</h3><p>{entry.explanation}</p><p><strong>Điểm dễ nhầm:</strong> {entry.common_mistake}</p>
+            <p><strong>Điều chỉnh:</strong> {entry.correction}</p>{entry.example && <p><strong>Ví dụ:</strong> {entry.example.text}</p>}
+            <small>Nguồn: <a target="_blank" rel="noreferrer"
+              href={`/api/backend/learning/courses/${encodeURIComponent(course)}/documents/${encodeURIComponent(entry.authorized_source.document_id)}/file#page=${entry.authorized_source.pdf_pages[0]}`}>
+              {entry.authorized_source.title} · trang {entry.authorized_source.pdf_pages.join(', ')}</a></small>
+            {!!entry.related_activities?.quiz_ids.length && <p><strong>Quiz liên quan:</strong> {entry.related_activities.quiz_ids.join(', ')}</p>}
+            {!!entry.related_activities?.flashcard_ids.length && <p><strong>Flashcard liên quan:</strong> {entry.related_activities.flashcard_ids.join(', ')}</p>}
+          </section>)}
         </article>)}
       </details>}
     </section>}

@@ -5,9 +5,11 @@ import asyncio
 from collections import defaultdict
 from copy import deepcopy
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import re
 import unicodedata
+from types import SimpleNamespace
 from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -16,12 +18,69 @@ from backend.services.ai.learning_context import LearningScope
 from backend.services.ai.mastery_service import MasteryService
 from agent_evidence_policy import assess_question, approved_items_for_topic, course_catalog, resolve_topic
 from curated_flashcard_bank import eligible_curated_flashcards, load_curated_flashcard_bank
+from curated_question_bank import load_curated_question_bank, select_curated_questions
+from curated_knowledge_bank import load_knowledge_bank, related_active_items, select_knowledge_entries
 
 MIN_EVIDENCE_FOR_WEAK = 5
 WEAK_MASTERY_THRESHOLD = 50.0
 UNDER_ASSESSED_EVIDENCE_THRESHOLD = 5
 MAX_PLAN_TOPICS = 3
 PLAN_MODEL_TIMEOUT = 20
+PRACTICE_LOW_ACCURACY = 60.0
+MIN_PRACTICE_ITEMS_FOR_LOW_ACCURACY = 2
+MIN_DIFFICULT_CARD_REVIEWS = 2
+
+
+def adaptive_learning_needs(profile: dict[str,Any]) -> list[dict[str,Any]]:
+    """Transparent engineering heuristics; never alter assessed mastery."""
+    needs={}
+    def offer(item):
+        current=needs.get(item["topic_id"])
+        if current is None or item["priority"]>current["priority"]:
+            needs[item["topic_id"]]=item
+    for item in profile.get("under_assessed_topics",[]):
+        offer({"topic_id":item["topic_id"],"topic":item["topic"],
+            "priority":50,"reason_code":"insufficient_evidence",
+            "explanation":f"Chỉ có {item.get('evidence_count',0)} mục đánh giá tin cậy; cần thêm bằng chứng trước khi kết luận.",
+            "supporting_evidence":{"distinct_assessment_items":item.get("evidence_count",0)},
+            "recommended_activity":"review_material","source_references":[]})
+    for mistake in profile.get("repeated_mistakes",[]):
+        identifier=mistake.get("topic_id")
+        if not identifier: continue
+        wrong_count=mistake.get("wrong_count",mistake.get("reliable_wrong_count",2))
+        offer({"topic_id":identifier,"topic":mistake.get("topic",identifier),"priority":90,
+            "reason_code":"recent_repeated_mistakes",
+            "explanation":f"Câu hỏi này đã sai lặp lại {wrong_count} lần; xem lại nguồn rồi luyện lại.",
+            "supporting_evidence":{"question_id":mistake.get("question_id"),
+                "wrong_count":wrong_count,"reliable_wrong_count":mistake.get("reliable_wrong_count",0)},
+            "recommended_activity":"tutor_review",
+            "source_references":mistake.get("source_references",[])})
+    for topic in profile.get("weak_topics",[]):
+        offer({"topic_id":topic["topic_id"],"topic":topic["topic"],
+            "priority":85,"reason_code":"low_assessed_mastery",
+            "explanation":f"Mức đánh giá hiện tại là {topic['mastery_score']}% trên {topic['evidence_count']} mục tin cậy.",
+            "supporting_evidence":{"mastery_score":topic["mastery_score"],
+                "distinct_assessment_items":topic["evidence_count"]},
+            "recommended_activity":"targeted_quiz","source_references":[]})
+    for topic in profile.get("topic_mastery",[]):
+        practice=topic.get("practice_quiz",{})
+        if (practice.get("distinct_items",0)>=MIN_PRACTICE_ITEMS_FOR_LOW_ACCURACY
+                and practice.get("accuracy_percent") is not None
+                and practice["accuracy_percent"]<PRACTICE_LOW_ACCURACY):
+            offer({"topic_id":topic["topic_id"],"topic":topic["topic"],
+                "priority":70,"reason_code":"low_practice_performance",
+                "explanation":f"Đúng {practice['accuracy_percent']}% trong {practice['distinct_items']} câu practice; đây không phải mastery đánh giá.",
+                "supporting_evidence":practice,"recommended_activity":"targeted_quiz","source_references":[]})
+    for mistake in profile.get("mistake_analysis",[]):
+        if mistake.get("evidence_strength")=="single_observation":
+            identifier=mistake.get("topic_id")
+            if identifier and identifier not in needs:
+                offer({"topic_id":identifier,"topic":next((item.get("topic") for item in profile.get("wrong_answers",[])
+                    if item.get("topic_id")==identifier),identifier),"priority":60,
+                    "reason_code":"observed_wrong_answer","explanation":"Có một câu trả lời chưa chính xác; xem lại giải thích và nguồn trước khi suy luận về lỗi lặp lại.",
+                    "supporting_evidence":mistake.get("observed_evidence",{}),
+                    "recommended_activity":"tutor_review","source_references":mistake.get("source_references",[])})
+    return sorted(needs.values(),key=lambda item:(-item["priority"],item["topic"].casefold(),item["topic_id"]))
 
 
 async def order_study_tasks(provider, tasks):
@@ -97,6 +156,7 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
     reliable_items=defaultdict(dict)
     evidence_quality={"reliable":0,"unverified":0,"invalid":0}
     practice_counts=defaultdict(int)
+    practice_quiz=defaultdict(lambda:{"correct":0,"incorrect":0,"items":set()})
     activities=[]; wrong_answers=[]; mistake_groups=defaultdict(list)
     attempt_ids=set(); accuracy=defaultdict(lambda:{"correct":0,"total":0})
     for row in quiz_rows:
@@ -112,6 +172,10 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
         correct=row.get("correct") is True or row.get("correct")==1
         quality=row.get("assessment_quality","unverified")
         evidence_quality[quality]+=1
+        if resolved and quality=="unverified":
+            practice=practice_quiz[topic_id]
+            practice["correct" if correct else "incorrect"]+=1
+            practice["items"].add(row.get("question_id"))
         if resolved and quality=="reliable":
             accuracy[topic_id]["total"]+=1
             accuracy[topic_id]["correct"]+=int(correct)
@@ -154,7 +218,8 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
             practice_counts[topic_id]+=1
         activities.append({"activity_type":"flashcard_review","topic_id":topic_id,
             "topic":topic,"rating":rating,"timestamp":_iso(row.get("reviewed_at")),
-            "source_id":row.get("flashcard_id"),"card_created_at":_iso(row.get("created_at")),
+            "source_id":row.get("flashcard_id"),"curated_card_id":row.get("curated_card_id"),
+            "card_created_at":_iso(row.get("created_at")),
             "sources":row.get("sources",[])})
     topic_mastery=[]
     for topic_id,label in topic_labels.items():
@@ -173,13 +238,19 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
                              if accuracy_value["total"] else None),
             "quiz_answer_count":accuracy_value["total"],
             "flashcard_review_count":practice_counts[topic_id],
+            "practice_quiz":{"correct":practice_quiz[topic_id]["correct"],
+                "incorrect":practice_quiz[topic_id]["incorrect"],
+                "distinct_items":len(practice_quiz[topic_id]["items"]),
+                "accuracy_percent":(round(100*practice_quiz[topic_id]["correct"]/
+                    (practice_quiz[topic_id]["correct"]+practice_quiz[topic_id]["incorrect"]),2)
+                    if practice_quiz[topic_id]["correct"]+practice_quiz[topic_id]["incorrect"] else None)},
             "mastery_status":"known" if value["mastery_score"] is not None else "unknown"})
     topic_mastery.sort(key=lambda item:(item["topic"].casefold(),item["topic_id"]))
     def activity_time(item):
         return _utc(item.get("timestamp")) or datetime.min.replace(tzinfo=timezone.utc)
 
     repeated=[]
-    for (topic_id,_),items in mistake_groups.items():
+    for (topic_id,item_identity),items in mistake_groups.items():
         if len(items)<2:
             continue
         latest=max(items,key=activity_time)
@@ -190,7 +261,8 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
             definitions=[choice for choice in observed_choices if "giai thừa" not in choice.casefold()]
             if len(definitions)>=2:
                 hypothesis="Có thể đang nhầm mô tả chung về đệ quy với công thức truy hồi của giai thừa."
-        repeated.append({"topic_id":topic_id,"topic":latest["topic"],
+        repeated.append({"topic_id":topic_id,"question_id":latest.get("question_id"),
+            "item_identity":item_identity,"topic":latest["topic"],
             "question":latest["question"],"wrong_count":len(items),"reliable_wrong_count":len(reliable),
             "last_wrong_at":latest["timestamp"],"source_references":latest["sources"],
             "possible_misconception":hypothesis,
@@ -200,6 +272,35 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
                 if hypothesis else "Ôn ví dụ từ học liệu chính thức trước khi tự kiểm tra."
                 if reliable else "Kiểm tra lại chất lượng câu hỏi trước khi dùng kết quả để đánh giá." )})
     repeated.sort(key=lambda item:(-item["wrong_count"],item["topic"].casefold()))
+    repeated_by_key={(item.get("topic_id"),item.get("question_id")):item for item in repeated}
+    mistake_analysis=[]
+    for item in wrong_answers:
+        if item.get("assessment_quality") not in {"reliable","unverified"}:
+            continue
+        pattern=repeated_by_key.get((item.get("topic_id"),item.get("question_id")))
+        category="unknown_or_insufficient_evidence"
+        hypothesis=None
+        strength="single_observation"
+        if pattern and pattern.get("wrong_count",0)>=2:
+            text=f"{item.get('question','')} {item.get('topic','')}".casefold()
+            if any(term in text for term in ("syntax","cú pháp","indent","thụt lề")):
+                category="syntax_misunderstanding"
+            elif any(term in text for term in ("break","continue","while","for","vòng lặp","điều kiện")):
+                category="logic_or_control_flow"
+            elif any(term in text for term in ("kết quả","output","in ra","giá trị trả về")):
+                category="code_output_reasoning"
+            else:
+                category="concept_or_related_concept"
+            hypothesis="Có thể cần ôn lại khái niệm hoặc cách áp dụng được hỏi; đây là tín hiệu lặp lại, không phải chẩn đoán chắc chắn."
+            strength="repeated_same_item"
+        mistake_analysis.append({"question_id":item.get("question_id"),"topic_id":item.get("topic_id"),
+            "mistake_category":category,"observed_evidence":{"selected_answer":item.get("selected_answer"),
+                "correct_answer":item.get("correct_answer"),"assessment_quality":item.get("assessment_quality"),
+                "repeat_count":pattern.get("wrong_count",1) if pattern else 1},
+            "possible_misunderstanding":hypothesis,"evidence_strength":strength,
+            "recommended_remediation":pattern.get("recommendation") if pattern else
+                "Đối chiếu câu trả lời với giải thích và học liệu nguồn trước khi kết luận về lỗi.",
+            "source_references":item.get("sources",[])})
     wrong_answers.sort(key=activity_time,reverse=True)
     activities.sort(key=activity_time,reverse=True)
     weak=[item for item in topic_mastery if item["evidence_count"]>=MIN_EVIDENCE_FOR_WEAK
@@ -213,11 +314,20 @@ def build_learning_profile(*, owner_ref: str, course_id: str,
     catalog=course_catalog(course_id)
     leaves=set(catalog)-{parent for _,parent,_ in catalog.values() if parent}
     assessed={item["topic_id"] for item in topic_mastery if item["evidence_count"]>0}
+    latest_activity=activities[0] if activities else None
+    recency=[(now.astimezone(timezone.utc)-moment).days for item in activities
+             if (moment:=_utc(item.get("timestamp"))) is not None]
     return {"owner_ref":owner_ref,"course_id":course_id,"generated_at":now.isoformat(),
         "completed_quiz_count":len(attempt_ids),"quiz_answer_count":len(quiz_rows),
         "incorrect_answer_count":len(wrong_answers),"flashcard_review_count":len(review_rows),
         "topic_mastery":topic_mastery,"wrong_answers":wrong_answers[:50],
-        "repeated_mistakes":repeated,"recent_activity":activities[:50],
+        "repeated_mistakes":repeated,"mistake_analysis":mistake_analysis[:50],
+        "recent_activity":activities[:50],
+        "last_activity_at":latest_activity.get("timestamp") if latest_activity else None,
+        "activity_recency_days":min(recency) if recency else None,
+        "data_sufficiency":{"assessment":"sufficient" if scores else "insufficient",
+            "practice":"available" if review_rows or any(practice_quiz.values()) else "none",
+            "activity":"available" if activities else "none"},
         "assessment_quality":evidence_quality,
         "assessment_coverage":{"assessed_topics":len(assessed & leaves),"catalog_topics":len(leaves),
                                "scored_topics":len(scores)},
@@ -258,12 +368,37 @@ def _source_details(sources, artifact_json):
     return result
 
 
+def summarize_learning_tasks(plan: dict[str,Any] | None) -> dict[str,Any]:
+    """Project current plan lifecycle state without treating navigation as completion."""
+    tasks=plan.get("tasks",[]) if isinstance(plan,dict) else []
+    projected=[{"task_id":item.get("task_id"),"topic_id":item.get("topic_id"),
+        "topic":item.get("topic"),"task_type":item.get("task_type"),
+        "status":item.get("status"),"reason_code":item.get("reason_code"),
+        "priority":item.get("priority"),"source_materials":item.get("source_materials",[])}
+        for item in tasks if isinstance(item,dict) and item.get("status")!="superseded"]
+    completed=sum(item["status"]=="completed" for item in projected)
+    pending=sum(item["status"]=="pending" for item in projected)
+    return {"plan_id":plan.get("plan_id") if isinstance(plan,dict) else None,
+        "available":isinstance(plan,dict),"completed_count":completed,"pending_count":pending,
+        "tasks":projected}
+
+
+def profile_evidence_fingerprint(profile: dict[str,Any]) -> str:
+    """Stable digest of observed learning evidence, excluding profile generation time."""
+    evidence={key:profile.get(key) for key in (
+        "quiz_answer_count","incorrect_answer_count","flashcard_review_count",
+        "assessment_quality","assessment_coverage","topic_mastery","wrong_answers",
+        "repeated_mistakes","recent_activity","data_sufficiency")}
+    payload=json.dumps(evidence,sort_keys=True,ensure_ascii=False,default=str,separators=(",",":"))
+    return sha256(payload.encode("utf-8")).hexdigest()
+
+
 class PersonalizedLearningService:
     def __init__(self, connect, artifact_repository, publications):
         self.connect=connect; self.artifacts=artifact_repository
         self.publications=publications
 
-    def profile(self, scope: LearningScope) -> dict[str,Any]:
+    def profile(self, scope: LearningScope, *, publication_scope=None) -> dict[str,Any]:
         with self.connect() as conn:
             cursor=conn.cursor()
             quiz_rows=cursor.execute(
@@ -325,13 +460,39 @@ class PersonalizedLearningService:
                     "page_evidence_kind":"verified_original_pdf_page"}]
             review_data.append({"flashcard_id":flashcard_id,"topic":topic,"rating":rating,
                 "reviewed_at":reviewed_at,"created_at":card_created_at,
+                "curated_card_id":curated_source.get("curated_card_id") if isinstance(curated_source,dict) else None,
                 "sources":_source_details(sources,receipt_json)})
         profile=build_learning_profile(owner_ref=scope.owner_id,course_id=scope.course_id,
                                        quiz_rows=quiz_data,review_rows=review_data)
+        # Curated explanations are attached only to mistakes with a registered
+        # topic and a source that is ACTIVE in this authenticated publication scope.
+        if publication_scope is not None:
+            try:
+                bank=load_knowledge_bank()
+                active=self.publications.documents(publication_scope)
+                for mistake in profile.get("wrong_answers",[]):
+                    resolved=resolve_topic(scope.course_id,mistake.get("topic",""))
+                    if not resolved:
+                        continue
+                    source_ids={source.get("document_id") for source in mistake.get("sources",[])
+                                if isinstance(source,dict) and source.get("document_id")}
+                    source_id=next(iter(source_ids)) if len(source_ids)==1 else None
+                    eligible=select_knowledge_entries(bank,scope.course_id,active,source_id)
+                    selected=[item for item in eligible
+                        if (candidate:=resolve_topic(scope.course_id,item.get("topic","")))
+                        and candidate[0]==resolved[0]]
+                    mistake["knowledge_entries"]=[]
+                    for item in selected:
+                        mistake["knowledge_entries"].append({**item,
+                            "related_activities":related_active_items(item,scope.course_id,active)})
+            except (OSError,ValueError,TypeError):
+                pass
         profile["stored_document_mastery"]=[{"document_id":row[0],
             "mastery_score":float(row[1]) if row[1] is not None else None,
             "level":row[2],"confidence":row[3],"evidence_count":row[4],
             "last_updated_at":_iso(row[5])} for row in stored_mastery]
+        profile["learning_tasks"]=summarize_learning_tasks(
+            self.current_plan(scope,publication_scope=publication_scope))
         return profile
 
     def course_materials(self, scope: Any) -> list[dict[str,Any]]:
@@ -352,12 +513,39 @@ class PersonalizedLearningService:
     def plan_tasks(self, scope, profile):
         materials={material["document_id"]:material for material in self.course_materials(scope)}
         bindings=self.publications.active_source_bindings(scope)
+        active_documents=self.publications.documents(scope)
         try:
             card_bank=load_curated_flashcard_bank()
-            active_documents=self.publications.documents(scope)
             available_cards=eligible_curated_flashcards(card_bank,scope.course_key,active_documents)
         except (AttributeError,OSError,ValueError,TypeError):
             available_cards=[]
+        try: quiz_bank=load_curated_question_bank()
+        except (OSError,ValueError,TypeError): quiz_bank={"questions":[]}
+        def matching_quiz(label):
+            try:
+                wanted=resolve_topic(scope.course_key,label)
+                if not wanted: return []
+                for candidate in quiz_bank.get("questions",[]):
+                    resolved=resolve_topic(scope.course_key,candidate.get("topic",""))
+                    if (candidate.get("course_code")==scope.course_key and resolved
+                            and resolved[0]==wanted[0]):
+                        selected=select_curated_questions(quiz_bank,scope.course_key,active_documents,
+                            candidate.get("topic"),"mixed",1,candidate.get("source_binding",{}).get("document_id"))
+                        if selected: return selected
+                return []
+            except (AttributeError,ValueError,TypeError): return []
+        def quiz_task(label,topic_id,reason):
+            items=matching_quiz(label)
+            if not items: return None
+            item=items[0]; source=item.get("source_binding",{})
+            material=materials.get(source.get("document_id"))
+            if not material: return None
+            return {"task_id":uuid4().hex,"topic_id":topic_id,"topic":label,
+                "task_type":"targeted_quiz","estimated_minutes":8,"quiz_difficulty":"mixed",
+                "assessment_mode":"practice","status":"pending","reason":reason,
+                "source_materials":[{"document_id":source["document_id"],
+                    "title":material["title"],"pages":source.get("pdf_page"),
+                    "page_evidence_kind":"verified_original_pdf_page"}]}
         def matching_cards(label):
             wanted=resolve_topic(scope.course_key,label) if isinstance(label,str) else None
             if not wanted: return []
@@ -368,7 +556,12 @@ class PersonalizedLearningService:
             candidates=matching_cards(label)
             if not candidates: return None
             preferred=set(preferred_documents)
-            candidates.sort(key=lambda card:(card["source_binding"]["document_id"] not in preferred,card["id"]))
+            recent_reviews=[item for item in profile.get("recent_activity",[])
+                if item.get("activity_type")=="flashcard_review" and item.get("topic_id")==topic_id
+                and item.get("rating") in {"AGAIN","HARD"} and item.get("curated_card_id")]
+            difficult_ids={item["curated_card_id"] for item in recent_reviews}
+            candidates.sort(key=lambda card:(card["id"] not in difficult_ids,
+                card["source_binding"]["document_id"] not in preferred,card["id"]))
             card=candidates[0]; source=card["source_binding"]
             document=materials.get(source["document_id"])
             if not document: return None
@@ -479,6 +672,36 @@ class PersonalizedLearningService:
             for item in rest:
                 if source_refs(item["topic_id"]):
                     tasks.append(task(item,"review_material",7,"Củng cố kiến thức từ ví dụ đã gặp trong học liệu."))
+        for need in adaptive_learning_needs(profile):
+            if need["reason_code"] not in {"low_practice_performance","recent_repeated_mistakes"}:
+                continue
+            if any(item.get("task_type")=="targeted_quiz" and item.get("topic_id")==need["topic_id"] for item in tasks):
+                continue
+            quiz=quiz_task(need["topic"],need["topic_id"],need["explanation"])
+            if quiz: tasks.append(quiz)
+        available_need_ids={item["topic_id"] for item in adaptive_learning_needs(profile)}
+        mastery_by_topic={item["topic_id"]:item for item in profile.get("topic_mastery",[])}
+        for need in adaptive_learning_needs(profile):
+            catalog_entry=course_catalog(scope.course_key).get(need["topic_id"])
+            parent_id=catalog_entry[1] if catalog_entry else None
+            parent=course_catalog(scope.course_key).get(parent_id) if parent_id else None
+            if not parent or parent_id in available_need_ids:
+                continue
+            parent_evidence=mastery_by_topic.get(parent_id,{}).get("evidence_count",0)
+            if parent_evidence>=MIN_EVIDENCE_FOR_WEAK:
+                continue
+            if any(item.get("topic_id")==parent_id and item.get("task_type")=="targeted_quiz" for item in tasks):
+                continue
+            related_quiz=quiz_task(parent[0],parent_id,
+                f"{need['topic']} liên kết trong danh mục với {parent[0]}; xem đây là chủ đề liên quan, không phải kết luận thiếu tiên quyết.")
+            if related_quiz:
+                related_quiz.update(reason_code="related_concept_support",priority=max(1,need["priority"]-10),
+                    recommendation_explanation=(f"Ôn thêm chủ đề liên quan {parent[0]} theo liên kết danh mục hiện có. "
+                        "Liên kết này không xác nhận quan hệ tiên quyết chính thức."),
+                    supporting_evidence={"target_topic_id":need["topic_id"],
+                        "related_topic_evidence_items":parent_evidence},
+                    source_references=related_quiz.get("source_materials",[]))
+                tasks.append(related_quiz)
         existing_flashcard_topics={item["topic_id"] for item in tasks if item["task_type"]=="generate_flashcard"}
         difficult_reviews=[item for item in profile.get("recent_activity",[])
             if item.get("activity_type")=="flashcard_review" and item.get("rating") in {"AGAIN","HARD"}
@@ -507,6 +730,28 @@ class PersonalizedLearningService:
                     "Bắt đầu ôn bằng một thẻ từ học liệu ACTIVE; đây là practice, chưa phải bằng chứng mastery.",
                     (starter["source_binding"]["document_id"],))
                 if flashcard: tasks.append(flashcard)
+        decisions={item["topic_id"]:item for item in adaptive_learning_needs(profile)}
+        for planned in tasks:
+            if planned.get("reason_code")=="related_concept_support":
+                continue
+            resolved=resolve_topic(scope.course_key,planned.get("topic", "")) if isinstance(planned.get("topic"),str) else None
+            decision=decisions.get(resolved[0]) if resolved else None
+            if decision:
+                planned["priority"]=decision["priority"]
+                planned["reason_code"]=decision["reason_code"]
+                planned["recommendation_explanation"]=decision["explanation"]
+                planned["supporting_evidence"]=decision["supporting_evidence"]
+                planned["source_references"]=decision["source_references"] or planned.get("source_materials",[])
+            elif planned["task_type"]=="introductory_material":
+                planned.update(priority=30,reason_code="curriculum_progression",
+                    recommendation_explanation="Bắt đầu từ học liệu ACTIVE theo thứ tự chương đã được cung cấp.",
+                    supporting_evidence={"data_sufficiency":profile.get("data_sufficiency",{})},
+                    source_references=planned.get("source_materials",[]))
+            else:
+                planned.update(priority=40,reason_code="insufficient_evidence",
+                    recommendation_explanation="Chưa đủ bằng chứng để xếp hạng kiến thức; đây là gợi ý practice.",
+                    supporting_evidence={"assessment_status":profile.get("overall_mastery_status","unknown")},
+                    source_references=planned.get("source_materials",[]))
         return tasks
 
     @staticmethod
@@ -528,13 +773,32 @@ class PersonalizedLearningService:
             "learning_objectives":self.objectives(profile),
             "weak_topics":profile["weak_topics"],"tasks":tasks,
             "created_at":now,"updated_at":now,"profile_snapshot_at":profile["generated_at"],
+            "evidence_fingerprint":profile_evidence_fingerprint(profile),
             "status":"active" if tasks else "empty","cold_start":profile["quiz_answer_count"]==0
                 and profile["flashcard_review_count"]==0}
         return self.visible_plan(scope,self.artifacts.create_study_plan(scope,plan))
 
-    def current_plan(self, scope: Any) -> dict[str,Any] | None:
-        plans=self.artifacts.list("study_plan",scope)
-        return self.visible_plan(scope,plans[-1]["payload"]) if plans else None
+    def current_plan(self, scope: Any, *, publication_scope=None) -> dict[str,Any] | None:
+        # Profile construction uses LearningScope (owner_id/course_id), while
+        # the artifact repository contract uses owner_ref/course_key. Keep the
+        # translation at this boundary and retain the authorized publication
+        # scope for filtering any saved source references.
+        artifact_scope=SimpleNamespace(
+            owner_ref=getattr(scope,"owner_ref",getattr(scope,"owner_id",None)),
+            course_key=getattr(scope,"course_key",getattr(scope,"course_id",None)))
+        plans=self.artifacts.list("study_plan",artifact_scope)
+        if not plans:
+            return None
+        plan=plans[-1]["payload"]
+        if publication_scope is None and all(hasattr(scope,name)
+                for name in ("owner_ref","course_key")):
+            publication_scope=scope
+        if publication_scope is not None:
+            return self.visible_plan(publication_scope,plan)
+        # Without the publication authorization object, do not expose stored
+        # document references through a profile summary.
+        return {**plan,"tasks":[{**task,"source_materials":[]}
+                                for task in plan.get("tasks",[])]}
 
     def visible_plan(self, scope, plan):
         bindings=self.publications.active_source_bindings(scope)
@@ -566,6 +830,9 @@ class PersonalizedLearningService:
         if plan.get("owner_ref")!=scope.owner_ref or plan.get("course_id")!=scope.course_key:
             raise ValueError("learning_scope_forbidden")
         original_payload=json.dumps(plan,ensure_ascii=False,allow_nan=False)
+        evidence_fingerprint=profile_evidence_fingerprint(profile)
+        if (reviewed_task_id is None and plan.get("evidence_fingerprint")==evidence_fingerprint):
+            return self.visible_plan(scope,plan)
         since=_utc(plan.get("created_at"))
         activity=[(observed,item) for item in profile["recent_activity"]
                   if (observed:=_utc(item.get("timestamp"))) is not None]
@@ -632,6 +899,7 @@ class PersonalizedLearningService:
             plan["learning_objectives"]=self.objectives(profile)
             plan["cold_start"]=not (profile["quiz_answer_count"] or profile["flashcard_review_count"])
             plan["profile_snapshot_at"]=profile["generated_at"]
+            plan["evidence_fingerprint"]=evidence_fingerprint
         plan["updated_at"]=datetime.now(timezone.utc).isoformat()
         plan["last_evaluated_at"]=plan["updated_at"]
         plan["remaining_task_count"]=sum(task.get("status")=="pending" for task in plan.get("tasks",[]))

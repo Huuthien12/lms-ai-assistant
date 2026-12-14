@@ -1,4 +1,4 @@
-param([ValidateSet('Start','Check','Stop','Restart')][string]$Action='Start')
+﻿param([ValidateSet('Start','Check','Stop','Restart')][string]$Action='Start')
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $repo=[IO.Path]::GetFullPath($root).TrimEnd('\')

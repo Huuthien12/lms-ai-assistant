@@ -1,0 +1,2136 @@
+{
+  "schema_version": "1.0",
+  "bank_id": "deeptutor_knowledge_v1",
+  "documents": [
+    {
+      "id": "DOC-01",
+      "filename": "5.pdf",
+      "display_name": "Chuong 1.pdf",
+      "course_code": "INT1339",
+      "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page_count": 13
+    },
+    {
+      "id": "DOC-02",
+      "filename": "Chuong 2.pdf",
+      "display_name": "Chuong 2.pdf",
+      "course_code": "INT1339",
+      "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page_count": 17
+    },
+    {
+      "id": "DOC-03",
+      "filename": "Chuong 3.pdf",
+      "display_name": "Chuong 3.pdf",
+      "course_code": "INT1339",
+      "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page_count": 16
+    },
+    {
+      "id": "DOC-04",
+      "filename": "S02_Web_Application_Architectures.pdf",
+      "display_name": "S02_Web_Application_Architectures.pdf",
+      "course_code": "INT2001",
+      "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+      "page_count": 38
+    },
+    {
+      "id": "DOC-05",
+      "filename": "S03_Restful_API_and_API_Design.pdf",
+      "display_name": "S03_Restful_API_and_API_Design.pdf",
+      "course_code": "INT2001",
+      "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+      "page_count": 20
+    },
+    {
+      "id": "DOC-06",
+      "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "display_name": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "course_code": "INT2001",
+      "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+      "page_count": 20
+    }
+  ],
+  "entries": [
+    {
+      "id": "DT-KB-INT1339-01-001",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Functions",
+      "title": "Phân loại hàm",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          2,
+          3
+        ]
+      },
+      "explanation": "Phân loại theo nguồn định nghĩa: hàm có sẵn và hàm do người dùng viết. Tham số là một đặc điểm khác, không phải tiêu chí phân loại này.",
+      "common_mistake": "Hàm có tham số và không có tham số là hai nhóm theo nguồn định nghĩa.",
+      "correction": "Cần phân biệt nguồn định nghĩa với số lượng tham số.",
+      "example": {
+        "text": "print là hàm có sẵn; GiaiPTB1(a,b) là hàm được định nghĩa bằng def trong bài.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-001",
+        "DT-FC-INT1339-01-002",
+        "DT-FC-INT1339-01-003",
+        "DT-FC-INT1339-01-004",
+        "DT-FC-INT1339-01-015",
+        "DT-FC-INT1339-01-019"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-002",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Functions",
+      "title": "Khai báo và gọi hàm",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          3
+        ]
+      },
+      "explanation": "def tạo hàm; gọi tên hàm kèm đối số để thực thi. return chuyển kết quả về nơi gọi.",
+      "common_mistake": "Khai báo hàm đồng nghĩa với gọi hàm.",
+      "correction": "Định nghĩa và thực thi là hai bước khác nhau.",
+      "example": {
+        "text": "s=GiaiPTB1(a,b) nhận kết quả trả về.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-002"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-003",
+        "DT-FC-INT1339-01-004",
+        "DT-FC-INT1339-01-015"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-003",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Functions",
+      "title": "Ngăn xếp lời gọi",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          4,
+          8
+        ]
+      },
+      "explanation": "Lời gọi hoàn thành theo thứ tự ngược với thứ tự lồng lời gọi: vào sau ra trước.",
+      "common_mistake": "Hàm gọi trước luôn kết thúc trước.",
+      "correction": "Hàm bên trong phải hoàn thành trước khi hàm gọi nó tiếp tục.",
+      "example": {
+        "text": "double(3) hoàn thành trước khi chương trình in kết quả.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-003"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-005",
+        "DT-FC-INT1339-01-006"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-004",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Functions",
+      "title": "Docstring",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          4,
+          5
+        ]
+      },
+      "explanation": "Chuỗi tài liệu đặt đầu thân hàm giúp mô tả mục đích sử dụng.",
+      "common_mistake": "Docstring phải đặt sau return.",
+      "correction": "Đặt chuỗi tài liệu ở đầu thân hàm.",
+      "example": {
+        "text": "Max2Num có docstring mô tả tìm max hai số.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-005",
+        "DT-FC-INT1339-01-006"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-005",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Global variables",
+      "title": "Phạm vi biến",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          5
+        ]
+      },
+      "explanation": "Biến được gán trong hàm thông thường là biến cục bộ; global cho phép gán vào biến toàn cục.",
+      "common_mistake": "Gán biến cùng tên trong hàm luôn đổi biến bên ngoài.",
+      "correction": "Phân biệt biến cục bộ và biến toàn cục.",
+      "example": {
+        "text": "g=5 bên ngoài, g=2 cục bộ không đổi g bên ngoài.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-004",
+        "DT-INT1339-01-012"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-007"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-006",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Default parameters",
+      "title": "Tham số mặc định",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          6
+        ]
+      },
+      "explanation": "Giá trị mặc định được dùng khi đối số tương ứng không được truyền.",
+      "common_mistake": "Đối số truyền vào bị giá trị mặc định ghi đè.",
+      "correction": "Đối số được cung cấp thay thế mặc định.",
+      "example": {
+        "text": "Max2Num(10) cho 100; Max2Num(10,20) cho 20.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-006",
+        "DT-INT1339-01-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-009",
+        "DT-FC-INT1339-01-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-007",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Lambda",
+      "title": "Hàm lambda",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          6,
+          7
+        ]
+      },
+      "explanation": "lambda tạo hàm từ một biểu thức, có thể truyền làm đối số cho hàm khác.",
+      "common_mistake": "lambda cần khối lệnh nhiều dòng.",
+      "correction": "Dùng def cho logic nhiều câu lệnh.",
+      "example": {
+        "text": "test(lambda x,y: x*y,3,2) cho 6.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-007",
+        "DT-INT1339-01-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-011",
+        "DT-FC-INT1339-01-018"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-008",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Recursion",
+      "title": "Điều kiện dừng và bước đệ quy",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          8,
+          9
+        ]
+      },
+      "explanation": "Đệ quy gọi lại chính hàm hoặc khái niệm đang định nghĩa. Cần trường hợp dừng và bước tiến về trường hợp đó.",
+      "common_mistake": "Chỉ cần công thức gọi lại, không cần điều kiện dừng.",
+      "correction": "Chọn trường hợp dừng đúng và giảm kích thước bài toán.",
+      "example": {
+        "text": "Với n nguyên dương, 1!=1 và n!=n*(n-1)!; 4!=24.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-005",
+        "DT-INT1339-01-008",
+        "DT-INT1339-01-011",
+        "DT-INT1339-01-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-008",
+        "DT-FC-INT1339-01-016",
+        "DT-FC-INT1339-01-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-009",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Built-in functions",
+      "title": "Làm tròn",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          10
+        ]
+      },
+      "explanation": "round(x,n) làm tròn số đến n chữ số thập phân.",
+      "common_mistake": "round luôn cắt bỏ phần dư.",
+      "correction": "Làm tròn khác với cắt bỏ chữ số.",
+      "example": {
+        "text": "round(11/3,2) cho 3.67.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-010"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-012",
+        "DT-FC-INT1339-01-013"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-01-010",
+      "course_code": "INT1339",
+      "document_id": "DOC-01",
+      "topic": "Built-in functions",
+      "title": "Khoảng ngẫu nhiên",
+      "source": {
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+        "pdf_pages": [
+          10
+        ]
+      },
+      "explanation": "random.randrange(x,y) chọn số nguyên từ x đến trước y.",
+      "common_mistake": "Cận trên y được bao gồm.",
+      "correction": "Cận trên bị loại trừ.",
+      "example": {
+        "text": "randrange(10,20) có thể cho 19, không cho 20.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-01-009"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-01-012",
+        "DT-FC-INT1339-01-013"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-001",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "String",
+      "title": "Phương thức chuỗi",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          1,
+          3
+        ]
+      },
+      "explanation": "upper và lower đổi kiểu chữ; find tìm vị trí chuỗi con; strip bỏ khoảng trắng ở hai đầu theo mặc định.",
+      "common_mistake": "find trả về chính chuỗi con.",
+      "correction": "find trả vị trí hoặc -1 nếu không tìm thấy.",
+      "example": {
+        "text": "'Lan'.upper() cho 'LAN'.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-001",
+        "DT-FC-INT1339-02-002",
+        "DT-FC-INT1339-02-009"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-002",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "String",
+      "title": "Index và slicing",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          2,
+          3
+        ]
+      },
+      "explanation": "Chỉ số bắt đầu từ 0; slicing lấy từ start đến trước stop theo step.",
+      "common_mistake": "stop được lấy vào kết quả.",
+      "correction": "Cận stop không được bao gồm.",
+      "example": {
+        "text": "'Python'[1:4] cho 'yth'.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-006",
+        "DT-INT1339-02-011"
+      ],
+      "related_flashcard_ids": [],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-003",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "List",
+      "title": "Khai báo và truy cập list",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          4,
+          5
+        ]
+      },
+      "explanation": "List chứa nhiều phần tử, truy cập bằng chỉ số và cho phép gán lại phần tử.",
+      "common_mistake": "lst[2] là phần tử thứ hai theo thứ tự đếm thông thường.",
+      "correction": "Chỉ số 2 là phần tử thứ ba.",
+      "example": {
+        "text": "[2,4,6,8][2] cho 6.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-003",
+        "DT-FC-INT1339-02-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-004",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "List",
+      "title": "append và insert",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          6,
+          7
+        ]
+      },
+      "explanation": "append thêm một phần tử cuối list; insert chèn phần tử tại vị trí chỉ định.",
+      "common_mistake": "append chèn vào vị trí tùy ý.",
+      "correction": "Dùng insert khi cần chỉ định vị trí.",
+      "example": {
+        "text": "a=[1,2,3]; a.insert(1,9) tạo [1,9,2,3].",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-002",
+        "DT-INT1339-02-007"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-004",
+        "DT-FC-INT1339-02-005"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-005",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "List",
+      "title": "Đảo và sắp xếp",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          8,
+          9
+        ]
+      },
+      "explanation": "reverse đảo thứ tự hiện có; sort sắp xếp theo giá trị hoặc khóa.",
+      "common_mistake": "reverse luôn sắp xếp giảm dần.",
+      "correction": "Đảo thứ tự không đồng nghĩa với sắp xếp.",
+      "example": {
+        "text": "[8,1,0,2] đảo thành [2,0,1,8].",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-011",
+        "DT-FC-INT1339-02-016"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-006",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "List",
+      "title": "Tham chiếu và sao chép",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          6,
+          12
+        ]
+      },
+      "explanation": "Gán b=a chia sẻ đối tượng list; a[:] tạo bản sao nông.",
+      "common_mistake": "Gán b=a tạo list độc lập.",
+      "correction": "Thay đổi qua b có thể xuất hiện qua a.",
+      "example": {
+        "text": "a=[1,2]; b=a; c=a[:]; b[0]=9 thì a=[9,2], c=[1,2].",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-012"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-005"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-007",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "List",
+      "title": "List đa chiều",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          10
+        ]
+      },
+      "explanation": "List có thể chứa các list con. Nhân list chứa một hàng sẽ lặp tham chiếu hàng đó.",
+      "common_mistake": "[[0]*2]*3 tạo ba hàng độc lập.",
+      "correction": "Tạo từng hàng riêng nếu cần sửa độc lập.",
+      "example": {
+        "text": "a=[[0]*2]*3; a[0][1]=7 làm cả ba hàng thành [0,7].",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-008",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "Tuple",
+      "title": "Tuple và sắp xếp",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          13
+        ]
+      },
+      "explanation": "Tuple hỗ trợ chỉ số, slicing và lồng nhau. sorted trả list mới.",
+      "common_mistake": "sorted(tuple) trả tuple.",
+      "correction": "Kết quả sorted là list.",
+      "example": {
+        "text": "sorted((3,1,2)) cho [1,2,3].",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-003",
+        "DT-INT1339-02-008",
+        "DT-INT1339-02-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-006",
+        "DT-FC-INT1339-02-012",
+        "DT-FC-INT1339-02-018"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-009",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "Dictionary",
+      "title": "Khóa và giá trị",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          14,
+          15
+        ]
+      },
+      "explanation": "Dictionary ánh xạ khóa sang giá trị; có thể thêm bằng gán khóa và xóa bằng del.",
+      "common_mistake": "Dictionary phải truy cập theo vị trí như list.",
+      "correction": "Truy cập bằng khóa.",
+      "example": {
+        "text": "d={'a':1}; d['b']=2; del d['a'] còn {'b':2}.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-004",
+        "DT-INT1339-02-009"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-007",
+        "DT-FC-INT1339-02-013",
+        "DT-FC-INT1339-02-014"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-02-010",
+      "course_code": "INT1339",
+      "document_id": "DOC-02",
+      "topic": "Set",
+      "title": "Tập hợp và phép toán",
+      "source": {
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+        "pdf_pages": [
+          16
+        ]
+      },
+      "explanation": "Set lưu phần tử duy nhất; intersection lấy giao, union lấy hợp, difference lấy hiệu.",
+      "common_mistake": "Giao lấy mọi phần tử của hai tập.",
+      "correction": "Giao chỉ lấy phần tử chung.",
+      "example": {
+        "text": "{1,2,3}.intersection({2,4}) cho {2}.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-02-005",
+        "DT-INT1339-02-010",
+        "DT-INT1339-02-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-02-008",
+        "DT-FC-INT1339-02-015",
+        "DT-FC-INT1339-02-019",
+        "DT-FC-INT1339-02-020"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-001",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "Indentation",
+      "title": "Thụt dòng",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          1
+        ]
+      },
+      "explanation": "Python dùng thụt dòng để xác định khối lệnh; các lệnh cùng cấp có mức thụt dòng nhất quán.",
+      "common_mistake": "Dùng ngoặc nhọn để bao khối if.",
+      "correction": "Dùng dấu hai chấm và thụt dòng.",
+      "example": {
+        "text": "Thân if nằm sâu hơn dòng if.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-001"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-002",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "Boolean expressions",
+      "title": "Biểu thức logic",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          2
+        ]
+      },
+      "explanation": "So sánh tạo giá trị True hoặc False; == kiểm tra bằng nhau.",
+      "common_mistake": "Dùng = để kiểm tra bằng nhau.",
+      "correction": "= là gán, == là so sánh.",
+      "example": {
+        "text": "3==3 cho True.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-002"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-002"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-003",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "Conditional statements",
+      "title": "Rẽ nhánh",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          3,
+          5
+        ]
+      },
+      "explanation": "if/elif kiểm tra theo thứ tự; else xử lý khi không nhánh trước nào được chọn.",
+      "common_mistake": "Mọi elif đúng đều chạy.",
+      "correction": "Chuỗi if/elif chỉ chọn nhánh đúng đầu tiên.",
+      "example": {
+        "text": "Theo thang điểm bài giảng, 7.0 thuộc khá.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-006"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-003",
+        "DT-FC-INT1339-03-009",
+        "DT-FC-INT1339-03-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-004",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "Conditional statements",
+      "title": "pass và sai số số thực",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          4
+        ]
+      },
+      "explanation": "pass giữ chỗ cho khối chưa có xử lý. So sánh số thực có thể dùng ngưỡng sai số tuyệt đối.",
+      "common_mistake": "pass thoát khỏi hàm hoặc vòng lặp.",
+      "correction": "pass không thực hiện hành động; không phải break.",
+      "example": {
+        "text": "abs(a-b)<0.000001 là phép kiểm tra sai số trong ví dụ, viết tương đương math.fabs.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-004"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-005",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "while",
+      "title": "Điều kiện while",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          7,
+          8,
+          9
+        ]
+      },
+      "explanation": "while kiểm tra điều kiện trước mỗi lượt; nếu sai ngay từ đầu thì không chạy thân. Cập nhật biến để tiến tới kết thúc.",
+      "common_mistake": "while luôn chạy ít nhất một lần.",
+      "correction": "Điều kiện được kiểm tra trước thân.",
+      "example": {
+        "text": "while n<1 or n>100 yêu cầu nhập lại khi ngoài khoảng.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-003",
+        "DT-INT1339-03-007",
+        "DT-INT1339-03-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-005",
+        "DT-FC-INT1339-03-011"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-006",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "for",
+      "title": "range và bước nhảy",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          9,
+          10
+        ]
+      },
+      "explanation": "range sinh dãy từ start đến trước stop theo step, kể cả bước âm.",
+      "common_mistake": "range(4) bao gồm 4.",
+      "correction": "range(4) dừng trước 4.",
+      "example": {
+        "text": "range(8,1,-2) sinh 8,6,4,2.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-004",
+        "DT-INT1339-03-008"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-006",
+        "DT-FC-INT1339-03-012",
+        "DT-FC-INT1339-03-013"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-007",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "break",
+      "title": "Thoát vòng lặp",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          11
+        ]
+      },
+      "explanation": "break kết thúc vòng lặp chứa nó, bỏ phần thân còn lại.",
+      "common_mistake": "break chỉ bỏ một lượt.",
+      "correction": "continue mới bỏ một lượt; break thoát vòng.",
+      "example": {
+        "text": "Khi gặp break trong while, không thực hiện các lệnh còn lại của thân lượt đó.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-007"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-008",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "continue",
+      "title": "Bỏ lượt lặp",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          11
+        ]
+      },
+      "explanation": "continue bỏ phần còn lại của lượt hiện tại rồi chuyển tới lượt tiếp theo.",
+      "common_mistake": "continue kết thúc toàn bộ vòng lặp.",
+      "correction": "Vòng lặp vẫn tiếp tục nếu còn lượt.",
+      "example": {
+        "text": "Ví dụ bài giảng bỏ số lẻ chia hết cho 3 khi tính tổng.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-005",
+        "DT-INT1339-03-009"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-008",
+        "DT-FC-INT1339-03-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-009",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "while/else",
+      "title": "else của while",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          12
+        ]
+      },
+      "explanation": "else chạy khi while kết thúc bình thường, không chạy nếu thoát bằng break.",
+      "common_mistake": "else luôn chạy sau while.",
+      "correction": "break bỏ qua else.",
+      "example": {
+        "text": "Ví dụ tính trung bình chỉ in kết quả trong else khi không break.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-010"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-014",
+        "DT-FC-INT1339-03-018"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-010",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "for/else",
+      "title": "else của for",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          13,
+          14
+        ]
+      },
+      "explanation": "else chạy khi for duyệt hết mà không break.",
+      "common_mistake": "else chạy khi gặp break.",
+      "correction": "break bỏ qua else.",
+      "example": {
+        "text": "Ví dụ nhập số âm thì break và không in trung bình.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-012"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-015"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT1339-03-011",
+      "course_code": "INT1339",
+      "document_id": "DOC-03",
+      "topic": "Nested loops",
+      "title": "Vòng lặp lồng nhau",
+      "source": {
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+        "pdf_pages": [
+          15
+        ]
+      },
+      "explanation": "Vòng trong chạy cho từng lượt vòng ngoài.",
+      "common_mistake": "Hai vòng range(4) chỉ tạo 4 cặp.",
+      "correction": "Hai vòng tạo 16 cặp, trong đó 4 cặp có i==j.",
+      "example": {
+        "text": "Ma trận đơn vị cấp 4 có bốn số 1 trên đường chéo.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT1339-03-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT1339-03-019",
+        "DT-FC-INT1339-03-020"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-001",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Software architecture",
+      "title": "Kiến trúc phần mềm",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          4
+        ]
+      },
+      "explanation": "Kiến trúc tổ chức thành phần và quan hệ ở mức hệ thống, ảnh hưởng bảo trì và mở rộng.",
+      "common_mistake": "Kiến trúc chỉ là thiết kế từng hàm.",
+      "correction": "Kiến trúc tập trung quyết định tổ chức tổng thể.",
+      "example": {
+        "text": "Phân chia trách nhiệm và cách giao tiếp là quyết định kiến trúc.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-001"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-002",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Architecture principles",
+      "title": "SoC, SRP, cohesion, coupling",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          5
+        ]
+      },
+      "explanation": "Tách mối quan tâm, giữ trách nhiệm rõ, nhóm phần liên quan và giảm phụ thuộc giữa module.",
+      "common_mistake": "Low Coupling nghĩa là tăng phụ thuộc.",
+      "correction": "Giảm phụ thuộc chặt giữa module.",
+      "example": {
+        "text": "Tách xử lý nghiệp vụ khỏi giao diện là minh họa SoC.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-002",
+        "DT-FC-INT2001-04-003",
+        "DT-FC-INT2001-04-009"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-003",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Client-Server",
+      "title": "Client và server",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          6,
+          7
+        ]
+      },
+      "explanation": "Client gửi yêu cầu và hiển thị; server xử lý nghiệp vụ và dữ liệu.",
+      "common_mistake": "Client-server quy định luôn cấu trúc nội bộ server.",
+      "correction": "Mô hình chỉ phân vai giao tiếp giữa hai phía.",
+      "example": {
+        "text": "Trình duyệt gửi HTTP request, server trả response.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-004"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-004",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Layered Architecture",
+      "title": "Phân lớp",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          8,
+          9
+        ]
+      },
+      "explanation": "Presentation nhận thao tác, Business Logic xử lý nghiệp vụ, Data Access cô lập lưu trữ.",
+      "common_mistake": "Presentation trực tiếp đảm nhiệm mọi truy xuất dữ liệu.",
+      "correction": "Theo mô hình trong bài, mỗi lớp gọi lớp ngay dưới.",
+      "example": {
+        "text": "Data Access thực hiện đọc ghi dữ liệu.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-002"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-005"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-005",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Monolithic",
+      "title": "Ứng dụng nguyên khối",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          10,
+          11
+        ]
+      },
+      "explanation": "Chức năng được đóng gói triển khai như một đơn vị; dễ bắt đầu nhưng khó mở rộng từng phần.",
+      "common_mistake": "Monolithic bắt buộc triển khai mỗi chức năng riêng.",
+      "correction": "Triển khai một khối là đặc điểm chính.",
+      "example": {
+        "text": "Startup nhỏ có thể chọn monolithic.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-006"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-006"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-006",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "MVC",
+      "title": "Model View Controller",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          12,
+          13
+        ]
+      },
+      "explanation": "Model giữ dữ liệu và quy tắc, View hiển thị, Controller điều phối thao tác.",
+      "common_mistake": "View là nơi điều phối toàn bộ nghiệp vụ.",
+      "correction": "Controller điều phối, Model giữ quy tắc.",
+      "example": {
+        "text": "Controller nhận thao tác rồi cập nhật Model.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-003"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-007"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-007",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "MVP",
+      "title": "Presenter",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          16,
+          17,
+          18
+        ]
+      },
+      "explanation": "View thụ động, Presenter làm trung gian với Model.",
+      "common_mistake": "View giao tiếp trực tiếp với Model trong MVP của bài.",
+      "correction": "Presenter điều phối giữa hai bên.",
+      "example": {
+        "text": "Có thể kiểm thử Presenter không cần UI thật.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-007"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-008",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "MVVM",
+      "title": "Data binding",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          16,
+          19,
+          20
+        ]
+      },
+      "explanation": "ViewModel cung cấp dữ liệu và lệnh cho View qua binding.",
+      "common_mistake": "ViewModel chỉ là tên khác của database.",
+      "correction": "ViewModel hỗ trợ trạng thái và tương tác giao diện.",
+      "example": {
+        "text": "Binding đồng bộ View và ViewModel.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-008"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-011"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-009",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "SOA",
+      "title": "Dịch vụ và ESB",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          22,
+          23
+        ]
+      },
+      "explanation": "SOA chia nghiệp vụ thành dịch vụ, thường giao tiếp qua ESB trong mô hình bài giảng.",
+      "common_mistake": "ESB luôn loại bỏ mọi điểm nghẽn.",
+      "correction": "ESB có thể trở thành điểm nghẽn.",
+      "example": {
+        "text": "Tích hợp nhiều hệ thống legacy qua trung gian chung.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-010"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-012"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-010",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Caching",
+      "title": "Cache-aside và write-through",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          24
+        ]
+      },
+      "explanation": "Cache-aside kiểm tra cache trước DB; write-through ghi cache và DB. Cache có thể chứa dữ liệu cũ.",
+      "common_mistake": "Cache hit vẫn luôn phải truy vấn DB.",
+      "correction": "Cache hit có thể trả ngay; cần quản lý độ mới.",
+      "example": {
+        "text": "Cache-aside trả giá trị đã lưu khi hit.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-009",
+        "DT-INT2001-04-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-013"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-011",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "DDD",
+      "title": "Entity và Value Object",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          25,
+          26
+        ]
+      },
+      "explanation": "Entity có định danh xuyên vòng đời; Value Object được phân biệt bằng giá trị. Aggregate nhóm đối tượng, Bounded Context xác định ranh giới ngữ nghĩa.",
+      "common_mistake": "Value Object bắt buộc có ID riêng.",
+      "correction": "Định danh là đặc trưng Entity.",
+      "example": {
+        "text": "Order là ví dụ Entity, Address là ví dụ Value Object.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-004",
+        "DT-INT2001-04-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-008",
+        "DT-FC-INT2001-04-014"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-012",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "Clean Architecture",
+      "title": "Dependency Rule",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          27,
+          28,
+          29,
+          32
+        ]
+      },
+      "explanation": "Domain độc lập hạ tầng; phụ thuộc mã nguồn hướng vào trong. Application định nghĩa interface, Infrastructure hiện thực.",
+      "common_mistake": "Application phải phụ thuộc EF Core để lưu dữ liệu.",
+      "correction": "Định nghĩa interface ở Application và hiện thực ở Infrastructure.",
+      "example": {
+        "text": "IRepository ở Application, EF Core ở Infrastructure.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-011"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-015",
+        "DT-FC-INT2001-04-016",
+        "DT-FC-INT2001-04-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-04-013",
+      "course_code": "INT2001",
+      "document_id": "DOC-04",
+      "topic": "CQRS",
+      "title": "Tách đọc ghi",
+      "source": {
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+        "pdf_pages": [
+          33,
+          34
+        ]
+      },
+      "explanation": "Command thay đổi trạng thái; Query đọc không thay đổi trạng thái. Có thể tách mô hình mà dùng chung DB.",
+      "common_mistake": "CQRS bắt buộc hai database.",
+      "correction": "Tách trách nhiệm đọc ghi không bắt buộc tách DB.",
+      "example": {
+        "text": "CRUD nhỏ có thể không cần CQRS.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-04-005",
+        "DT-INT2001-04-012",
+        "DT-INT2001-04-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-04-019",
+        "DT-FC-INT2001-04-020"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-001",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "REST",
+      "title": "Kiểu kiến trúc REST",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          3
+        ]
+      },
+      "explanation": "REST là kiểu kiến trúc dựa trên các ràng buộc, không phải giao thức riêng.",
+      "common_mistake": "REST là giao thức thay thế HTTP.",
+      "correction": "REST là architectural style.",
+      "example": {
+        "text": "HTTP có thể dùng để hiện thực REST.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-001"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-002",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "REST constraints",
+      "title": "Stateless và các ràng buộc",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          4
+        ]
+      },
+      "explanation": "Mỗi yêu cầu cần đủ thông tin xử lý; server không giữ trạng thái phiên client giữa yêu cầu theo Stateless. Code on Demand là tùy chọn.",
+      "common_mistake": "Stateless cấm lưu dữ liệu nghiệp vụ trong DB.",
+      "correction": "Trạng thái phiên khác dữ liệu tài nguyên.",
+      "example": {
+        "text": "Client-server, cacheable và uniform interface là các ràng buộc khác.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-002"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-002",
+        "DT-FC-INT2001-05-003"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-003",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Richardson Maturity Model",
+      "title": "Các mức trưởng thành",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          5
+        ]
+      },
+      "explanation": "L0 một endpoint kiểu RPC; L1 tài nguyên; L2 verb/status; L3 hypermedia.",
+      "common_mistake": "Có nhiều URI là đạt L3.",
+      "correction": "L3 cần liên kết điều hướng.",
+      "example": {
+        "text": "L2 dùng đúng HTTP method và status.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-005"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-009"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-004",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Resource design",
+      "title": "URI tài nguyên",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          6,
+          7
+        ]
+      },
+      "explanation": "Dùng danh từ số nhiều cho collection, ID trên path và query cho lọc.",
+      "common_mistake": "Tạo URI động từ cho mỗi thao tác CRUD.",
+      "correction": "Dùng method để thể hiện hành động.",
+      "example": {
+        "text": "POST /todos tạo tài nguyên; /users/42/orders?status=done lọc đơn hàng.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-006",
+        "DT-INT2001-05-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-004",
+        "DT-FC-INT2001-05-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-005",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "HTTP methods",
+      "title": "CRUD và HTTP method",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          8
+        ]
+      },
+      "explanation": "GET đọc; POST tạo; PUT thay toàn bộ; PATCH cập nhật một phần; DELETE xóa.",
+      "common_mistake": "PUT và PATCH luôn giống nhau.",
+      "correction": "Phân biệt thay thế toàn bộ và cập nhật một phần.",
+      "example": {
+        "text": "PATCH /todos/1 cập nhật một phần todo.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-003"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-005",
+        "DT-FC-INT2001-05-011"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-006",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "HTTP status codes",
+      "title": "Mã trạng thái",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          9
+        ]
+      },
+      "explanation": "2xx thành công, 3xx chuyển hướng hoặc phản hồi liên quan cache, 4xx lỗi phía client, 5xx lỗi phía server.",
+      "common_mistake": "201 là lỗi tạo dữ liệu.",
+      "correction": "201 Created biểu thị tạo thành công.",
+      "example": {
+        "text": "404 Not Found khi không tìm thấy tài nguyên.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-004"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-006"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-007",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Idempotency",
+      "title": "Safety và idempotency",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          10
+        ]
+      },
+      "explanation": "Safe không yêu cầu thay đổi trạng thái; idempotent nghĩa là lặp cùng yêu cầu có cùng hiệu ứng dự kiến trên server.",
+      "common_mistake": "DELETE phải trả cùng status mỗi lần mới idempotent.",
+      "correction": "Hiệu ứng trạng thái khác với mã phản hồi.",
+      "example": {
+        "text": "DELETE có thể trả 204 rồi 404 nhưng tài nguyên vẫn đã bị xóa.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-007",
+        "DT-INT2001-05-011"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-012",
+        "DT-FC-INT2001-05-016"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-008",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Content negotiation",
+      "title": "Accept và Content-Type",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          11
+        ]
+      },
+      "explanation": "Accept mô tả định dạng client mong muốn; Content-Type mô tả kiểu nội dung thực tế.",
+      "common_mistake": "Accept và Content-Type có cùng vai trò.",
+      "correction": "Phân biệt yêu cầu định dạng với mô tả nội dung.",
+      "example": {
+        "text": "Accept: application/json.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-008"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-007"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-009",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Filtering",
+      "title": "Lọc và tìm kiếm",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          12
+        ]
+      },
+      "explanation": "Dùng query string cho điều kiện lọc tùy chọn, có thể kết hợp nhiều điều kiện.",
+      "common_mistake": "Mỗi bộ lọc phải tạo endpoint riêng.",
+      "correction": "Dùng chung endpoint tài nguyên với query.",
+      "example": {
+        "text": "GET /todos?status=done.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-013"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-010",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Pagination",
+      "title": "Phân trang",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          13
+        ]
+      },
+      "explanation": "Offset dùng page/size; cursor dùng token vị trí. Giới hạn kích thước và cung cấp metadata phù hợp.",
+      "common_mistake": "Cursor và offset là một.",
+      "correction": "Cursor phù hợp hơn khi dữ liệu thay đổi thường xuyên theo bài.",
+      "example": {
+        "text": "GET /todos?page=2&size=20.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-009",
+        "DT-INT2001-05-012"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-014",
+        "DT-FC-INT2001-05-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-011",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "API versioning",
+      "title": "Phiên bản API",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          14
+        ]
+      },
+      "explanation": "Có thể biểu diễn version qua URI, header hoặc query.",
+      "common_mistake": "Version luôn phải đổi URI.",
+      "correction": "Header cho phép giữ URI không đổi.",
+      "example": {
+        "text": "X-Api-Version: 1.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-018"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-012",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "Error handling",
+      "title": "ProblemDetails",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          15
+        ]
+      },
+      "explanation": "ProblemDetails chuẩn hóa cấu trúc lỗi, gồm các trường như type, title, status, detail.",
+      "common_mistake": "Mỗi endpoint nên trả cấu trúc lỗi hoàn toàn khác nhau.",
+      "correction": "Dùng cấu trúc nhất quán cho client.",
+      "example": {
+        "text": "TypedResults.Problem với statusCode 400.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-010"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-015"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-013",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "HATEOAS",
+      "title": "Liên kết điều hướng",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          16
+        ]
+      },
+      "explanation": "Response cung cấp liên kết tới hành động tiếp theo hợp lệ để client không phải tự đoán URI.",
+      "common_mistake": "Chỉ dùng đúng verb là đạt HATEOAS.",
+      "correction": "Cần liên kết hypermedia trong response.",
+      "example": {
+        "text": "_links chứa self và complete trong ví dụ todo.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-05-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-008",
+        "DT-FC-INT2001-05-019"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-05-014",
+      "course_code": "INT2001",
+      "document_id": "DOC-05",
+      "topic": "REST vs RPC",
+      "title": "Tài nguyên và hành động",
+      "source": {
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+        "pdf_pages": [
+          17
+        ]
+      },
+      "explanation": "REST xoay quanh tài nguyên, RPC xoay quanh thao tác gọi từ xa.",
+      "common_mistake": "REST phải đặt URI bằng động từ.",
+      "correction": "REST dùng tài nguyên kết hợp HTTP method.",
+      "example": {
+        "text": "/doSomething là ví dụ URI hướng hành động.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-05-020"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-001",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Minimal API",
+      "title": "Minimal API",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          3,
+          4
+        ]
+      },
+      "explanation": "Khai báo endpoint trực tiếp trên WebApplication, không bắt buộc Controller.",
+      "common_mistake": "Minimal API bắt buộc có Controller.",
+      "correction": "Endpoint có thể khai báo trực tiếp.",
+      "example": {
+        "text": "Program.cs có thể chứa cấu hình và endpoint.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-001"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-001",
+        "DT-FC-INT2001-06-020"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-002",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Application startup",
+      "title": "Khởi tạo ứng dụng",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          6
+        ]
+      },
+      "explanation": "CreateBuilder cấu hình host và dịch vụ, Build tạo app, MapGet đăng ký route, Run khởi động.",
+      "common_mistake": "MapGet tự khởi động server.",
+      "correction": "Run khởi động ứng dụng.",
+      "example": {
+        "text": "app.MapGet(\"/\", () => \"Hi!\"); sau đó app.Run().",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-002"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-002",
+        "DT-FC-INT2001-06-003"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-003",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Routing",
+      "title": "Route và constraint",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          7
+        ]
+      },
+      "explanation": "MapGet/MapPost tương ứng HTTP verb; {id:int} ràng buộc route parameter kiểu int.",
+      "common_mistake": "{id:int} chấp nhận mọi chuỗi.",
+      "correction": "Constraint chỉ khớp giá trị phù hợp kiểu int.",
+      "example": {
+        "text": "/todos/42 khớp /todos/{id:int}.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-006"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-004",
+        "DT-FC-INT2001-06-009"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-004",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Parameter binding",
+      "title": "Nguồn tham số",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          8
+        ]
+      },
+      "explanation": "Binding lấy dữ liệu từ route, query, header, body, form hoặc service tùy cấu hình.",
+      "common_mistake": "Mọi tham số đều lấy từ body.",
+      "correction": "Chỉ định nguồn bằng attribute khi cần.",
+      "example": {
+        "text": "[FromQuery] string q lấy q từ query.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-007"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-005",
+        "DT-FC-INT2001-06-010"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-005",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Dependency injection",
+      "title": "Đăng ký và inject service",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          9
+        ]
+      },
+      "explanation": "Đăng ký service trong builder.Services; handler nhận service qua tham số.",
+      "common_mistake": "Handler phải tự tạo mọi repository.",
+      "correction": "DI container cung cấp service đã đăng ký.",
+      "example": {
+        "text": "builder.Services.AddScoped<IRepo, Repo>();",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-003",
+        "DT-INT2001-06-015"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-006"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-006",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Validation",
+      "title": "Validation .NET 10",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          10
+        ]
+      },
+      "explanation": "AddValidation bật validation tích hợp; DataAnnotations mô tả ràng buộc và request không hợp lệ có thể nhận 400.",
+      "common_mistake": "Range chỉ là mô tả không dùng để kiểm tra.",
+      "correction": "Khi validation đã bật và áp dụng, Range được kiểm tra.",
+      "example": {
+        "text": "Qty=0 vi phạm Range(1,1000).",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-004",
+        "DT-INT2001-06-012"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-007",
+        "DT-FC-INT2001-06-011",
+        "DT-FC-INT2001-06-018"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-007",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "TypedResults",
+      "title": "Kết quả có kiểu",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          11
+        ]
+      },
+      "explanation": "TypedResults cung cấp kiểu kết quả cụ thể và metadata OpenAPI tương ứng.",
+      "common_mistake": "Không tìm thấy vẫn phải trả Ok.",
+      "correction": "Dùng NotFound khi tài nguyên không tồn tại.",
+      "example": {
+        "text": "TypedResults.NotFound().",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-008"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-012"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-008",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Route groups",
+      "title": "Nhóm endpoint",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          12
+        ]
+      },
+      "explanation": "MapGroup chia sẻ tiền tố và cấu hình như authorization, tag, filter.",
+      "common_mistake": "Mỗi endpoint phải lặp lại cấu hình chung.",
+      "correction": "Gắn cấu hình chung lên nhóm.",
+      "example": {
+        "text": "app.MapGroup(\"/todos\").RequireAuthorization().",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-005",
+        "DT-INT2001-06-011"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-013",
+        "DT-FC-INT2001-06-016"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-009",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "OpenAPI",
+      "title": "Tài liệu API",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          13,
+          14
+        ]
+      },
+      "explanation": "AddOpenApi đăng ký dịch vụ; MapOpenApi công bố tài liệu. UI thử API là thành phần riêng.",
+      "common_mistake": "MapOpenApi tự cung cấp mọi giao diện Swagger UI.",
+      "correction": "Tài liệu OpenAPI và UI là hai phần khác nhau.",
+      "example": {
+        "text": "builder.Services.AddOpenApi(); app.MapOpenApi();",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-009"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-008",
+        "DT-FC-INT2001-06-014"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-010",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "API versioning",
+      "title": "Version set",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          15
+        ]
+      },
+      "explanation": "Asp.Versioning.Http hỗ trợ version set và MapToApiVersion cho endpoint.",
+      "common_mistake": "Mọi endpoint trong nhóm tự phục vụ tất cả version.",
+      "correction": "Khai báo version tương ứng cho endpoint.",
+      "example": {
+        "text": "MapToApiVersion(1.0) gắn endpoint với v1.",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-014"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-015"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-011",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "Endpoint filters",
+      "title": "Xử lý trước và sau handler",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          16
+        ]
+      },
+      "explanation": "Filter có thể chạy trước và sau handler thông qua next(ctx), dùng cho logging và kiểm tra bổ sung.",
+      "common_mistake": "Filter luôn thay thế handler.",
+      "correction": "Gọi next để tiếp tục pipeline khi phù hợp.",
+      "example": {
+        "text": "Đo thời gian trước và sau await next(ctx).",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-013"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-017"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-KB-INT2001-06-012",
+      "course_code": "INT2001",
+      "document_id": "DOC-06",
+      "topic": "SSE",
+      "title": "Server-Sent Events",
+      "source": {
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+        "pdf_pages": [
+          17
+        ]
+      },
+      "explanation": "SSE truyền sự kiện một chiều từ server đến client qua HTTP.",
+      "common_mistake": "SSE là kênh hai chiều như WebSocket.",
+      "correction": "SSE phù hợp đẩy thông báo một chiều.",
+      "example": {
+        "text": "Theo dõi tiến trình bằng TypedResults.ServerSentEvents().",
+        "kind": "source_based_illustration"
+      },
+      "related_quiz_ids": [
+        "DT-INT2001-06-010"
+      ],
+      "related_flashcard_ids": [
+        "DT-FC-INT2001-06-019"
+      ],
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    }
+  ],
+  "source_notes": [
+    {
+      "document_id": "DOC-02",
+      "pdf_page": 7,
+      "note": "remove(x) xóa lần xuất hiện đầu tiên của x, không nhất thiết phần tử đầu list; không tạo mục remove từ câu chữ mơ hồ."
+    },
+    {
+      "document_id": "DOC-03",
+      "pdf_page": 11,
+      "note": "Ví dụ break có điều kiện sai n>=100; chỉ dùng định nghĩa break, không dùng ví dụ sai hoặc quiz 03-011."
+    },
+    {
+      "document_id": "DOC-03",
+      "pdf_page": 13,
+      "note": "Slide 25 nhầm while/for; dùng slide 26 và ví dụ trang 14."
+    },
+    {
+      "document_id": "DOC-01",
+      "pdf_page": 11,
+      "note": "time.clock đã lỗi thời; không đưa vào bank."
+    }
+  ]
+}

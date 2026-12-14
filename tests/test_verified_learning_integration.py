@@ -246,6 +246,12 @@ def test_agent_profile_and_plan_are_course_authorized_and_persisted(learning):
     assert ("study_plan",payload["plan_id"]) in state["bindings"]
     stored_owner,stored_course,_=state["bindings"][("study_plan",payload["plan_id"])]
     assert stored_owner and stored_course=="INT1339"
+    profiled=client.get("/learning/courses/INT1339/agent/profile",headers=headers("A"))
+    assert profiled.status_code==200,profiled.text
+    task_snapshot=profiled.json()["learning_tasks"]
+    assert task_snapshot["available"] is True
+    assert task_snapshot["pending_count"]==len(payload["tasks"])
+    assert all(task["source_materials"] for task in task_snapshot["tasks"])
     current=client.get("/learning/courses/INT1339/agent/plan",headers=headers("A"))
     assert current.status_code==200 and current.json()["plan"]["plan_id"]==payload["plan_id"]
 

@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -11,6 +12,8 @@ from agent_evidence_policy import REJECTED_PYTHON_ITEMS, REVIEWED_ITEMS, resolve
 from curated_flashcard_bank import load_curated_flashcard_bank
 from personalized_learning import (
     PersonalizedLearningService,
+    adaptive_learning_needs,
+    summarize_learning_tasks,
     _source_details,
     build_learning_profile,
     canonical_topic_id,
@@ -61,6 +64,137 @@ def test_flashcard_self_rating_records_practice_without_assigning_mastery():
     assert topic["evidence_count"] == 0
     assert topic["flashcard_review_count"] == 1
     assert profile["under_assessed_topics"][0]["topic"] == "Dictionary"
+
+
+def test_profile_reports_practice_performance_and_recency_without_assessed_mastery():
+    now=datetime(2026,12,14,tzinfo=timezone.utc)
+    rows=[]
+    for index,correct in enumerate((True,False,False)):
+        row=quiz_rows(count=1,correct=correct)[0]
+        row.update(question_id=f"practice-{index}",assessment_quality="unverified",
+                   assessment_reason="generated_practice",submitted_at=now.replace(day=10+index))
+        rows.append(row)
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=rows,
+        review_rows=[{"topic":"Vòng lặp while","rating":"AGAIN","flashcard_id":"card-1",
+                      "reviewed_at":now.replace(day=13)}],now=now)
+    topic=next(item for item in profile["topic_mastery"] if item["topic_id"]=="while")
+    assert topic["mastery_score"] is None and topic["evidence_count"]==0
+    assert topic["practice_quiz"]=={"correct":1,"incorrect":2,"distinct_items":3,
+                                    "accuracy_percent":33.33}
+    assert profile["last_activity_at"]==now.replace(day=13).isoformat()
+    assert profile["activity_recency_days"]==1
+    assert profile["data_sufficiency"]=={"assessment":"insufficient","practice":"available",
+                                         "activity":"available"}
+
+
+def test_mistake_analysis_requires_recurrence_for_a_hypothesis():
+    single=quiz_rows(count=1)[0]
+    single["assessment_quality"]="unverified"
+    one=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=[single],review_rows=[])
+    assert one["mistake_analysis"][0]["mistake_category"]=="unknown_or_insufficient_evidence"
+    assert one["mistake_analysis"][0]["possible_misunderstanding"] is None
+    repeated=[{**single,"question_id":"same-item","submitted_at":datetime(2026,12,day,tzinfo=timezone.utc)}
+              for day in (12,13)]
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=repeated,review_rows=[])
+    analysis=profile["mistake_analysis"][0]
+    assert analysis["mistake_category"]=="logic_or_control_flow"
+    assert analysis["evidence_strength"]=="repeated_same_item"
+    assert analysis["observed_evidence"]["repeat_count"]==2
+    assert analysis["source_references"]==single["sources"]
+
+
+def test_adaptive_needs_explain_practice_without_changing_mastery_policy():
+    now=datetime(2026,12,14,tzinfo=timezone.utc)
+    rows=[]
+    for index,correct in enumerate((False,False,True)):
+        row=quiz_rows(count=1,correct=correct)[0]
+        row.update(question_id=f"practice-{index}",assessment_quality="unverified",
+                   submitted_at=now.replace(day=10+index))
+        rows.append(row)
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=rows,
+        review_rows=[],now=now)
+    needs=adaptive_learning_needs(profile)
+    assert needs[0]["reason_code"]=="low_practice_performance"
+    assert needs[0]["priority"]==70
+    assert needs[0]["supporting_evidence"]["distinct_items"]==3
+    assert "practice" in needs[0]["explanation"]
+    assert profile["overall_mastery_status"]=="unknown"
+
+
+def test_new_correct_practice_removes_low_practice_priority_without_claiming_mastery():
+    struggling_rows=[]
+    for index in range(2):
+        row=quiz_rows(count=1,correct=False)[0]
+        row.update(question_id=f"practice-{index}",assessment_quality="unverified",
+                   assessment_reason="generated_practice")
+        struggling_rows.append(row)
+    struggling=build_learning_profile(owner_ref="student-a",course_id="INT1339",
+        quiz_rows=struggling_rows,review_rows=[])
+    before=adaptive_learning_needs(struggling)[0]
+    assert before["reason_code"]=="low_practice_performance"
+    assert before["recommended_activity"]=="targeted_quiz"
+
+    improved_rows=list(struggling_rows)
+    for index in range(2,5):
+        row=quiz_rows(count=1,correct=True)[0]
+        row.update(question_id=f"practice-{index}",assessment_quality="unverified",
+                   assessment_reason="generated_practice")
+        improved_rows.append(row)
+    improved=build_learning_profile(owner_ref="student-a",course_id="INT1339",
+        quiz_rows=improved_rows,review_rows=[])
+    after=adaptive_learning_needs(improved)[0]
+    topic=next(item for item in improved["topic_mastery"] if item["topic_id"]=="while")
+    assert topic["practice_quiz"]["accuracy_percent"]==60.0
+    assert all(item["reason_code"]!="low_practice_performance"
+               for item in adaptive_learning_needs(improved))
+    assert after["reason_code"]=="insufficient_evidence"
+    assert after["priority"]==50
+    assert improved["overall_mastery_status"]=="unknown"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure",["timeout","malformed"])
+async def test_planner_timeout_or_malformed_output_falls_back_to_server_order(failure):
+    class Provider:
+        base_url="http://127.0.0.1:11434"
+
+        async def generate(self,**kwargs):
+            if failure=="timeout":
+                raise TimeoutError("local planner timeout")
+            return SimpleNamespace(status="success",content="not-json")
+
+    tasks=[{"task_id":"review-a","topic_id":"a","topic":"A","task_type":"review_material"},
+           {"task_id":"quiz-a","topic_id":"a","topic":"A","task_type":"targeted_quiz"}]
+    ordered=await order_study_tasks(Provider(),tasks)
+    assert ordered==tasks
+
+
+def test_higher_priority_repeated_mistake_is_not_overridden_by_lower_practice_signal():
+    rows=[]
+    for index in range(2):
+        row=quiz_rows(count=1)[0]
+        row.update(question_id="same-practice-item",assessment_quality="unverified",
+            submitted_at=f"2026-12-{12+index}T00:00:00+00:00")
+        rows.append(row)
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=rows,review_rows=[])
+    need=adaptive_learning_needs(profile)[0]
+    assert need["reason_code"]=="recent_repeated_mistakes"
+    assert need["priority"]==90 and need["supporting_evidence"]["wrong_count"]==2
+
+
+def test_task_profile_snapshot_counts_only_persisted_current_lifecycle_states():
+    snapshot=summarize_learning_tasks({"plan_id":"plan-a","tasks":[
+        {"task_id":"done","topic":"Loops","task_type":"review_material","status":"completed"},
+        {"task_id":"next","topic":"Loops","task_type":"targeted_quiz","status":"pending",
+         "priority":70,"reason_code":"low_practice_performance",
+         "source_materials":[{"document_id":"doc-a","pages":3}]},
+        {"task_id":"old","topic":"Java","task_type":"review_material","status":"superseded"}]})
+    assert snapshot["available"] is True
+    assert snapshot["completed_count"]==1 and snapshot["pending_count"]==1
+    assert [task["task_id"] for task in snapshot["tasks"]]==["done","next"]
+    assert snapshot["tasks"][1]["source_materials"][0]["pages"]==3
+    assert summarize_learning_tasks(None)=={"plan_id":None,"available":False,
+        "completed_count":0,"pending_count":0,"tasks":[]}
 
 
 class FakeArtifacts:
@@ -192,6 +326,57 @@ def test_targeted_quiz_task_uses_approved_difficulty_only_for_its_bound_active_p
     assert quiz["source_materials"][0]["document_id"]==item["active_document_id"]
 
 
+def test_agent_prioritizes_again_card_with_same_stable_curated_identity():
+    bank=load_curated_flashcard_bank()
+    card=next(item for item in bank["flashcards"] if item["course_code"]=="INT1339")
+    binding=card["source_binding"]
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=[],
+        review_rows=[{"topic":card["topic"],"rating":"AGAIN","flashcard_id":"saved-card",
+            "curated_card_id":card["id"],"reviewed_at":"2026-12-14T00:00:00+00:00",
+            "sources":[{"document_id":binding["document_id"],"page":binding["pdf_page"]}]}])
+    service=PersonalizedLearningService(lambda:None,FakeArtifacts(),ActiveBankPublications())
+    tasks=service.plan_tasks(SimpleNamespace(owner_ref="student-a",course_key="INT1339"),profile)
+    task=next(item for item in tasks if item["task_type"]=="generate_flashcard")
+    assert task["source_materials"][0]["document_id"]==binding["document_id"]
+    assert task["source_materials"][0]["pages"]==binding["pdf_page"]
+    assert task["reason_code"]=="insufficient_evidence"
+    assert task["source_references"]
+
+
+def test_low_practice_need_routes_to_exact_active_curated_quiz_only():
+    rows=[]
+    for index in range(2):
+        row=quiz_rows(count=1)[0]
+        row.update(question_id=f"practice-functions-{index}",topic="Functions",
+            assessment_quality="unverified",assessment_reason="generated_practice",
+            submitted_at=f"2026-12-{12+index}T00:00:00+00:00")
+        rows.append(row)
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=rows,review_rows=[])
+    service=PersonalizedLearningService(lambda:None,FakeArtifacts(),ActiveBankPublications())
+    tasks=service.plan_tasks(SimpleNamespace(owner_ref="student-a",course_key="INT1339"),profile)
+    targeted=next(item for item in tasks if item["task_type"]=="targeted_quiz")
+    assert targeted["topic_id"]=="functions" and targeted["topic"]=="Hàm trong Python"
+    assert targeted["assessment_mode"]=="practice" and targeted["quiz_difficulty"]=="mixed"
+    assert targeted["source_materials"][0]["document_id"] in {item["document_id"] for item in service.publications.docs}
+    assert targeted["source_materials"][0]["pages"] is not None
+
+
+def test_advanced_topic_error_can_suggest_source_bound_related_parent_without_claiming_prerequisite():
+    rows=[]
+    for index in range(2):
+        row=quiz_rows(count=1)[0]
+        row.update(question_id="factorial-repeat",topic="Giai thừa đệ quy",
+            assessment_quality="unverified",submitted_at=f"2026-12-{12+index}T00:00:00+00:00")
+        rows.append(row)
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",quiz_rows=rows,review_rows=[])
+    service=PersonalizedLearningService(lambda:None,FakeArtifacts(),ActiveBankPublications())
+    tasks=service.plan_tasks(SimpleNamespace(owner_ref="student-a",course_key="INT1339"),profile)
+    related=next(item for item in tasks if item.get("reason_code")=="related_concept_support")
+    assert related["topic_id"]=="recursion"
+    assert related["source_materials"][0]["pages"] is not None
+    assert "không xác nhận quan hệ tiên quyết" in related["recommendation_explanation"]
+
+
 def test_plan_source_cap_keeps_exact_reviewed_page_ahead_of_older_chunk_refs():
     publications = ApprovedPagePublications()
     publications.active_source_bindings = lambda scope: {publications.document_id: {("old-chunk", "v1", "old-hash")}}
@@ -286,6 +471,37 @@ def test_plan_is_persisted_with_owner_course_and_official_materials():
     quiz_task = next(task for task in plan["tasks"] if task["task_type"] == "targeted_quiz")
     assert "quiz_difficulty" not in quiz_task  # the fixture document is not the approved source
     assert service.current_plan(scope) == plan
+
+
+def test_unchanged_evidence_does_not_write_or_churn_the_saved_plan():
+    artifacts=FakeArtifacts(); state={}
+    scope=SimpleNamespace(owner_ref="student-a",course_key="INT1339")
+    service=PersonalizedLearningService(lambda:FakeConnection(state),artifacts,FakePublications())
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",
+        quiz_rows=quiz_rows(count=2),review_rows=[],now=datetime(2026,12,14,tzinfo=timezone.utc))
+    plan=service.create_plan(scope,profile)
+    snapshot=deepcopy(artifacts.get("study_plan",plan["plan_id"])["payload"])
+    again=service.evaluate_plan(scope,plan["plan_id"],profile)
+    assert again["tasks"]==snapshot["tasks"]
+    assert again["plan_id"]==snapshot["plan_id"]
+    assert "update" not in state and "committed" not in state
+
+
+def test_changed_evidence_adapts_plan_and_keeps_completed_task():
+    artifacts=FakeArtifacts(); state={}
+    scope=SimpleNamespace(owner_ref="student-a",course_key="INT1339")
+    service=PersonalizedLearningService(lambda:FakeConnection(state),artifacts,FakePublications())
+    profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",
+        quiz_rows=quiz_rows(count=2),review_rows=[])
+    plan=service.create_plan(scope,profile)
+    stored=artifacts.get("study_plan",plan["plan_id"])["payload"]
+    stored["tasks"][0]["status"]="completed"
+    updated_profile=build_learning_profile(owner_ref="student-a",course_id="INT1339",
+        quiz_rows=quiz_rows(count=3),review_rows=[])
+    updated=service.evaluate_plan(scope,plan["plan_id"],updated_profile)
+    assert updated["tasks"][0]["status"]=="completed"
+    assert updated["evidence_fingerprint"]!=plan["evidence_fingerprint"]
+    assert state["committed"] is True
 
 
 def test_different_students_receive_plans_from_their_own_learning_evidence():

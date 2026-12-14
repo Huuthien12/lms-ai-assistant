@@ -419,19 +419,19 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     @router.get("/courses/{course_id}/agent/profile")
     async def agent_profile(course_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         return public_agent_profile(profile)
 
     @router.get("/courses/{course_id}/agent/wrong-answers")
     async def agent_wrong_answers(course_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         return {"course_id":scope.course_key,"wrong_answers":profile["wrong_answers"]}
 
     @router.get("/courses/{course_id}/agent/weak-topics")
     async def agent_weak_topics(course_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         return {"course_id":scope.course_key,"weak_topics":profile["weak_topics"],
                 "under_assessed_topics":profile["under_assessed_topics"]}
 
@@ -449,7 +449,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     @router.post("/courses/{course_id}/agent/plan")
     async def agent_create_plan(course_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         current=await run_in_threadpool(personalized.current_plan,scope)
         if current and current.get("status")=="active":
             return public_agent_plan(current)
@@ -462,14 +462,14 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     @router.post("/courses/{course_id}/agent/plans/{plan_id}/evaluate")
     async def agent_evaluate_plan(course_id:str,plan_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         plan=await run_in_threadpool(personalized.evaluate_plan,scope,plan_id,profile)
         return public_agent_plan(plan)
 
     @router.post("/courses/{course_id}/agent/plans/{plan_id}/tasks/{task_id}/reviewed")
     async def agent_mark_material_reviewed(course_id:str,plan_id:str,task_id:str,access=Depends(authorizer)):
         scope=await run_in_threadpool(access.scope,course_id)
-        profile=await run_in_threadpool(personalized.profile,learning_scope(scope))
+        profile=await run_in_threadpool(personalized.profile,learning_scope(scope),publication_scope=scope)
         plan=await run_in_threadpool(personalized.evaluate_plan,scope,plan_id,profile,
                                      reviewed_task_id=task_id)
         return public_agent_plan(plan)
