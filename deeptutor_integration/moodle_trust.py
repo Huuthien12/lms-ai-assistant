@@ -369,8 +369,8 @@ class MoodleTrustBoundary:
         decision = policy.authorize(None, course_id, action)
         return AuthorizedMoodleCourse(principal, binding, scope, decision)
 
-    def discover(self, token: str, selector: int | str) -> tuple[AuthorizedMoodleCourse, list[MoodleResource]]:
-        context = self.authorize(token, selector, CourseAction.SYNC_COURSE_RESOURCE)
+    def _discover(self, token: str, selector: int | str, action: CourseAction) -> tuple[AuthorizedMoodleCourse, list[MoodleResource]]:
+        context = self.authorize(token, selector, action)
         course_id = context.scope.moodle_course_id
         data = self.rest.call(token, "mod_resource_get_resources_by_courses", **{"courseids[0]": course_id})
         if not isinstance(data, dict) or not isinstance(data.get("resources"), list):
@@ -421,6 +421,13 @@ class MoodleTrustBoundary:
         resources.sort(key=lambda item: (item.resource_id, item.document_id))
         return context, resources
 
+    def discover(self, token: str, selector: int | str) -> tuple[AuthorizedMoodleCourse, list[MoodleResource]]:
+        return self._discover(token, selector, CourseAction.SYNC_COURSE_RESOURCE)
+
+    def discover_readable(self, token: str, selector: int | str) -> tuple[AuthorizedMoodleCourse, list[MoodleResource]]:
+        """Discover resources for an enrolled learner without granting management rights."""
+        return self._discover(token, selector, CourseAction.QUERY_COURSE)
+
     def _validate_file_url(self, url: str) -> None:
         try:
             parsed = urlsplit(url)
@@ -434,6 +441,14 @@ class MoodleTrustBoundary:
 
     def download(self, token: str, selector: int | str, document_id: str) -> SourceDocument:
         context, resources = self.discover(token, selector)
+        matched = [resource for resource in resources if resource.document_id == document_id]
+        if len(matched) != 1:
+            raise CourseAccessDeniedError()
+        return self._download_resource(token, context, matched[0])
+
+    def download_readable(self, token: str, selector: int | str, document_id: str) -> SourceDocument:
+        """Fetch one exact Moodle file using learner-level course authorization."""
+        context, resources = self.discover_readable(token, selector)
         matched = [resource for resource in resources if resource.document_id == document_id]
         if len(matched) != 1:
             raise CourseAccessDeniedError()

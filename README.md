@@ -1,11 +1,11 @@
 # DeepTutor LMS AI Assistant
 
-This university project integrates the DeepTutor framework with a Dalat University LMS demonstration application. It provides a FastAPI backend, a Streamlit user interface, course-scoped knowledge bases, and SRS documentation for the intended system.
+This university project integrates the DeepTutor framework with a Dalat University LMS demonstration application. It provides a FastAPI backend, a legacy Streamlit interface, a React interface with the Personalized Learning Agent, course-scoped knowledge bases, and SRS documentation for the intended system.
 
 ## Architecture
 
 ```text
-LMS / Streamlit UI -> FastAPI backend -> DeepTutor knowledge base and RAG -> AI response
+LMS / Streamlit or React UI -> FastAPI backend -> DeepTutor knowledge base and RAG -> AI response
 ```
 
 Course identifiers are mapped to dedicated DeepTutor knowledge bases so material from one course is not retrieved for another course.
@@ -63,6 +63,12 @@ lms-dlu-demo\venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Run the LMS demo
+
+For the current Personalized Learning Agent demo on the verified isolated test database, double-click [`START_AGENT_DEMO.bat`](START_AGENT_DEMO.bat). The matching check and stop entry points are `CHECK_AGENT_DEMO.bat` and `STOP_AGENT_DEMO.bat`; see [`DEMO_GUIDE.md`](DEMO_GUIDE.md). These launchers use ports 8002/3001 and `LMS_DeepTutor_UI_Test`.
+
+For the Agent's evidence policy, API, course scoping, evaluation plan, and current limitations, see [`lms-dlu-demo/PERSONALIZED_LEARNING_AGENT.md`](lms-dlu-demo/PERSONALIZED_LEARNING_AGENT.md). It also links the final acceptance and the current known retrieval and launcher constraints. The demo guide covers startup and operator-led sign-in; lecturer material actions and student learning flows remain subject to Moodle course permissions.
+
+The legacy Streamlit LMS demo below uses ports 8001/8502 and its configured database. It is a separate application path; do not use it to launch the Agent demo.
 
 From Windows, run:
 

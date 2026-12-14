@@ -13,7 +13,7 @@ export type AgentProfile = {
     possible_misconception?: string; recommendation: string; observed_choices: string[]; correct_answer?: string }[];
 };
 export type AgentTask = { task_id: string; topic_id: string; topic: string; task_type: string;
-  estimated_minutes: number; source_materials: { document_id?: string; title?: string; pages?: string | number }[];
+  estimated_minutes: number; quiz_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; flashcard_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; source_materials: { document_id?: string; title?: string; pages?: string | number }[];
   status: string; reason: string };
 export type AgentPlan = { plan_id: string; status: string; cold_start: boolean; tasks: AgentTask[];
   learning_objectives: string[]; updated_at?: string };
@@ -24,7 +24,7 @@ const activities: Record<string, { icon: string; label: string; action: string }
   tutor_review: { icon: '✳', label: 'Hỏi và tự giải thích', action: 'Học cùng Tutor' },
   targeted_quiz: { icon: '☑', label: 'Luyện tập theo chủ đề', action: 'Làm Quiz' },
   diagnostic_quiz: { icon: '☑', label: 'Đánh giá ban đầu', action: 'Làm Quiz' },
-  generate_flashcard: { icon: '▱', label: 'Tạo và ôn một thẻ', action: 'Ôn Flashcard' },
+  generate_flashcard: { icon: '▱', label: 'Ôn thẻ phù hợp', action: 'Bắt đầu ôn tập' },
 };
 const evidenceLabels: Record<Evidence, string> = {
   reliable: 'Đã đối chiếu', unverified: 'Chưa xác minh', invalid: 'Không dùng để đánh giá',
@@ -48,7 +48,11 @@ function Sources({ sources }: { sources: AgentTask['source_materials'] }) {
 function Knowledge({ profile }: { profile: AgentProfile }) {
   const labels = new Map(profile.topic_catalog?.map(topic => [topic.topic_id, topic]));
   const groups = new Map<string, AgentProfile['topic_mastery']>();
-  for (const topic of profile.topic_mastery) {
+  const catalogParents = new Set((profile.topic_catalog ?? []).map(topic => topic.parent_topic_id).filter((id): id is string => Boolean(id)));
+  const topics = profile.topic_mastery.length ? profile.topic_mastery : (profile.topic_catalog ?? [])
+    .filter(topic => !catalogParents.has(topic.topic_id))
+    .map(topic => ({ ...topic, mastery_score: null, evidence_count: 0, confidence: 'LOW' }));
+  for (const topic of topics) {
     let root = labels.get(topic.topic_id);
     if (!root && labels.size) continue;
     while (root?.parent_topic_id && labels.has(root.parent_topic_id)) root = labels.get(root.parent_topic_id);
@@ -57,11 +61,11 @@ function Knowledge({ profile }: { profile: AgentProfile }) {
   }
   return <section className="panel agent-panel">
     <h2>Bản đồ kiến thức</h2>
-    {groups.size === 0 && <p className="hint">Chưa có hoạt động để đánh giá theo chủ đề.</p>}
+    {groups.size === 0 && <p className="hint">Chưa có danh mục chủ đề đã xác minh để hiển thị.</p>}
     {[...groups].map(([label, topics]) => <section className="agent-topic-group" key={label}>
       <h3>{label}</h3>
       {topics.map(topic => <div className="agent-topic" key={topic.topic_id}>
-        <div className="agent-line"><strong>{topic.topic}</strong><span>{topic.mastery_score == null || topic.confidence === 'LOW' ? 'Chưa đủ dữ liệu' : `${topic.mastery_score}%`}</span></div>
+        <div className="agent-line"><strong>{topic.topic}</strong><span>{topic.evidence_count === 0 ? 'Chưa đánh giá' : topic.mastery_score == null || topic.confidence === 'LOW' ? 'Chưa đủ bằng chứng' : `${topic.mastery_score}%`}</span></div>
         {topic.mastery_score != null && topic.confidence !== 'LOW' && <progress max={100} value={topic.mastery_score} aria-label={`Kết quả đã đánh giá: ${topic.topic}`} />}
         <small>{labels.get(topic.parent_topic_id ?? '')?.topic && `${labels.get(topic.parent_topic_id ?? '')?.topic} · `}
           {topic.evidence_count} câu đã đối chiếu{topic.evidence_count > 0 && ` · Độ tin cậy: ${confidenceLabels[topic.confidence] ?? topic.confidence}`}</small>
@@ -116,7 +120,7 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
           const available = hasMaterials && !!activity && task.status === 'pending';
           return <li key={task.task_id} className={task === next ? 'agent-next' : ''}>
             <span className="agent-task-icon" aria-hidden="true">{task.status === 'completed' ? '✓' : activity?.icon ?? '—'}</span>
-            <div><strong>{task.topic}</strong><small>{activity?.label ?? 'Hoạt động'} · {task.estimated_minutes} phút</small>
+            <div><strong>{task.topic}</strong><small>{activity?.label ?? 'Hoạt động'} · Ước tính {task.estimated_minutes} phút</small>
               <p>{task.reason}</p><Sources sources={task.source_materials} /></div>
             <div className="agent-task-actions">{available
               ? <><button className={task === next ? 'primary' : 'secondary'} disabled={busy} onClick={() => open(task)}>{activity.action}</button>

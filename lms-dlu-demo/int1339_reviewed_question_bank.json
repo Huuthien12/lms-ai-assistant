@@ -1,0 +1,832 @@
+{
+  "course_id": "INT1339",
+  "approval": {
+    "status": "approved",
+    "reviewer": "Luong Huu Thien",
+    "date": "2026-12-13",
+    "scope": "isolated INT1339 prototype assessment only; not production or official university certification"
+  },
+  "source_hashes": {
+    "A": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+    "B": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+    "C": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+  },
+  "items": [
+    {
+      "question_id": "INT1339-A01-r2",
+      "reviewed_item_id": "INT1339-A01",
+      "revision": "r2",
+      "topic_id": "functions",
+      "topic_label": "Hàm trong Python",
+      "difficulty": "easy",
+      "chapter": "A",
+      "moodle_document": "Chuong 1.pdf",
+      "source_sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page": 2,
+      "slide": 3,
+      "fingerprint": "a5eb2e9fe00bef8f18d05089708e815379b7ce011ad456f68407194e6cf787b8",
+      "question": {
+        "question_id": "INT1339-A01-r2",
+        "question": "Phát biểu nào mô tả đúng khả năng gọi lại một hàm có tên?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Hàm chỉ được gọi một lần tại nơi định nghĩa."
+          },
+          {
+            "id": "B",
+            "text": "Hàm có thể được gọi nhiều lần tại nhiều vị trí."
+          },
+          {
+            "id": "C",
+            "text": "Mỗi tệp được gọi hàm tối đa một lần."
+          },
+          {
+            "id": "D",
+            "text": "Hàm chỉ được gọi ở dòng ngay sau phần định nghĩa."
+          }
+        ],
+        "correct_option_id": "B",
+        "explanation": "Hàm là khối lệnh có tên và có thể được gọi nhiều lần tại nhiều vị trí.",
+        "reviewed_item_id": "INT1339-A01",
+        "revision": "r2"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+      "active_source_version": "7327f3122bf14783b27edfb84a51c838",
+      "active_source_content_hash": "8e4f7afea17a197645b6211f4640a6b3f28e504ae39c68fea5c7f7ac02939ac7",
+      "source_evidence_text": "Hàm là một khối lệnh thực hiện một công việc hoàn chỉnh (module), được đặt tên và được gọi thực thi nhiều lần tại nhiều vị trí trong chương trình.",
+      "source_evidence_fingerprint": "8024559ac058c5bfee9a7a690247a7a49ffd96f70131d835744d27171d3c930b",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"7327f3122bf14783b27edfb84a51c838\",\"reviewed-page-v1-2-3-8024559ac058c5bfee9a7a69\"]"
+    },
+    {
+      "question_id": "INT1339-A02-r1",
+      "reviewed_item_id": "INT1339-A02",
+      "revision": "r1",
+      "topic_id": "functions",
+      "topic_label": "Hàm trong Python",
+      "difficulty": "easy",
+      "chapter": "A",
+      "moodle_document": "Chuong 1.pdf",
+      "source_sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page": 2,
+      "slide": 3,
+      "fingerprint": "bd5a42945046fb315d44ac1d5e2544b7d9d2b3779756a21420e7bd03b2ce02a1",
+      "question": {
+        "question_id": "INT1339-A02-r1",
+        "question": "Hai loại hàm được nêu trong phần cấu trúc hàm là gì?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Hàm có tham số và hàm không có tham số."
+          },
+          {
+            "id": "B",
+            "text": "Hàm trả về số và hàm trả về chuỗi."
+          },
+          {
+            "id": "C",
+            "text": "Hàm thư viện có sẵn và hàm do người dùng định nghĩa."
+          },
+          {
+            "id": "D",
+            "text": "Hàm gọi một lần và hàm gọi nhiều lần."
+          }
+        ],
+        "correct_option_id": "C",
+        "explanation": "Slide phân loại theo nguồn định nghĩa hàm.",
+        "reviewed_item_id": "INT1339-A02",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+      "active_source_version": "7327f3122bf14783b27edfb84a51c838",
+      "active_source_content_hash": "bd850312e00bbc65ead2a55c048d9879c45e19518bd4bda9f9488d294782f54b",
+      "source_evidence_text": "2 loại hàm:\nHàm thư viện có sẵn\nHàm do người dùng định nghĩa",
+      "source_evidence_fingerprint": "a2366242002b43451c4d84e9d4768125e9209b52cad145c9892181ece126b4d0",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"7327f3122bf14783b27edfb84a51c838\",\"reviewed-page-v1-2-3-a2366242002b43451c4d84e9\"]"
+    },
+    {
+      "question_id": "INT1339-A03-r1",
+      "reviewed_item_id": "INT1339-A03",
+      "revision": "r1",
+      "topic_id": "recursion",
+      "topic_label": "Đệ quy",
+      "difficulty": "easy",
+      "chapter": "A",
+      "moodle_document": "Chuong 1.pdf",
+      "source_sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page": 8,
+      "slide": 16,
+      "fingerprint": "ba45d24d0f04847718058d14e10a2c7148d6e7d6f252fbad6589a3265667344c",
+      "question": {
+        "question_id": "INT1339-A03-r1",
+        "question": "Dấu hiệu nhận biết một thuật toán đệ quy là gì?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Có thao tác gọi lại chính thuật toán đó."
+          },
+          {
+            "id": "B",
+            "text": "Luôn thực hiện đúng một phép tính."
+          },
+          {
+            "id": "C",
+            "text": "Chỉ gọi những thuật toán khác."
+          },
+          {
+            "id": "D",
+            "text": "Lặp thao tác nhưng không có lời gọi lại chính nó."
+          }
+        ],
+        "correct_option_id": "A",
+        "explanation": "Lời gọi lại chính thuật toán là đặc điểm được nêu trong phần đệ quy.",
+        "reviewed_item_id": "INT1339-A03",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+      "active_source_version": "7327f3122bf14783b27edfb84a51c838",
+      "active_source_content_hash": "11c6dfd8fa9802687ccf547cb2b485e22e7cc511911ff43871363b2e5a7aaf99",
+      "source_evidence_text": "Thuật toán đệ quy là thuật toán có chứa thao tác gọi đến nó.",
+      "source_evidence_fingerprint": "581df1acc7dad75f49e5300cd4a99f81a9ba63df8375443400fc579bc4971845",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"7327f3122bf14783b27edfb84a51c838\",\"reviewed-page-v1-8-16-581df1acc7dad75f49e5300c\"]"
+    },
+    {
+      "question_id": "INT1339-A04-r1",
+      "reviewed_item_id": "INT1339-A04",
+      "revision": "r1",
+      "topic_id": "recursion-base-case",
+      "topic_label": "Điều kiện dừng đệ quy",
+      "difficulty": "easy",
+      "chapter": "A",
+      "moodle_document": "Chuong 1.pdf",
+      "source_sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page": 9,
+      "slide": 17,
+      "fingerprint": "7841a6137019006be855b091eea079dbdd9d66cbf07851eba0feb3bd9f776714",
+      "question": {
+        "question_id": "INT1339-A04-r1",
+        "question": "Trong ví dụ giai thừa trên slide 17, hàm trả về gì khi gặp trường hợp dừng?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`0`"
+          },
+          {
+            "id": "B",
+            "text": "`n - 1`"
+          },
+          {
+            "id": "C",
+            "text": "`None`"
+          },
+          {
+            "id": "D",
+            "text": "`1`"
+          }
+        ],
+        "correct_option_id": "D",
+        "explanation": "Khi `n == 0`, nhánh dừng trả về `1` và không gọi lại hàm.",
+        "reviewed_item_id": "INT1339-A04",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+      "active_source_version": "7327f3122bf14783b27edfb84a51c838",
+      "active_source_content_hash": "2c3d15d93a35e16953a85ad107ee78b5a48ec74d28b957b69a0ee8daf14c50b4",
+      "source_evidence_text": "In the source factorial example, factorial(n) returns 1 when n == 0; otherwise it returns n * factorial(n - 1). The example calls factorial(6) and displays 720.",
+      "source_evidence_fingerprint": "110ccf21a9b8e81b97ad277000b46c23edca7fb13447bf41e5eefce85477b19f",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"7327f3122bf14783b27edfb84a51c838\",\"reviewed-page-v1-9-17-110ccf21a9b8e81b97ad2770\"]"
+    },
+    {
+      "question_id": "INT1339-A05-r1",
+      "reviewed_item_id": "INT1339-A05",
+      "revision": "r1",
+      "topic_id": "factorial-recursion",
+      "topic_label": "Giai thừa đệ quy",
+      "difficulty": "medium",
+      "chapter": "A",
+      "moodle_document": "Chuong 1.pdf",
+      "source_sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page": 9,
+      "slide": 17,
+      "fingerprint": "802aacf7844dc9d65b24446490f8d6972b29fcaf1f80738d995ca49a2fed21c0",
+      "question": {
+        "question_id": "INT1339-A05-r1",
+        "question": "Khi chạy ví dụ trên slide 17 với `n = 3`, đối số của lời gọi đệ quy trực tiếp đầu tiên là bao nhiêu?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`0`"
+          },
+          {
+            "id": "B",
+            "text": "`1`"
+          },
+          {
+            "id": "C",
+            "text": "`2`"
+          },
+          {
+            "id": "D",
+            "text": "`3`"
+          }
+        ],
+        "correct_option_id": "C",
+        "explanation": "Nhánh đệ quy gọi `factorial(n - 1)`, nên đối số là `3 - 1 = 2`.",
+        "reviewed_item_id": "INT1339-A05",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+      "active_source_version": "7327f3122bf14783b27edfb84a51c838",
+      "active_source_content_hash": "2c3d15d93a35e16953a85ad107ee78b5a48ec74d28b957b69a0ee8daf14c50b4",
+      "source_evidence_text": "In the source factorial example, factorial(n) returns 1 when n == 0; otherwise it returns n * factorial(n - 1). The example calls factorial(6) and displays 720.",
+      "source_evidence_fingerprint": "110ccf21a9b8e81b97ad277000b46c23edca7fb13447bf41e5eefce85477b19f",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"7327f3122bf14783b27edfb84a51c838\",\"reviewed-page-v1-9-17-110ccf21a9b8e81b97ad2770\"]"
+    },
+    {
+      "question_id": "INT1339-B01-r1",
+      "reviewed_item_id": "INT1339-B01",
+      "revision": "r1",
+      "topic_id": "string",
+      "topic_label": "Chuỗi (String)",
+      "difficulty": "easy",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 3,
+      "slide": 6,
+      "fingerprint": "0660664e7177061c83c2cced2314da40d0c5cfe39d072c43d9d93474727c1d0f",
+      "question": {
+        "question_id": "INT1339-B01-r1",
+        "question": "Gọi `upper()` trên chuỗi `'Nguyen Lan Huong'` cho kết quả nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`'nguyen lan huong'`"
+          },
+          {
+            "id": "B",
+            "text": "`'Nguyen Lan Huong'`"
+          },
+          {
+            "id": "C",
+            "text": "`'NGUYEN Lan Huong'`"
+          },
+          {
+            "id": "D",
+            "text": "`'NGUYEN LAN HUONG'`"
+          }
+        ],
+        "correct_option_id": "D",
+        "explanation": "Tất cả chữ cái trong chuỗi được đổi sang chữ hoa.",
+        "reviewed_item_id": "INT1339-B01",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "7bff048ef559485d244379ca2667b231f5087db214ba9dcf16fcc999aa44dd5f",
+      "source_evidence_text": "In the source example, calling upper() on 'Nguyen Lan Huong' displays 'NGUYEN LAN HUONG'; calling lower() displays 'nguyen lan huong'.",
+      "source_evidence_fingerprint": "e8127f88c589cc2d5d243389a8c3aeb73294aaa8a467b559cff81b1d1753f22b",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-3-6-e8127f88c589cc2d5d243389\"]"
+    },
+    {
+      "question_id": "INT1339-B02-r1",
+      "reviewed_item_id": "INT1339-B02",
+      "revision": "r1",
+      "topic_id": "string",
+      "topic_label": "Chuỗi (String)",
+      "difficulty": "easy",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 3,
+      "slide": 6,
+      "fingerprint": "1f010868756f714dec89357bdafbf46498f33eef5a4796c25bf1f4bcef7ac3de",
+      "question": {
+        "question_id": "INT1339-B02-r1",
+        "question": "Trong chuỗi `'Nguyen Lan Huong'`, thay `'Nguyen'` bằng `'Tran'` cho kết quả nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`'Nguyen Lan Tran'`"
+          },
+          {
+            "id": "B",
+            "text": "`'Tran Lan Huong'`"
+          },
+          {
+            "id": "C",
+            "text": "`'Tran Nguyen Lan Huong'`"
+          },
+          {
+            "id": "D",
+            "text": "`'Lan Huong Tran'`"
+          }
+        ],
+        "correct_option_id": "B",
+        "explanation": "Ví dụ gọi `replace('Nguyen', 'Tran')` để thay đúng đoạn đầu, giữ nguyên phần còn lại.",
+        "reviewed_item_id": "INT1339-B02",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "87906b7043596338a86834b7a6afab6ff102dc9e37a572c0302c6978c383380f",
+      "source_evidence_text": "In the source example, hoten.replace('Nguyen', 'Tran') changes 'Nguyen Lan Huong' to 'Tran Lan Huong'.",
+      "source_evidence_fingerprint": "6c1a4ecbd9fe561b153c1cabf46dead35b5daa460cfd0aacea925234c6ea268b",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-3-6-6c1a4ecbd9fe561b153c1cab\"]"
+    },
+    {
+      "question_id": "INT1339-B03-r1",
+      "reviewed_item_id": "INT1339-B03",
+      "revision": "r1",
+      "topic_id": "list-append",
+      "topic_label": "Phương thức append của list",
+      "difficulty": "medium",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 11,
+      "slide": 22,
+      "fingerprint": "394a001e97c7b8c98a02637454b71ec5c1eae960dc8a7b90e29c5356e2c4b5dd",
+      "question": {
+        "question_id": "INT1339-B03-r1",
+        "question": "Sau `list1.append([9, 99, 'append'])`, phần tử cuối cùng của `list1` là gì?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`9`"
+          },
+          {
+            "id": "B",
+            "text": "`[9, 99, 'append']`"
+          },
+          {
+            "id": "C",
+            "text": "`'append'`"
+          },
+          {
+            "id": "D",
+            "text": "`99`"
+          }
+        ],
+        "correct_option_id": "B",
+        "explanation": "`append` thêm đối số dưới dạng một phần tử duy nhất, nên toàn bộ danh sách con nằm ở cuối.",
+        "reviewed_item_id": "INT1339-B03",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "f99f47f78e195f4061990a7c7b01f39075673ffd635e45a7c4a7b824b502b2d7",
+      "source_evidence_text": "The source's list example uses list1.append([9, 99, 'append']) to add a nested list to list1 to the end of list1; its displayed output shows the new nested list as the final element.",
+      "source_evidence_fingerprint": "7b8c5e57e87c241de91e592590d1eccf0a83a8e3d4450df684fc2ffc6d17342d",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-11-22-7b8c5e57e87c241de91e5925\"]"
+    },
+    {
+      "question_id": "INT1339-B04-r2",
+      "reviewed_item_id": "INT1339-B04",
+      "revision": "r2",
+      "topic_id": "list",
+      "topic_label": "Danh sách List trong Python",
+      "difficulty": "medium",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 11,
+      "slide": 22,
+      "fingerprint": "6865c0225958d67e9b5982b8635411294cde63f0acb934f8377382cadfdc4e54",
+      "question": {
+        "question_id": "INT1339-B04-r2",
+        "question": "Ngay sau khi chạy `list1.extend([2022, 'extend'])`, hai phần tử cuối của `list1` theo thứ tự là gì?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Hai giá trị `'extend'`, `2022`."
+          },
+          {
+            "id": "B",
+            "text": "Hai danh sách `[2022]`, `['extend']`."
+          },
+          {
+            "id": "C",
+            "text": "Hai giá trị `2022`, `'extend'`."
+          },
+          {
+            "id": "D",
+            "text": "Hai giá trị `2022`, `[2022, 'extend']`."
+          }
+        ],
+        "correct_option_id": "C",
+        "explanation": "`extend` thêm từng giá trị của danh sách đối số theo thứ tự xuất hiện.",
+        "reviewed_item_id": "INT1339-B04",
+        "revision": "r2"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "84599b27e1df91378f378ff47d057e515294db31ce96001ec718a6cf69a131cb",
+      "source_evidence_text": "The source example uses list1.extend([2022, \"extend\"]) to add the values 2022 and \"extend\" to the end of list1.",
+      "source_evidence_fingerprint": "3c7840efd7185134c7ec32e8f7c9b279abdee5d45b1c30884e670d7bfb3496b9",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-11-22-3c7840efd7185134c7ec32e8\"]"
+    },
+    {
+      "question_id": "INT1339-B05-r1",
+      "reviewed_item_id": "INT1339-B05",
+      "revision": "r1",
+      "topic_id": "tuple",
+      "topic_label": "Tuple",
+      "difficulty": "easy",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 13,
+      "slide": 25,
+      "fingerprint": "4ad57d79ed2cc15f9ee1ea44e2f985eaac0c6e7b95cac73525289e03179e7493",
+      "question": {
+        "question_id": "INT1339-B05-r1",
+        "question": "Với `tup1 = ('Xin chao', 100, True, 3.14)`, `type(tup1)` trả về kiểu nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`list`"
+          },
+          {
+            "id": "B",
+            "text": "`set`"
+          },
+          {
+            "id": "C",
+            "text": "`dict`"
+          },
+          {
+            "id": "D",
+            "text": "`tuple`"
+          }
+        ],
+        "correct_option_id": "D",
+        "explanation": "Ví dụ hiển thị `<class 'tuple'>` dù các phần tử có nhiều kiểu khác nhau.",
+        "reviewed_item_id": "INT1339-B05",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "6a4a8a40429cfe14ff2150ce9748da529566da6192e772c98d84faf0d73f7783",
+      "source_evidence_text": "The source assigns tup1 = ('Xin chao', 100, True, 3.14); type(tup1) displays <class 'tuple'>.",
+      "source_evidence_fingerprint": "38cf21c7d45e0b84882570b70a4841d663ac350def2054caf4f16fecd24f1ad4",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-13-25-38cf21c7d45e0b84882570b7\"]"
+    },
+    {
+      "question_id": "INT1339-B06-r2",
+      "reviewed_item_id": "INT1339-B06",
+      "revision": "r2",
+      "topic_id": "dictionary",
+      "topic_label": "Dictionary",
+      "difficulty": "easy",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 14,
+      "slide": 28,
+      "fingerprint": "9c712d00b9328176a3229630495b4a50d76a4fc9555852fdef9d116758de485d",
+      "question": {
+        "question_id": "INT1339-B06-r2",
+        "question": "Biểu thức nào trả về toàn bộ khóa của từ điển `dict1` mà không kèm các giá trị?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`dict1.keys()`"
+          },
+          {
+            "id": "B",
+            "text": "`dict1.values()`"
+          },
+          {
+            "id": "C",
+            "text": "`dict1.items()`"
+          },
+          {
+            "id": "D",
+            "text": "`dict1['k3']`"
+          }
+        ],
+        "correct_option_id": "A",
+        "explanation": "`keys()` lấy các khóa. Các phương án còn lại lấy giá trị, các cặp khóa–giá trị hoặc một giá trị tra theo khóa.",
+        "reviewed_item_id": "INT1339-B06",
+        "revision": "r2"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "d79dd943dffc17ff673378e970d5efe178c350c3a25891d4f3af0494cbbb72ac",
+      "source_evidence_text": "The source example uses dict1.keys() to display the dictionary's keys.",
+      "source_evidence_fingerprint": "fb1dcc795011235290e1af03a0df80cbe8e47d6c14abbc5bbe5a779268b29d8f",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-14-28-fb1dcc795011235290e1af03\"]"
+    },
+    {
+      "question_id": "INT1339-B07-r2",
+      "reviewed_item_id": "INT1339-B07",
+      "revision": "r2",
+      "topic_id": "set",
+      "topic_label": "Set",
+      "difficulty": "medium",
+      "chapter": "B",
+      "moodle_document": "Chuong 2.pdf",
+      "source_sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page": 16,
+      "slide": 32,
+      "fingerprint": "e5256c635a5b4256fcea0439939bedbca663f2f4c99e5e64cea6e4b26af89b68",
+      "question": {
+        "question_id": "INT1339-B07-r2",
+        "question": "Cho `s1 = {1, 20, 15}` và `s2 = {20, 8, 10}`. Biểu thức `s1.intersection(s2)` trả về tập hợp nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`{1, 15}`"
+          },
+          {
+            "id": "B",
+            "text": "`{20}`"
+          },
+          {
+            "id": "C",
+            "text": "`{8, 10}`"
+          },
+          {
+            "id": "D",
+            "text": "`{1, 8, 10, 15, 20}`"
+          }
+        ],
+        "correct_option_id": "B",
+        "explanation": "Chỉ `20` thuộc cả hai tập hợp. A và C là các hiệu theo hai chiều, còn D là hợp.",
+        "reviewed_item_id": "INT1339-B07",
+        "revision": "r2"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+      "active_source_version": "564929be45ab462fbcfadb8b522ad3bb",
+      "active_source_content_hash": "6c39d9c82b02f3abb3e3b296796a4841fe01c09775fa1a2a1bce0c80732e8393",
+      "source_evidence_text": "For the source sets s1 = {1, 20, 15} and s2 = {20, 8, 10}, s1.intersection(s2) displays {20}.",
+      "source_evidence_fingerprint": "8be7278afc00c025894648e639ca29331e5bcbc0380476562fddd490eaa40c05",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"564929be45ab462fbcfadb8b522ad3bb\",\"reviewed-page-v1-16-32-8be7278afc00c025894648e6\"]"
+    },
+    {
+      "question_id": "INT1339-C01-r2",
+      "reviewed_item_id": "INT1339-C01",
+      "revision": "r2",
+      "topic_id": "while",
+      "topic_label": "Vòng lặp while",
+      "difficulty": "easy",
+      "chapter": "C",
+      "moodle_document": "Chuong 3.pdf",
+      "source_sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page": 7,
+      "slide": 14,
+      "fingerprint": "54674699223d1159ca61f3ce8475442928f812a430bceed1a3bd0cce11da612c",
+      "question": {
+        "question_id": "INT1339-C01-r2",
+        "question": "Vòng lặp `while` kết thúc bình thường theo điều kiện khi nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Khi lần kiểm tra điều kiện cho kết quả `True`."
+          },
+          {
+            "id": "B",
+            "text": "Khi thân vòng lặp đã chạy một lần dù điều kiện vẫn đúng."
+          },
+          {
+            "id": "C",
+            "text": "Khi điều kiện được kiểm tra và là `False`."
+          },
+          {
+            "id": "D",
+            "text": "Khi gặp và thực thi lệnh `break`."
+          }
+        ],
+        "correct_option_id": "C",
+        "explanation": "Kết quả `False` chấm dứt vòng lặp theo điều kiện, kể cả ở lần kiểm tra đầu tiên. `True` cho phép chạy thân vòng lặp. Số lượt chạy không tự quyết định việc dừng. `break` là lối thoát khác.",
+        "reviewed_item_id": "INT1339-C01",
+        "revision": "r2"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+      "active_source_version": "26e917b60016467daa141f62af20cf76",
+      "active_source_content_hash": "12d0e180d6a4c82f788eba2dfdc35e054bafad2c0409329706f9a4fc166b786d",
+      "source_evidence_text": "A while loop ends when its condition becomes False or when a break statement is used.",
+      "source_evidence_fingerprint": "a563122a86e9740fdaf1e2dcf41ba85e63ab07d86d330ff045049e7f858c41e0",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"26e917b60016467daa141f62af20cf76\",\"reviewed-page-v1-7-14-a563122a86e9740fdaf1e2dc\"]"
+    },
+    {
+      "question_id": "INT1339-C02-r1",
+      "reviewed_item_id": "INT1339-C02",
+      "revision": "r1",
+      "topic_id": "for",
+      "topic_label": "Vòng lặp for",
+      "difficulty": "medium",
+      "chapter": "C",
+      "moodle_document": "Chuong 3.pdf",
+      "source_sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page": 9,
+      "slide": 18,
+      "fingerprint": "0c5f6d08612c5a904b0af71db5d8de2b5c594ce2ee29d2ea6501c9b5287a2ff2",
+      "question": {
+        "question_id": "INT1339-C02-r1",
+        "question": "Nếu `for` duyệt qua `range(1, 10, 2)`, biến lặp nhận dãy giá trị nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "`1, 2, 3, 4, 5, 6, 7, 8, 9`"
+          },
+          {
+            "id": "B",
+            "text": "`2, 4, 6, 8, 10`"
+          },
+          {
+            "id": "C",
+            "text": "`1, 3, 5, 7`"
+          },
+          {
+            "id": "D",
+            "text": "`1, 3, 5, 7, 9`"
+          }
+        ],
+        "correct_option_id": "D",
+        "explanation": "Dãy bắt đầu ở 1, tăng 2 mỗi lần và dừng trước 10.",
+        "reviewed_item_id": "INT1339-C02",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+      "active_source_version": "26e917b60016467daa141f62af20cf76",
+      "active_source_content_hash": "55d6f29ff89958b402c40a906d88f9c6f02aebf64acdedb1564094baa58de0d0",
+      "source_evidence_text": "The source example shows range(1, 10, 2) producing 1, 3, 5, 7, 9.",
+      "source_evidence_fingerprint": "3d8aebce1b9a49d184f7a582d3efd129c39ccb75a80d898264e5b2401d87a196",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"26e917b60016467daa141f62af20cf76\",\"reviewed-page-v1-9-18-3d8aebce1b9a49d184f7a582\"]"
+    },
+    {
+      "question_id": "INT1339-C03-r1",
+      "reviewed_item_id": "INT1339-C03",
+      "revision": "r1",
+      "topic_id": "break",
+      "topic_label": "Lệnh break",
+      "difficulty": "easy",
+      "chapter": "C",
+      "moodle_document": "Chuong 3.pdf",
+      "source_sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page": 11,
+      "slide": 21,
+      "fingerprint": "c07958b128018a8ae95273e3d978b85a790fedead6123859adcda8033b2596cb",
+      "question": {
+        "question_id": "INT1339-C03-r1",
+        "question": "Khi `break` được thực thi bên trong vòng lặp, điều khiển tiếp tục ở đâu (nếu không có khối `else`)?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Ở lệnh sau vòng lặp chứa `break`."
+          },
+          {
+            "id": "B",
+            "text": "Ở lệnh ngay sau `break` trong vòng lặp."
+          },
+          {
+            "id": "C",
+            "text": "Ở lần lặp tiếp theo."
+          },
+          {
+            "id": "D",
+            "text": "Ở đầu chương trình."
+          }
+        ],
+        "correct_option_id": "A",
+        "explanation": "`break` thoát khỏi vòng lặp chứa nó ngay lập tức.",
+        "reviewed_item_id": "INT1339-C03",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+      "active_source_version": "26e917b60016467daa141f62af20cf76",
+      "active_source_content_hash": "0413770822fe7807c82d1cc20ab2458398cfdac2e217cf0ab721d6c1c108d2f6",
+      "source_evidence_text": "The source defines break as a keyword used to exit the loop that contains it.",
+      "source_evidence_fingerprint": "95b685794702fcb0b1762f87411187197d2887f376c5e2a0450dd0f321f712a3",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"26e917b60016467daa141f62af20cf76\",\"reviewed-page-v1-11-21-95b685794702fcb0b1762f87\"]"
+    },
+    {
+      "question_id": "INT1339-C04-r1",
+      "reviewed_item_id": "INT1339-C04",
+      "revision": "r1",
+      "topic_id": "continue",
+      "topic_label": "Lệnh continue",
+      "difficulty": "easy",
+      "chapter": "C",
+      "moodle_document": "Chuong 3.pdf",
+      "source_sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page": 11,
+      "slide": 22,
+      "fingerprint": "5dc3e021dc6128f3e27855ac6585c05052ba4242f160272983631df5a8814faa",
+      "question": {
+        "question_id": "INT1339-C04-r1",
+        "question": "Khi `continue` được thực thi trong một lượt lặp, các lệnh còn lại của lượt đó được xử lý thế nào?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Chạy trước lượt kế tiếp."
+          },
+          {
+            "id": "B",
+            "text": "Bị bỏ qua khi chuyển sang lượt kế tiếp."
+          },
+          {
+            "id": "C",
+            "text": "Chạy lại từ đầu lượt hiện tại."
+          },
+          {
+            "id": "D",
+            "text": "Bị bỏ qua do toàn bộ vòng lặp kết thúc."
+          }
+        ],
+        "correct_option_id": "B",
+        "explanation": "`continue` bỏ phần còn lại của lượt hiện tại và chuyển sang lần kiểm tra hoặc lượt tiếp theo.",
+        "reviewed_item_id": "INT1339-C04",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+      "active_source_version": "26e917b60016467daa141f62af20cf76",
+      "active_source_content_hash": "20f6dab15b4805447de2a3e80f8b041141435adf0ee1b6e4d6ab4a42b0839ecd",
+      "source_evidence_text": "The source defines continue as a keyword that moves to the next loop iteration; statements after continue are not executed for that iteration.",
+      "source_evidence_fingerprint": "58035e8ba233f5d4a70b553b48a4b14c22aaa5683ebf46e1d3aafa074d92912c",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"26e917b60016467daa141f62af20cf76\",\"reviewed-page-v1-11-22-58035e8ba233f5d4a70b553b\"]"
+    },
+    {
+      "question_id": "INT1339-C05-r1",
+      "reviewed_item_id": "INT1339-C05",
+      "revision": "r1",
+      "topic_id": "while-else",
+      "topic_label": "Vòng lặp while/else",
+      "difficulty": "medium",
+      "chapter": "C",
+      "moodle_document": "Chuong 3.pdf",
+      "source_sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page": 12,
+      "slide": 23,
+      "fingerprint": "a3732a2c0e2062b7defd09964319a681ac18e469618a3d32497e6d17d1fdb0c4",
+      "question": {
+        "question_id": "INT1339-C05-r1",
+        "question": "Khi nào khối `else` của vòng `while` chạy, giả sử không có ngoại lệ hay `return`?",
+        "type": "mcq",
+        "options": [
+          {
+            "id": "A",
+            "text": "Sau mỗi lượt lặp."
+          },
+          {
+            "id": "B",
+            "text": "Ngay khi vòng lặp thực thi `break`."
+          },
+          {
+            "id": "C",
+            "text": "Khi điều kiện là `True` trước lượt đầu."
+          },
+          {
+            "id": "D",
+            "text": "Khi vòng lặp kết thúc bình thường mà không thực thi `break`."
+          }
+        ],
+        "correct_option_id": "D",
+        "explanation": "Khối `else` chạy khi vòng lặp kết thúc bình thường, kể cả khi điều kiện sai ngay lần kiểm tra đầu.",
+        "reviewed_item_id": "INT1339-C05",
+        "revision": "r1"
+      },
+      "active_document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+      "active_source_version": "26e917b60016467daa141f62af20cf76",
+      "active_source_content_hash": "a147d63c75ea409e69df5f03248a5733045db03e03c47a422f1e3ccfdc10066a",
+      "source_evidence_text": "The source says the else block of a while loop runs when the loop ends normally, meaning it did not end by using break.",
+      "source_evidence_fingerprint": "278bac164bd7b2b4566d5bdf193b40879215a6a44dafc18bba38182816388362",
+      "source_evidence_kind": "operator_approved_pdf_page",
+      "active_source_id": "ssv1:[\"int1339-python\",\"26e917b60016467daa141f62af20cf76\",\"reviewed-page-v1-12-23-278bac164bd7b2b4566d5bdf\"]"
+    }
+  ]
+}

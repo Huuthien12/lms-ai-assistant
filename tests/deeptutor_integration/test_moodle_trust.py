@@ -272,3 +272,16 @@ def test_multi_file_without_stable_file_ids_is_unavailable(mock_get):
                             result(resources(file("first.pdf"), file("second.pdf")))]
     with pytest.raises(MoodleAuthorizationUnavailableError):
         boundary(Evidence()).discover(PERSON_A, 101)
+
+
+@patch("deeptutor_integration.moodle_trust.requests.post")
+def test_enrolled_student_can_download_exact_resource_without_management_capability(mock_get):
+    pdf=b"%PDF-1.7\nstudent-readable"
+    mock_get.side_effect=[result(site(11)),result([course(101,"A")]),
+                          result(resources(file())),result(content=pdf)]
+    source=boundary().download_readable(PERSON_A,101,DOC_ID)
+    assert source.content==pdf
+    assert source.document_id==DOC_ID
+    assert source.metadata["moodle_course_id"]==101
+    assert len(mock_get.call_args_list)==4
+    assert mock_get.call_args_list[-1].kwargs["params"]=={"token":PERSON_A}

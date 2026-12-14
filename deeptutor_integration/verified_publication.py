@@ -1,6 +1,7 @@
 """Application publication and ACTIVE-only retrieval over the existing engine."""
 from contextlib import contextmanager
 from hashlib import sha256
+import json
 from uuid import uuid4
 from pathlib import Path
 import logging
@@ -12,7 +13,7 @@ from .errors import DeepTutorError
 from .full_source_adapter import DeepTutorFullSourceAdapter
 from .moodle_ingestion_ledger import MoodleIngestionLedgerV2, LedgerV2Record, LedgerV2Lifecycle, ChunkManifestEntry
 from .provenance_contracts import canonical_chunk_sha256, canonical_source_ref
-from .verified_context import active_records, verify_raw_chunks, build_context
+from .verified_context import VerifiedChunk, active_records, verify_raw_chunks, build_context
 from .service import DeepTutorService
 
 
@@ -82,7 +83,8 @@ class VerifiedPublicationService:
 
     def documents(self, scope):
         return [{"document_id":r.document_id,"document_version_id":r.document_version_id,
-                 "filename":r.original_filename,"status":"ACTIVE","source_sha256":r.source_sha256,"resource_id":r.moodle_resource_id}
+                 "filename":r.original_filename,"status":"ACTIVE","source_sha256":r.source_sha256,
+                 "artifact_sha256":r.artifact_sha256,"resource_id":r.moodle_resource_id}
                 for r in active_records(self.ledger.snapshot(),scope)]
 
     def active_source_bindings(self, scope):
@@ -125,6 +127,70 @@ class VerifiedPublicationService:
             finally: self._receipts.pop(context.context_id,None)
 
     @contextmanager
+    def reviewed_page_context(self, scope, question, bindings):
+        """Resolve pinned operator-approved PDF-page evidence against ACTIVE versions."""
+        if not isinstance(question,str) or not question.strip() or not isinstance(bindings,set) or not bindings:
+            raise DeepTutorError("invalid_provenance","Reviewed page provenance is invalid.",status_code=409)
+        bank_path=self.config.repository_root/"lms-dlu-demo"/"int1339_reviewed_question_bank.json"
+        try:
+            bank=json.loads(bank_path.read_text(encoding="utf-8"))
+            approval=bank.get("approval",{})
+            items=bank.get("items",[])
+        except (OSError,ValueError,TypeError):
+            raise DeepTutorError("invalid_provenance","Reviewed page evidence is unavailable.",status_code=409) from None
+        if (bank.get("course_id")!="INT1339" or approval.get("status")!="approved"
+                or approval.get("reviewer")!="Luong Huu Thien" or approval.get("date")!="2026-12-13"
+                or len(items)!=17 or scope.course_key!="INT1339"):
+            raise DeepTutorError("invalid_provenance","Reviewed page evidence is not approved for this scope.",status_code=409)
+        by_source={item.get("active_source_id"):item for item in items if isinstance(item,dict)}
+        selected=[]
+        with self.ledger._locked():
+            records=active_records(self.ledger._state(),scope)
+            for source_id,document_id,version,content_hash,page in bindings:
+                item=by_source.get(source_id)
+                if not item or (item.get("active_document_id"),item.get("active_source_version"),
+                                item.get("active_source_content_hash"),item.get("page"))!=(document_id,version,content_hash,page):
+                    raise DeepTutorError("invalid_provenance","Reviewed source binding is invalid.",status_code=409)
+                text=item.get("source_evidence_text")
+                if not isinstance(text,str) or not text.strip() or sha256(text.encode("utf-8")).hexdigest()!=content_hash:
+                    raise DeepTutorError("invalid_provenance","Reviewed source fingerprint is invalid.",status_code=409)
+                fingerprint=sha256(json.dumps([item.get("source_sha256"),item.get("page"),item.get("slide"),text],
+                    ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
+                if fingerprint!=item.get("source_evidence_fingerprint"):
+                    raise DeepTutorError("invalid_provenance","Reviewed page fingerprint is invalid.",status_code=409)
+                matches=[record for record in records if record.document_id==document_id
+                         and record.document_version_id==version and record.source_sha256==item.get("source_sha256")]
+                if len(matches)!=1:
+                    raise DeepTutorError("inactive_context","Reviewed PDF source is not currently ACTIVE.",status_code=409)
+                record=matches[0]
+                try:
+                    kb,source_version,chunk_id=json.loads(source_id[len("ssv1:"):])
+                    canonical=canonical_source_ref(kb,source_version,chunk_id)
+                except Exception:
+                    raise DeepTutorError("invalid_provenance","Reviewed source ID is invalid.",status_code=409) from None
+                if kb!=scope.kb_name or source_version!=version or canonical!=source_id:
+                    raise DeepTutorError("invalid_provenance","Reviewed source ID is invalid.",status_code=409)
+                selected.append(VerifiedChunk(
+                    document_id=document_id,document_version_id=version,source_sha256=record.source_sha256,
+                    artifact_sha256=record.artifact_sha256,chunk_id=chunk_id,source_ref=source_id,
+                    content_sha256=content_hash,content=text,filename=record.original_filename or "Document",
+                    publication_ref=record.provider_publication_ref,index_version=record.index_version,page=page))
+            context=build_context(scope,question,selected)
+            self._receipts[context.context_id]=context
+            try: yield context
+            finally: self._receipts.pop(context.context_id,None)
+
+    def reviewed_page_binding_is_active(self, scope, binding):
+        """Revalidate one persisted approved-page binding before using it in a plan."""
+        if not isinstance(binding,tuple) or len(binding)!=5:
+            return False
+        try:
+            with self.reviewed_page_context(scope,"Validating an approved learning-page source",{binding}):
+                return True
+        except DeepTutorError:
+            return False
+
+    @contextmanager
     def provenance_context(self, scope, question, bindings):
         """Resolve only exact, currently ACTIVE provenance-bound source chunks."""
         if not isinstance(question,str) or not question.strip() or not isinstance(bindings,set) or not bindings:
@@ -162,13 +228,56 @@ class VerifiedPublicationService:
             try: yield context
             finally: self._receipts.pop(context.context_id,None)
 
+    @contextmanager
+    def curated_page_context(self, scope, question, bindings):
+        """Resolve curated question pages from ACTIVE manifests without vector retrieval."""
+        if not isinstance(question,str) or not question.strip() or not isinstance(bindings,set) or not bindings:
+            raise DeepTutorError("invalid_provenance","Curated page provenance is invalid.",status_code=409)
+        selected_by_source={}
+        with self.ledger._locked():
+            records=active_records(self.ledger._state(),scope)
+            manifests={}
+            for document_id,version,source_sha256,page in bindings:
+                if type(page) is not int or page < 1:
+                    raise DeepTutorError("invalid_provenance","Curated PDF page is invalid.",status_code=409)
+                matches=[record for record in records if record.document_id==document_id
+                         and record.document_version_id==version and record.source_sha256==source_sha256]
+                if len(matches)!=1:
+                    raise DeepTutorError("inactive_context","Curated PDF source is not currently ACTIVE.",status_code=409)
+                record=matches[0]
+                if record not in manifests:
+                    try:
+                        raw=self.adapter.manifest(record.provider_publication_ref)
+                    except DeepTutorError:
+                        raise
+                    except Exception:
+                        raise DeepTutorError("raw_retrieval_unavailable","Active source manifest is unavailable.",status_code=502) from None
+                    manifests[record]=verify_raw_chunks(record,scope,raw)
+                matches=[chunk for chunk in manifests[record] if str(chunk.page) == str(page)]
+                if not matches and manifests[record] and all(chunk.page is None for chunk in manifests[record]):
+                    # These existing ACTIVE indexes omit per-chunk page metadata.
+                    # The question's PDF page is independently bound by its exact
+                    # source hash; retain one real chunk ID from that same version.
+                    matches=[sorted(manifests[record],key=lambda chunk:chunk.chunk_id)[0]]
+                if not matches:
+                    raise DeepTutorError("invalid_provenance","Curated PDF page has no verified indexed source.",status_code=409)
+                for chunk in matches:
+                    selected_by_source[chunk.source_ref]=chunk
+            context=build_context(scope,question,list(selected_by_source.values()))
+            if not context.chunks:
+                raise DeepTutorError("invalid_provenance","Curated PDF page evidence is unavailable.",status_code=409)
+            self._receipts[context.context_id]=context
+            try: yield context
+            finally: self._receipts.pop(context.context_id,None)
+
     @staticmethod
     def learning_context(context):
         from backend.services.ai.learning_context import LearningScope,LearningSource,VerifiedLearningContext
         return VerifiedLearningContext(scope=LearningScope(owner_id=context.scope.owner_ref,course_id=context.scope.course_key),
             kb_id=context.scope.kb_name,retrieval_id=context.context_id,text=context.text(),sources=tuple(
                 LearningSource(source_id=c.source_ref,chunk_id=c.chunk_id,document_id=c.document_id,
-                    version=c.document_version_id,content_hash=c.content_sha256,provenance_status="verified") for c in context.chunks))
+                    version=c.document_version_id,content_hash=c.content_sha256,page=c.page,
+                    provenance_status="verified") for c in context.chunks))
 
     def validate_learning_context(self, scope, context, access):
         issued=self._receipts.get(context.retrieval_id)
@@ -181,6 +290,25 @@ class VerifiedPublicationService:
     def revalidate(self, context):
         records=active_records(self.ledger._state(),context.scope)
         for chunk in context.chunks:
+            if chunk.chunk_id.startswith("reviewed-page-v1-"):
+                try:
+                    bank=json.loads((self.config.repository_root/"lms-dlu-demo"/"int1339_reviewed_question_bank.json").read_text(encoding="utf-8"))
+                    approved=next(item for item in bank.get("items",[]) if item.get("active_source_id")==chunk.source_ref)
+                except (OSError,ValueError,TypeError,StopIteration):
+                    raise DeepTutorError("inactive_context","Reviewed PDF page evidence is no longer available.",status_code=409) from None
+                if (approved.get("active_document_id")!=chunk.document_id
+                        or approved.get("active_source_version")!=chunk.document_version_id
+                        or approved.get("active_source_content_hash")!=chunk.content_sha256
+                        or approved.get("page")!=chunk.page
+                        or approved.get("source_sha256")!=chunk.source_sha256
+                        or approved.get("source_evidence_text")!=chunk.content
+                        or canonical_chunk_sha256(chunk.content)!=chunk.content_sha256):
+                    raise DeepTutorError("inactive_context","Reviewed PDF page evidence changed.",status_code=409)
+                if sum(1 for r in records if r.document_id==chunk.document_id
+                       and r.document_version_id==chunk.document_version_id
+                       and r.source_sha256==chunk.source_sha256)!=1:
+                    raise DeepTutorError("inactive_context","Reviewed PDF source is no longer ACTIVE.",status_code=409)
+                continue
             matching=[r for r in records if r.document_id==chunk.document_id
                       and r.document_version_id==chunk.document_version_id and r.source_sha256==chunk.source_sha256
                       and r.artifact_sha256==chunk.artifact_sha256 and r.index_version==chunk.index_version

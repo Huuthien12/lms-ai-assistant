@@ -1118,8 +1118,17 @@ class QuizService:
                                             category="missing_or_type",field="options.text")
                 normalized_option_text = " ".join(option_text.casefold().split())
                 if normalized_option_text in option_texts:
-                    raise OutputSchemaError("INVALID_QUIZ_SCHEMA: duplicate option text",
-                                            category="duplicate",field="options.text")
+                    # Case changes are meaningful output for explicitly named
+                    # case-conversion operations such as str.upper()/str.lower().
+                    # Allow those distinct literals only when the stem names the
+                    # operation and the option strings themselves are not exact
+                    # duplicates; keep the broader ambiguity guard elsewhere.
+                    case_conversion = bool(re.search(
+                        r"\b(?:upper|lower|casefold)\s*\(\s*\)", text, re.IGNORECASE))
+                    if not case_conversion or option_text.strip() in {
+                            item["text"] for item in normalized_options}:
+                        raise OutputSchemaError("INVALID_QUIZ_SCHEMA: duplicate option text",
+                                                category="duplicate",field="options.text")
                 option_texts.add(normalized_option_text)
                 normalized_options.append({"id": option_id.strip(), "text": option_text.strip()})
             correct_id = question.get("correct_option_id", question.get("correct_answer"))
@@ -1364,7 +1373,8 @@ class QuizService:
                 "properties":{"questions":{"type":"array","minItems":question_count,
                     "maxItems":question_count,"items":{"type":"object",
                         "properties":{"question":{"type":"string"},
-                            "correct_answer":{"type":"string"},
+                            "correct_answer":{"type":"string",
+                                "enum":list(dict.fromkeys(candidate["text"] for candidate in candidates))},
                             "distractors":{"type":"array","minItems":3,"maxItems":3,
                                 "items":{"type":"string"}},
                             "explanation":{"type":"string"}},

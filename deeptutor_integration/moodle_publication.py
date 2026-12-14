@@ -1,5 +1,6 @@
 """Tho source signals into the sole Thiện publication authority."""
 from dataclasses import asdict
+from hashlib import sha256
 from .moodle_trust import source_version,lifecycle_signals,MoodleSourceVersion
 from .document_normalizer import DocumentNormalizer
 from .moodle_ingestion_ledger import MoodleIngestionLedgerV2
@@ -54,3 +55,22 @@ class MoodlePublicationAdapter:
             normalized=self.normalizer.normalize(document)
             access.reauthorize(scope,CourseAction.SYNC_COURSE_RESOURCE)
             return self.publications.publish(scope,normalized)
+
+    def read_active_document(self,access,course,document_id):
+        """Return original bytes only when they still match an ACTIVE publication."""
+        scope=access.scope(course)
+        matches=[record for record in active_records(self.publications.ledger.snapshot(),scope)
+                 if record.document_id==document_id]
+        if len(matches)!=1:
+            raise DeepTutorError("document_not_found","This learning material is no longer available.",status_code=404)
+        record=matches[0]
+        source=access.boundary.download_readable(access._token,scope.moodle_course_id,record.document_id)
+        access.reauthorize(scope)
+        metadata=source.metadata
+        if (source.course_id.casefold()!=scope.course_key.casefold() or source.document_id!=record.document_id
+                or source.filename!=record.original_filename or sha256(source.content).hexdigest()!=record.source_sha256
+                or metadata.get("moodle_namespace")!=scope.source_namespace
+                or metadata.get("moodle_course_id")!=scope.moodle_course_id
+                or metadata.get("moodle_resource_id")!=record.moodle_resource_id):
+            raise DeepTutorError("source_version_mismatch","The original file no longer matches its ACTIVE publication.",status_code=409)
+        return source

@@ -14,6 +14,7 @@ from learning_access import learning_auth_unavailable, require_scope
 
 from backend.services.ai.grading_service import GradingService
 from backend.services.ai.quiz_service import QuizService
+from agent_evidence_policy import REVIEWED_ITEMS, assess_question, course_catalog
 
 TRUSTED_QUESTION_PROVENANCE_VERSION = 1
 
@@ -119,6 +120,43 @@ class QuizRepository:
         with self.connect() as conn:
             return self._quiz_from_cursor(conn.cursor(), quiz_id)
 
+    def assessment_candidates(self, course_id, topic_labels, difficulty):
+        """Read definitions only. Attempts and learner answers are never queried."""
+        placeholders = ",".join("?" for _ in topic_labels)
+        if not placeholders:
+            return []
+        with self.connect() as conn:
+            rows = conn.cursor().execute(
+                "SELECT TOP (100) topic, questions_json, context_json FROM dbo.QuizDefinitions "
+                f"WHERE course_id=? AND difficulty=? AND topic IN ({placeholders}) "
+                "AND context_json IS NOT NULL ORDER BY created_at DESC, quiz_id",
+                course_id, difficulty, *topic_labels,
+            ).fetchall()
+        candidates = []
+        for topic, questions, context in rows:
+            try:
+                stored_context = VerifiedLearningContext.model_validate_json(context)
+                items = _trusted_questions(json.loads(questions), stored_context)
+            except (ValueError, TypeError, AttributeError):
+                continue
+            candidates.append({"course_id": course_id, "topic": topic, "difficulty": difficulty,
+                               "questions": items, "learning_context": stored_context})
+        return candidates
+
+    def attempted_question_ids(self, course_id, student_id, topic_labels):
+        """Return distinct answered item IDs so a later review can prefer unseen items."""
+        placeholders=",".join("?" for _ in topic_labels)
+        if not placeholders:
+            return set()
+        with self.connect() as conn:
+            rows=conn.cursor().execute(
+                "SELECT DISTINCT a.question_id FROM dbo.QuizAnswers a "
+                "JOIN dbo.QuizAttempts t ON t.attempt_id=a.attempt_id "
+                "JOIN dbo.QuizDefinitions d ON d.quiz_id=t.quiz_id "
+                f"WHERE t.course_id=? AND t.student_id=? AND d.topic IN ({placeholders})",
+                course_id,student_id,*topic_labels).fetchall()
+        return {row[0] for row in rows if isinstance(row[0],str)}
+
     def quiz_for_student(self, quiz_id: str, scope: LearningScope) -> dict[str, Any]:
         quiz = self.quiz(quiz_id)
         if quiz is None:
@@ -190,8 +228,11 @@ class QuizRepository:
                 for result in graded["results"]:
                     cursor.execute("INSERT INTO dbo.QuizAnswers (attempt_id, question_id, selected_option_id, correct) VALUES (?, ?, ?, ?)", attempt_id, result["question_id"], result["selected_option_id"], result["correct"])
                 if self.evidence is not None:
+                    practice_ids={question["question_id"] for question in quiz["questions"]
+                                  if question.get("assessment_use")=="practice"}
                     self.evidence.record_quiz(cursor, attempt_id=attempt_id, student_id=row[2], course_id=row[3], topic=quiz["topic"], results=graded["results"],
-                                              topic_by_question=_verified_chapter_topics(quiz["questions"]))
+                                              topic_by_question=_verified_chapter_topics(quiz["questions"]),
+                                              practice_question_ids=practice_ids)
                 cursor.execute("UPDATE dbo.QuizAttempts SET status='SUBMITTED', submitted_at=? WHERE attempt_id=? AND status='IN_PROGRESS'", now, attempt_id)
                 if cursor.rowcount != 1:
                     raise ValueError("already_submitted")
@@ -286,9 +327,24 @@ def _trusted_questions(questions: list[dict[str, Any]],
             if sources:
                 question["source_metadata"] = sources
         stored={"question_id": question_id, **question}
+        # Preserve server-validated lifecycle metadata for the pending curated bank.
+        # These flags are never projected to clients before submission.
+        for key in ("assessment_use", "review_status", "assessment_eligible", "curated_source_binding", "curated_topic"):
+            if key in original:
+                stored[key] = original[key]
         provenance=_trusted_provenance(stored,learning_context)
         if provenance is not None:
             stored["trusted_provenance"]=provenance
+        reviewed=REVIEWED_ITEMS.get(question_id)
+        if reviewed and learning_context is not None:
+            entry=course_catalog(learning_context.scope.course_id).get(reviewed.get("topic_id"))
+            context_sources={source.source_id:source for source in learning_context.sources
+                             if source.provenance_status=="verified"}
+            linked=[context_sources[item["source_id"]] for item in (source_metadata or [])
+                    if isinstance(item,dict) and item.get("source_id") in context_sources]
+            if entry and linked and assess_question(learning_context.scope.course_id,entry[0],
+                    stored,[source.model_dump() for source in linked])[0]=="reliable":
+                stored["assessment_topic_id"]=reviewed["topic_id"]
         result.append(stored)
     return result
 
@@ -305,8 +361,11 @@ def _trusted_provenance(question: dict[str, Any],
     for item in question.get("source_metadata",[]):
         source=sources.get(item.get("source_id")) if isinstance(item,dict) else None
         if source is not None:
-            bindings.append({"source_id":source.source_id,"chapter_id":source.document_id,
-                             "version":source.version,"content_hash":source.content_hash})
+            binding={"source_id":source.source_id,"chapter_id":source.document_id,
+                     "version":source.version,"content_hash":source.content_hash}
+            if source.page is not None:
+                binding["page"]=source.page
+            bindings.append(binding)
     if not bindings:
         return None
     unique={binding["source_id"]:binding for binding in bindings}

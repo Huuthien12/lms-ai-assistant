@@ -333,6 +333,8 @@ async def test_exact_count_and_structured_item_contract(mock_orchestrator):
     assert call["response_format"]["type"] == "json_schema"
     assert schema["properties"]["questions"]["minItems"] == 2
     assert schema["properties"]["questions"]["maxItems"] == 2
+    assert schema["properties"]["questions"]["items"]["properties"]["correct_answer"]["enum"] == [
+        candidate["locked_answer_phrase"] for candidate in json.loads(call["prompt"])["question_candidates"]]
     assert schema["properties"]["questions"]["items"]["required"] == [
         "question","correct_answer","distractors","explanation"]
     payload=json.loads(call["prompt"])

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { backend, getToken, sameOrigin } from '../../../../lib/session';
 export const runtime='nodejs';
-const allowed=/^\/(?:auth\/me|learning\/(?:courses\/[A-Za-z0-9_-]+\/(?:overview|documents(?:\/[A-Za-z0-9._:-]+\/sync)?|resources|history|chat|quizzes|flashcards|progress|recommendations)|quizzes\/[A-Za-z0-9_-]+\/attempts|attempts\/[A-Za-z0-9_-]+\/(?:submit|review|review-flashcards)|flashcards\/[A-Za-z0-9_-]+\/reviews))$/;
+const allowed=/^\/(?:auth\/me|learning\/(?:courses\/[A-Za-z0-9_-]+\/(?:overview|documents(?:\/[A-Za-z0-9._:-]+\/(?:sync|file))?|resources|history|chat|quizzes|flashcards|flashcard-decks|progress|recommendations)|quizzes\/[A-Za-z0-9_-]+\/attempts|attempts\/[A-Za-z0-9_-]+\/(?:submit|review|review-flashcards)|flashcards\/[A-Za-z0-9_-]+\/reviews))$/;
 const allowedDelete=/^\/learning\/courses\/[A-Za-z0-9_-]+\/history$/;
 const allowedUnpublish=/^\/learning\/courses\/[A-Za-z0-9_-]+\/documents\/[A-Za-z0-9._:-]+$/;
 const allowedAgentReads=/^\/learning\/courses\/[A-Za-z0-9_-]+\/agent\/(?:profile|wrong-answers|weak-topics|materials|plan)$/;
@@ -22,6 +22,12 @@ async function proxy(request: Request, context: {params:Promise<{path:string[]}>
     let body:string|undefined;
     if(request.method==='POST'){body=await request.text(); if(body.length>20000) return NextResponse.json({error:'Dữ liệu quá lớn'},{status:413}); if(body) headers['Content-Type']='application/json';}
     const r=await fetch(backend+path,{method:request.method,headers,body:body||undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(180000)});
+    if(path.endsWith('/file')) {
+      if(!r.ok) return new Response(await r.text(),{status:r.status,headers:{'content-type':'application/json','cache-control':'no-store'}});
+      const headers=new Headers({'cache-control':'no-store','x-content-type-options':'nosniff'});
+      for(const name of ['content-type','content-disposition']){const value=r.headers.get(name);if(value)headers.set(name,value)}
+      return new Response(await r.arrayBuffer(),{status:r.status,headers});
+    }
     const data=await r.text(); return new Response(data,{status:r.status,headers:{'content-type':'application/json','cache-control':'no-store'}});
   } catch {return NextResponse.json({error:'Không kết nối được backend DeepTutor.'},{status:503});}
 }

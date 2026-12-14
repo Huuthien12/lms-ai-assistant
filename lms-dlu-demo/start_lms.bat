@@ -67,6 +67,7 @@ if /I not "%LMS_DB_NAME%"=="LMS_DeepTutor" (echo [ERROR] LMS_DB_NAME must be LMS
 where sqlcmd.exe >nul 2>&1 || (echo [ERROR] sqlcmd.exe is required to verify SQL Server.&goto :fail)
 sqlcmd.exe -S "%LMS_DB_SERVER%" -E -d "%LMS_DB_NAME%" -l 5 -Q "SELECT 1" >nul 2>&1 || (echo [ERROR] Approved SQL target is not reachable.&goto :fail)
 echo [OK] Approved SQL Server target is reachable.
+"%PYTHON%" "%APP_ROOT%check_production_schema_readonly.py" || (echo [ERROR] Production schema preflight failed. FastAPI was not started.&goto :fail)
 
 if /I "%LEARNING_GENERATION_PROVIDER%"=="ollama" (
   curl.exe -fsS --max-time 5 "%OLLAMA_BASE_URL%/api/tags" | findstr /I /C:"%OLLAMA_MODEL%" >nul || (echo [ERROR] Required Ollama model is unavailable.&goto :fail)

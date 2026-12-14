@@ -458,7 +458,8 @@ def render_authenticated_learning(base_url, session):
             try:
                 with st.spinner("Đang truy xuất tài liệu và tạo Quiz..."):
                     st.session_state.work_quiz=client.request("POST",prefix+"/quizzes",{
-                        "question":topic,"topic":topic,"count":count,"difficulty":"medium",
+                        "question":"Tạo Quiz từ các kiến thức trọng tâm trong tài liệu đã chọn.",
+                        "count":count,"difficulty":"medium",
                         "scope_mode":scope_mode,"chapter_id":chapter_id},generation_client_timeout)
                 st.session_state.pop("work_attempt",None); st.session_state.pop("work_grade",None); st.session_state.pop("work_review",None)
                 st.success("Đã tạo Quiz từ tài liệu ACTIVE.")

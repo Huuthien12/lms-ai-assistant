@@ -157,6 +157,22 @@ async def test_grounded_generation_uses_trusted_topic_and_difficulty(mock_orches
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(("front","back","reason"),[
+    ("1. Xử lý chuỗi","Một tiêu đề.","flashcard_front_not_question"),
+    ("Xử lý chuỗi","Một tiêu đề.","flashcard_front_not_question"),
+    ("Tuple khác List ở điểm nào?","Dưới đây là cách dùng tuples:","flashcard_answer_incomplete"),
+])
+async def test_learning_quality_gate_rejects_headings_and_incomplete_answers(mock_orchestrator,front,back,reason):
+    data=json.loads(mock_orchestrator.generate.return_value.content)
+    data["flashcards"][0].update(front_text=front,back_text=back)
+    mock_orchestrator.generate.return_value.content=json.dumps(data,ensure_ascii=False)
+    with pytest.raises(ValueError,match="^INVALID_FLASHCARD_SCHEMA") as error:
+        await FlashcardService(mock_orchestrator).generate_grounded_flashcards(
+            **grounded_input(),quality_gate=True)
+    assert error.value.diagnostics["quality_failure_reason"]==reason
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("model_link",[None,"unknown",["rpc-when","rpc-when"],{"question_id":"rpc-when"}])
 async def test_review_flashcards_bind_server_question_and_ignore_model_identifier(mock_orchestrator,model_link):
     question={"question_id":"rpc-when","question":"When is RPC appropriate?","explanation":"Use RPC for actions."}
@@ -332,6 +348,17 @@ async def test_safe_provider_failures(mock_orchestrator, legacy, raises):
             await service.generate_grounded_flashcards(**grounded_input())
     assert str(raised.value) == "FLASHCARD_GENERATION_FAILED"
     assert raised.value.__suppress_context__ or raised.value.__context__ is None
+
+
+@pytest.mark.asyncio
+async def test_grounded_invalid_provider_response_is_a_bounded_retryable_schema_error(mock_orchestrator):
+    mock_orchestrator.generate.return_value=LLMResult(
+        status="error",provider="ollama",model="qwen2.5:3b",content="",
+        latency_ms=10,error_code="INVALID_RESPONSE")
+    with pytest.raises(ValueError,match="^INVALID_FLASHCARD_SCHEMA:") as raised:
+        await FlashcardService(mock_orchestrator).generate_grounded_flashcards(**grounded_input())
+    assert raised.value.category=="provider_response"
+    assert raised.value.field=="root"
 
 
 @pytest.mark.asyncio

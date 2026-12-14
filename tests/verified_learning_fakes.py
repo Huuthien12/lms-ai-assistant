@@ -11,7 +11,18 @@ class LearningConnection(MemoryConnection):
 class LearningCursor(MemoryCursor):
     def execute(self, sql, *values):
         statement=" ".join(sql.split()); s=self.conn.state
-        if statement.startswith("SELECT a.attempt_id,d.topic,d.questions_json,x.question_id"):
+        if statement.startswith("SELECT TOP (100) topic, questions_json, context_json FROM dbo.QuizDefinitions"):
+            course,difficulty,*topics=values
+            self.result=[Row((row[1],row[3],row[4])) for row in s["definitions"].values()
+                if row[0]==course and row[2]==difficulty and row[1] in topics and row[4] is not None]
+        elif statement.startswith("SELECT DISTINCT a.question_id FROM dbo.QuizAnswers"):
+            course,student,*topics=values
+            self.result=[Row((question_id,)) for (attempt_id,question_id),(selected,correct) in s["answers"].items()
+                for attempt in [s["attempts"].get(attempt_id,{})]
+                for definition in [s["definitions"].get(attempt.get("quiz_id"),())]
+                if attempt.get("course_id")==course and attempt.get("student_id")==student
+                and len(definition)>1 and definition[1] in topics]
+        elif statement.startswith("SELECT a.attempt_id,d.topic,d.questions_json,x.question_id"):
             rows=[]
             for attempt_id,attempt in s["attempts"].items():
                 if (attempt["student_id"],attempt["course_id"],attempt["status"])!=(values[0],values[1],"SUBMITTED"):

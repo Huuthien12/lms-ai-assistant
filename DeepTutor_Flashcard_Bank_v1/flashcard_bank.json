@@ -1,0 +1,1963 @@
+{
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "filename": "5.pdf",
+      "course_code": "INT1339",
+      "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+      "page_count": 13
+    },
+    {
+      "filename": "Chuong 2.pdf",
+      "course_code": "INT1339",
+      "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+      "page_count": 17
+    },
+    {
+      "filename": "Chuong 3.pdf",
+      "course_code": "INT1339",
+      "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+      "page_count": 16
+    },
+    {
+      "filename": "S02_Web_Application_Architectures.pdf",
+      "course_code": "INT2001",
+      "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+      "page_count": 38
+    },
+    {
+      "filename": "S03_Restful_API_and_API_Design.pdf",
+      "course_code": "INT2001",
+      "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+      "page_count": 20
+    },
+    {
+      "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "course_code": "INT2001",
+      "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+      "page_count": 20
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "DT-FC-INT1339-01-001",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Hàm trong Python là gì?",
+      "back": "Khối lệnh có tên thực hiện một công việc và có thể được gọi nhiều lần.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 2,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-002",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Hai loại hàm được giới thiệu trong bài là gì?",
+      "back": "Hàm thư viện có sẵn và hàm do người dùng định nghĩa.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 2,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-003",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Từ khóa nào mở đầu khai báo hàm?",
+      "back": "`def`.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 3,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-004",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Hàm có bắt buộc nhận tham số không?",
+      "back": "Không. Hàm có thể có hoặc không có tham số.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 3,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-005",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "LIFO trong quá trình gọi hàm nghĩa là gì?",
+      "back": "Vào sau, ra trước (Last In First Out).",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 4,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-006",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Docstring của hàm đặt ở đâu?",
+      "back": "Ở đầu thân hàm, thường dùng ba dấu nháy kép.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 4,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-007",
+      "course_code": "INT1339",
+      "topic": "Global variables",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Biến local có phạm vi sử dụng ở đâu?",
+      "back": "Trong hàm nơi biến được khai báo.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 5,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-008",
+      "course_code": "INT1339",
+      "topic": "Recursion",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Hai thành phần của định nghĩa đệ quy là gì?",
+      "back": "Thành phần dừng và thành phần đệ quy.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-009",
+      "course_code": "INT1339",
+      "topic": "Default parameters",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Với `def Max2Num(a,b=100): return max(a,b)`, gọi `Max2Num(10)` được gì?",
+      "back": "100, vì b nhận giá trị mặc định.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 6,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-010",
+      "course_code": "INT1339",
+      "topic": "Default parameters",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Khi gọi `Max2Num(10,20)`, tham số b mặc định 100 có được dùng không?",
+      "back": "Không. b nhận giá trị 20 do lời gọi cung cấp.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 6,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-011",
+      "course_code": "INT1339",
+      "topic": "Lambda",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`(lambda x,y: x*y)(3,2)` trả về gì?",
+      "back": "6.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 7,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-012",
+      "course_code": "INT1339",
+      "topic": "Built-in functions",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`round(11/3,2)` cho kết quả gì?",
+      "back": "3.67.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 10,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-013",
+      "course_code": "INT1339",
+      "topic": "Built-in functions",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`random.randrange(10,20)` có thể trả về 20 không?",
+      "back": "Không. Cận trên 20 không được lấy.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 10,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-014",
+      "course_code": "INT1339",
+      "topic": "Built-in functions",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`math.sqrt(81)` trả về giá trị nào?",
+      "back": "9.0.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 9,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-015",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Muốn sử dụng kết quả tính toán của hàm ở nơi gọi, nên dùng lệnh nào?",
+      "back": "`return` để trả giá trị về nơi gọi.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 3,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-016",
+      "course_code": "INT1339",
+      "topic": "Recursion",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Theo định nghĩa giai thừa trong bài, hãy khai triển 4! đến trường hợp dừng.",
+      "back": "4 × 3 × 2 × 1 = 24; trường hợp dừng là 1! = 1.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-017",
+      "course_code": "INT1339",
+      "topic": "Recursion",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Nếu hàm đệ quy giai thừa chỉ gọi lại chính nó mà không có trường hợp dừng thì sao?",
+      "back": "Không có điểm kết thúc hợp lệ; cần bổ sung trường hợp dừng.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-018",
+      "course_code": "INT1339",
+      "topic": "Lambda",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao nên dùng `def` thay lambda khi cần nhiều câu lệnh?",
+      "back": "Lambda chỉ chứa một biểu thức; `def` hỗ trợ thân hàm nhiều câu lệnh.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 7,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-019",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Trong ví dụ giải ax+b=0, vì sao phải kiểm tra a=0 trước khi tính -b/a?",
+      "back": "Để tránh chia cho 0 và phân biệt vô nghiệm với vô số nghiệm.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 2,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-01-020",
+      "course_code": "INT1339",
+      "topic": "Functions",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Theo bài thực hành phép toán, nếu k không thuộc +, -, *, / thì hàm trả gì?",
+      "back": "0, theo quy ước riêng của bài tập.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 12,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-001",
+      "course_code": "INT1339",
+      "topic": "String",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Phương thức nào chuyển chuỗi thành chữ hoa?",
+      "back": "`upper()`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 1,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-002",
+      "course_code": "INT1339",
+      "topic": "String",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Phương thức nào loại khoảng trắng ở hai đầu chuỗi?",
+      "back": "`strip()`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 1,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-003",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Khai báo list rỗng như thế nào?",
+      "back": "`lst = []`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 4,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-004",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`append()` thêm phần tử vào đâu?",
+      "back": "Cuối danh sách.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 7,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-005",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`insert(i,x)` thực hiện thao tác gì?",
+      "back": "Chèn x vào vị trí chỉ số i.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 6,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-006",
+      "course_code": "INT1339",
+      "topic": "Tuple",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Toán tử nào nối hai tuple trong ví dụ bài giảng?",
+      "back": "Toán tử `+`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-007",
+      "course_code": "INT1339",
+      "topic": "Dictionary",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Dùng phương thức nào lấy các khóa của dictionary?",
+      "back": "`keys()`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 14,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-008",
+      "course_code": "INT1339",
+      "topic": "Set",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Set có giữ nhiều bản sao của cùng một giá trị không?",
+      "back": "Không, mỗi giá trị chỉ xuất hiện một lần.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-009",
+      "course_code": "INT1339",
+      "topic": "String",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`'  Python  '.strip().lower()` trả về gì?",
+      "back": "`'python'`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 1,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-010",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`len([5,-3,12])` bằng bao nhiêu?",
+      "back": "3.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 4,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-011",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`a=[3,1,2]; a.sort(reverse=True)` làm a thành gì?",
+      "back": "`[3,2,1]`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 8,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-012",
+      "course_code": "INT1339",
+      "topic": "Tuple",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`(10,20,30,40)[1:3]` trả về gì?",
+      "back": "`(20,30)`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-013",
+      "course_code": "INT1339",
+      "topic": "Dictionary",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Với `d={'k1':100}`, biểu thức `'k1' in d` cho gì?",
+      "back": "`True`, vì khóa k1 tồn tại.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 14,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-014",
+      "course_code": "INT1339",
+      "topic": "Dictionary",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Với `d={'a':1}`, dùng câu lệnh nào xóa khóa a?",
+      "back": "`del d['a']`.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 15,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-015",
+      "course_code": "INT1339",
+      "topic": "Set",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`set([1,2,3,1])` chứa những giá trị nào?",
+      "back": "1, 2 và 3; không yêu cầu thứ tự.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-016",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Muốn sắp xếp danh sách tên xe theo độ dài tên, truyền gì cho `sort`?",
+      "back": "`key=len` hoặc hàm trả về độ dài tên.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 9,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-017",
+      "course_code": "INT1339",
+      "topic": "List",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Khi tạo ma trận bằng `[[0]*3]*2`, vì sao sửa một ô có thể ảnh hưởng cả hai hàng?",
+      "back": "Hai hàng tham chiếu cùng một list bên trong; cần tạo từng hàng riêng.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 10,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-018",
+      "course_code": "INT1339",
+      "topic": "Tuple",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "`sorted((3,1,2))` trả về tuple hay list?",
+      "back": "List `[1,2,3]`, không phải tuple.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-019",
+      "course_code": "INT1339",
+      "topic": "Set",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Với A={1,20,15}, B={20,8,10}, A.difference(B) chứa gì?",
+      "back": "`{1,15}`; các phần tử chỉ có trong A.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-02-020",
+      "course_code": "INT1339",
+      "topic": "Set",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Với A={1,20,15}, ` {1,15}.issubset(A)` đúng không? Vì sao?",
+      "back": "True, vì mọi phần tử của tập nhỏ đều thuộc A.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-001",
+      "course_code": "INT1339",
+      "topic": "Indentation",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Python xác định khối lệnh bằng cách nào?",
+      "back": "Bằng thụt dòng nhất quán.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 1,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-002",
+      "course_code": "INT1339",
+      "topic": "Boolean expressions",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Biểu thức Boolean trả về hai giá trị nào?",
+      "back": "True hoặc False.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 2,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-003",
+      "course_code": "INT1339",
+      "topic": "Conditional statements",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Từ khóa nào kiểm tra điều kiện tiếp theo sau if?",
+      "back": "`elif`.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 3,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-004",
+      "course_code": "INT1339",
+      "topic": "Conditional statements",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`pass` có tác dụng gì trong một khối chưa có xử lý?",
+      "back": "Là câu lệnh không thực hiện thao tác, giúp khối hợp lệ.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 4,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-005",
+      "course_code": "INT1339",
+      "topic": "while",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Nếu điều kiện while sai ngay từ đầu, thân vòng lặp chạy bao nhiêu lần?",
+      "back": "0 lần.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 7,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-006",
+      "course_code": "INT1339",
+      "topic": "for",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`range(10)` bắt đầu và kết thúc ở giá trị nào?",
+      "back": "Bắt đầu 0, giá trị cuối được sinh là 9.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-007",
+      "course_code": "INT1339",
+      "topic": "break",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`break` có tác dụng gì?",
+      "back": "Thoát khỏi vòng lặp chứa nó.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-008",
+      "course_code": "INT1339",
+      "topic": "continue",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`continue` có tác dụng gì?",
+      "back": "Bỏ phần còn lại của lượt hiện tại và chuyển sang lượt kế tiếp.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-009",
+      "course_code": "INT1339",
+      "topic": "Conditional statements",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`a=10; b=100; c=b if a<b else a`. c bằng bao nhiêu?",
+      "back": "100.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 5,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-010",
+      "course_code": "INT1339",
+      "topic": "Conditional statements",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Theo thang điểm trong bài, điểm 7.0 thuộc loại nào?",
+      "back": "Khá, vì khoảng khá là [7.0,8.5).",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 5,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-011",
+      "course_code": "INT1339",
+      "topic": "while",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Tổng 1 đến 5 trong ví dụ while bằng bao nhiêu?",
+      "back": "15.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-012",
+      "course_code": "INT1339",
+      "topic": "for",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`list(range(10,0,-2))` trả về gì?",
+      "back": "`[10,8,6,4,2]`.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-013",
+      "course_code": "INT1339",
+      "topic": "for",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Muốn duyệt các số chẵn dương nhỏ hơn n, dùng range nào?",
+      "back": "`range(2,n,2)`.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 10,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-014",
+      "course_code": "INT1339",
+      "topic": "while/else",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Khi while kết thúc bình thường do điều kiện sai, khối else có chạy không?",
+      "back": "Có.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 12,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-015",
+      "course_code": "INT1339",
+      "topic": "for/else",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Nếu gặp break trong vòng for, khối else của vòng lặp có chạy không?",
+      "back": "Không.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 14,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-016",
+      "course_code": "INT1339",
+      "topic": "Boolean expressions",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao ví dụ so sánh số thực dùng `math.fabs(a-b)<0.000001`?",
+      "back": "Để chấp nhận sai số nhỏ do biểu diễn số thực.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 4,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-017",
+      "course_code": "INT1339",
+      "topic": "continue",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Tổng các số lẻ từ 1 đến 11 bỏ số chia hết cho 3 là bao nhiêu?",
+      "back": "24 = 1+5+7+11.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-018",
+      "course_code": "INT1339",
+      "topic": "while/else",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Trong ví dụ nhập số dương, nếu gặp số âm và break thì có in trung bình không?",
+      "back": "Không; break bỏ qua khối else chứa phép tính trung bình.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 12,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-019",
+      "course_code": "INT1339",
+      "topic": "Nested loops",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Trong ma trận đơn vị, điều kiện nào xác định ô cần in 1?",
+      "back": "`i == j`; các ô còn lại in 0.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 15,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT1339-03-020",
+      "course_code": "INT1339",
+      "topic": "Nested loops",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Hai vòng `for i in range(4)` và `for j in range(4)` lồng nhau xử lý bao nhiêu ô?",
+      "back": "16 ô, vì mỗi hàng có 4 cột và có 4 hàng.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 15,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-001",
+      "course_code": "INT2001",
+      "topic": "Software architecture",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Kiến trúc phần mềm mô tả điều gì?",
+      "back": "Cách tổ chức các thành phần hệ thống và quan hệ giữa chúng.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 4,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-002",
+      "course_code": "INT2001",
+      "topic": "Architecture principles",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "SoC là nguyên lý gì?",
+      "back": "Separation of Concerns: tách riêng các mối quan tâm.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 5,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-003",
+      "course_code": "INT2001",
+      "topic": "Architecture principles",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "SRP yêu cầu một thành phần có bao nhiêu lý do thay đổi?",
+      "back": "Một lý do thay đổi.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 5,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-004",
+      "course_code": "INT2001",
+      "topic": "Client-Server",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Client có trách nhiệm chính gì?",
+      "back": "Gửi yêu cầu và hiển thị kết quả cho người dùng.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 6,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-005",
+      "course_code": "INT2001",
+      "topic": "Layered Architecture",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Data Access Layer chịu trách nhiệm gì?",
+      "back": "Đọc/ghi dữ liệu và cô lập chi tiết lưu trữ.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 8,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-006",
+      "course_code": "INT2001",
+      "topic": "Monolithic",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Monolithic được triển khai như thế nào?",
+      "back": "Như một đơn vị triển khai duy nhất.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 10,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-007",
+      "course_code": "INT2001",
+      "topic": "MVC",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "View trong MVC có nhiệm vụ gì?",
+      "back": "Hiển thị dữ liệu cho người dùng.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 12,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-008",
+      "course_code": "INT2001",
+      "topic": "DDD",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Bounded Context là gì?",
+      "back": "Ranh giới nơi mô hình nghiệp vụ có ý nghĩa nhất quán.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 25,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-009",
+      "course_code": "INT2001",
+      "topic": "Architecture principles",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "High Cohesion khác Low Coupling như thế nào?",
+      "back": "Nhóm trách nhiệm liên quan chặt; đồng thời giảm phụ thuộc giữa module.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 5,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-010",
+      "course_code": "INT2001",
+      "topic": "MVP",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Trong MVP, thành phần nào điều phối giữa View và Model?",
+      "back": "Presenter; View và Model không liên kết trực tiếp.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 17,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-011",
+      "course_code": "INT2001",
+      "topic": "MVVM",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "MVVM dùng cơ chế nào đồng bộ View và ViewModel?",
+      "back": "Data Binding.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 19,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-012",
+      "course_code": "INT2001",
+      "topic": "SOA",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "ESB trong mô hình SOA có vai trò gì?",
+      "back": "Tầng trung gian giao tiếp giữa các dịch vụ.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 22,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-013",
+      "course_code": "INT2001",
+      "topic": "Caching",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Cache-aside xử lý cache miss theo hướng nào?",
+      "back": "Ứng dụng kiểm tra cache trước; nếu không có thì hỏi database.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 24,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-014",
+      "course_code": "INT2001",
+      "topic": "DDD",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Entity khác Value Object ở đặc điểm nào?",
+      "back": "Entity có định danh riêng; Value Object được xác định bởi giá trị.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 25,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-015",
+      "course_code": "INT2001",
+      "topic": "Clean Architecture",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Application layer có trách nhiệm gì?",
+      "back": "Điều phối use case và định nghĩa interface.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 28,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-016",
+      "course_code": "INT2001",
+      "topic": "Clean Architecture",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao Domain không nên tham chiếu Infrastructure?",
+      "back": "Dependency Rule yêu cầu phụ thuộc hướng vào trong, giữ Domain độc lập.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 29,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-017",
+      "course_code": "INT2001",
+      "topic": "Clean Architecture",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Trong ví dụ ASP.NET, IRepository nên khai báo ở đâu và EF Core hiện thực ở đâu?",
+      "back": "Interface ở Application; hiện thực ở Infrastructure.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 32,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-018",
+      "course_code": "INT2001",
+      "topic": "Clean Architecture",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Khi nào chi phí thêm lớp của Clean Architecture có thể đáng chấp nhận?",
+      "back": "Nghiệp vụ phức tạp, vòng đời dài, cần thay hạ tầng mà giữ logic.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 31,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-019",
+      "course_code": "INT2001",
+      "topic": "CQRS",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "CQRS có bắt buộc tách hai database không?",
+      "back": "Không. Read model và write model có thể dùng chung database.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 33,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-04-020",
+      "course_code": "INT2001",
+      "topic": "CQRS",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao không nên mặc định áp dụng CQRS cho CRUD đơn giản?",
+      "back": "Tăng độ phức tạp và chi phí đồng bộ khi chưa cần tối ưu đọc/ghi riêng.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 34,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-001",
+      "course_code": "INT2001",
+      "topic": "REST",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "REST là giao thức hay kiểu kiến trúc?",
+      "back": "Kiểu kiến trúc (architectural style), không phải giao thức.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 3,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-002",
+      "course_code": "INT2001",
+      "topic": "REST constraints",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Stateless yêu cầu gì về trạng thái phiên client?",
+      "back": "Server không lưu trạng thái phiên của client giữa các request.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 4,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-003",
+      "course_code": "INT2001",
+      "topic": "REST constraints",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Ràng buộc Code on Demand có bắt buộc không?",
+      "back": "Không, đây là ràng buộc tùy chọn.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 4,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-004",
+      "course_code": "INT2001",
+      "topic": "Resource design",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "URI tài nguyên nên đặt bằng danh từ hay động từ?",
+      "back": "Danh từ, thường dùng số nhiều cho collection.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 6,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-005",
+      "course_code": "INT2001",
+      "topic": "HTTP methods",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "HTTP method nào dùng để tạo tài nguyên mới theo bài?",
+      "back": "POST.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 8,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-006",
+      "course_code": "INT2001",
+      "topic": "HTTP status codes",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "HTTP 404 biểu thị gì?",
+      "back": "Không tìm thấy tài nguyên (Not Found).",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 9,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-007",
+      "course_code": "INT2001",
+      "topic": "Content negotiation",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Header nào khai báo định dạng phản hồi client mong muốn?",
+      "back": "`Accept`.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 11,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-008",
+      "course_code": "INT2001",
+      "topic": "HATEOAS",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "HATEOAS thuộc mức nào của Richardson Maturity Model?",
+      "back": "Level 3.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 16,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-009",
+      "course_code": "INT2001",
+      "topic": "Richardson Maturity Model",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "API có URI tài nguyên và dùng đúng HTTP verb/status nhưng chưa có hypermedia ở mức nào?",
+      "back": "Level 2.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 5,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-010",
+      "course_code": "INT2001",
+      "topic": "Resource design",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "URI nào biểu diễn danh sách bình luận của todo 42?",
+      "back": "`/todos/42/comments`.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 7,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-011",
+      "course_code": "INT2001",
+      "topic": "HTTP methods",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "PUT và PATCH khác nhau về phạm vi cập nhật ra sao?",
+      "back": "PUT thay thế toàn bộ; PATCH cập nhật một phần.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 8,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-012",
+      "course_code": "INT2001",
+      "topic": "Idempotency",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "DELETE có idempotent không, theo bảng trong bài?",
+      "back": "Có; lặp lại yêu cầu không đổi hiệu ứng trạng thái mong muốn.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 10,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-013",
+      "course_code": "INT2001",
+      "topic": "Filtering",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Lọc todo có status done bằng URI nào?",
+      "back": "`GET /todos?status=done`.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 12,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-014",
+      "course_code": "INT2001",
+      "topic": "Pagination",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Vì sao cần giới hạn size tối đa khi phân trang?",
+      "back": "Tránh tải quá nặng từ một request.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 13,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-015",
+      "course_code": "INT2001",
+      "topic": "Error handling",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "ProblemDetails chuẩn hóa những trường lỗi nào được bài nêu?",
+      "back": "type, title, status và detail.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 15,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-016",
+      "course_code": "INT2001",
+      "topic": "Idempotency",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao không thể kết luận mọi PATCH đều idempotent?",
+      "back": "Tính idempotent của PATCH phụ thuộc cách hiện thực cập nhật.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 10,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-017",
+      "course_code": "INT2001",
+      "topic": "Pagination",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Khi dữ liệu thường xuyên thay đổi, bài gợi ý kiểu phân trang nào ổn định hơn?",
+      "back": "Cursor-based, dùng token trỏ vị trí.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 13,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-018",
+      "course_code": "INT2001",
+      "topic": "API versioning",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Muốn giữ URI không đổi khi chọn phiên bản, dùng cách nào trong bài?",
+      "back": "Header, ví dụ `X-Api-Version: 1`.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 14,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-019",
+      "course_code": "INT2001",
+      "topic": "HATEOAS",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao liên kết complete trong response giúp client ít phụ thuộc URI cố định?",
+      "back": "Server cung cấp liên kết hành động hợp lệ; client không phải tự đoán URI.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 16,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-05-020",
+      "course_code": "INT2001",
+      "topic": "REST vs RPC",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Vì sao `/getAllTodos` kém phù hợp với thiết kế REST trong bài?",
+      "back": "Tên URI mô tả hành động thay vì tài nguyên; nên dùng GET /todos.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 17,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-001",
+      "course_code": "INT2001",
+      "topic": "Minimal API",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Minimal API khai báo endpoint ở đâu?",
+      "back": "Trực tiếp trên WebApplication, không cần Controller.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 3,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-002",
+      "course_code": "INT2001",
+      "topic": "Application startup",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`WebApplication.CreateBuilder(args)` dùng làm gì?",
+      "back": "Khởi tạo host, cấu hình, logging và DI.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 6,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-003",
+      "course_code": "INT2001",
+      "topic": "Application startup",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "`app.Run()` có nhiệm vụ gì?",
+      "back": "Khởi động ứng dụng và lắng nghe request.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 6,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-004",
+      "course_code": "INT2001",
+      "topic": "Routing",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Phương thức nào khai báo endpoint HTTP GET?",
+      "back": "`app.MapGet()`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 7,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-005",
+      "course_code": "INT2001",
+      "topic": "Parameter binding",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Attribute nào chỉ định lấy tham số từ query string?",
+      "back": "`[FromQuery]`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 8,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-006",
+      "course_code": "INT2001",
+      "topic": "Dependency injection",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Service được đăng ký ở đâu trước khi build ứng dụng?",
+      "back": "`builder.Services`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 9,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-007",
+      "course_code": "INT2001",
+      "topic": "Validation",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Phương thức nào bật validation tích hợp trong .NET 10?",
+      "back": "`builder.Services.AddValidation()`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-008",
+      "course_code": "INT2001",
+      "topic": "OpenAPI",
+      "difficulty": "basic",
+      "type": "flashcard",
+      "front": "Hai lời gọi nào đăng ký và ánh xạ tài liệu OpenAPI?",
+      "back": "`AddOpenApi()` và `MapOpenApi()`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 13,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-009",
+      "course_code": "INT2001",
+      "topic": "Routing",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Route `/todos/{id:int}` ràng buộc id như thế nào?",
+      "back": "Chỉ khớp giá trị đáp ứng ràng buộc kiểu int.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 7,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-010",
+      "course_code": "INT2001",
+      "topic": "Parameter binding",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Handler nhận `IRepo repo` đã đăng ký DI bằng cách nào?",
+      "back": "Khai báo tham số IRepo; DI container cung cấp service.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 8,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-011",
+      "course_code": "INT2001",
+      "topic": "Validation",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Với `[Range(1,1000)]`, Qty=0 có hợp lệ không?",
+      "back": "Không; khi validation được bật, yêu cầu không hợp lệ nhận HTTP 400.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-012",
+      "course_code": "INT2001",
+      "topic": "TypedResults",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Khi không tìm thấy tài nguyên, dùng TypedResults nào?",
+      "back": "`TypedResults.NotFound()`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 11,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-013",
+      "course_code": "INT2001",
+      "topic": "Route groups",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`MapGroup('/todos')` giúp tổ chức endpoint thế nào?",
+      "back": "Gom endpoint chung tiền tố và áp dụng cấu hình chung.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 12,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-014",
+      "course_code": "INT2001",
+      "topic": "OpenAPI",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "Swagger UI hoặc Scalar có tác dụng gì?",
+      "back": "Hiển thị tài liệu OpenAPI và cho phép thử endpoint trên trình duyệt.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 14,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-015",
+      "course_code": "INT2001",
+      "topic": "API versioning",
+      "difficulty": "intermediate",
+      "type": "flashcard",
+      "front": "`MapToApiVersion(1.0)` dùng làm gì?",
+      "back": "Gán endpoint cho phiên bản API 1.0.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 15,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-016",
+      "course_code": "INT2001",
+      "topic": "Route groups",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Muốn áp dụng yêu cầu xác thực cho cả nhóm endpoint, dùng cách nào trong ví dụ?",
+      "back": "Gọi `.RequireAuthorization()` trên Route Group.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 12,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-017",
+      "course_code": "INT2001",
+      "topic": "Endpoint filters",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Muốn đo thời gian xử lý riêng một endpoint, nên đặt logic ở đâu?",
+      "back": "Endpoint filter, đo trước và sau `await next(ctx)`.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 16,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-018",
+      "course_code": "INT2001",
+      "topic": "Validation",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Nếu một endpoint cần tự xử lý validation, bài giới thiệu cách tắt validation riêng nào?",
+      "back": "`.DisableValidation()` trên endpoint đó.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-019",
+      "course_code": "INT2001",
+      "topic": "SSE",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Khi chỉ cần server đẩy tiến trình đến client, bài đề xuất công nghệ nào?",
+      "back": "SSE, luồng một chiều qua HTTP.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 17,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-FC-INT2001-06-020",
+      "course_code": "INT2001",
+      "topic": "Minimal API",
+      "difficulty": "advanced",
+      "type": "flashcard",
+      "front": "Khi dự án lớn cần nhiều quy ước Controller/Action, bài gợi ý mô hình nào?",
+      "back": "Controller-based API; có tổ chức Controller/Action và quy ước rõ ràng.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 4,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    }
+  ]
+}

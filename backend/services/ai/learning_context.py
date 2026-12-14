@@ -25,6 +25,7 @@ class LearningSource(BaseModel):
     document_id: str | None = None
     version: str | None = None
     content_hash: str | None = None
+    page: str | int | None = None
     provenance_status: Literal["unverified", "verified"] = "unverified"
 
 

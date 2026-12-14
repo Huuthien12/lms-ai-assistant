@@ -7,7 +7,9 @@ import re
 import time
 from typing import Literal
 from uuid import uuid4
+from urllib.parse import quote
 from fastapi import APIRouter, Depends, HTTPException, Request, Query
+from fastapi.responses import Response
 from fastapi.routing import APIRoute
 from fastapi.exceptions import RequestValidationError
 from fastapi.concurrency import run_in_threadpool
@@ -24,9 +26,13 @@ from quiz_lifecycle import StartAttemptRequest, SubmittedAnswer
 from learning_evidence import FlashcardRegistration, FlashcardReviewRequest
 from verified_learning_repository import context_payload, restore_context
 from verified_chat import verified_chat
-from backend.services.ai.learning_context import LearningScope
+from backend.services.ai.learning_context import LearningScope, VerifiedLearningContext
 from personalized_learning import PersonalizedLearningService, order_study_tasks
 from learning_generation import LearningGenerationService
+from agent_evidence_policy import approved_items_for_scope, approved_items_for_topic, course_catalog, resolve_topic
+from curated_question_bank import load_curated_question_bank, select_curated_questions
+from curated_flashcard_bank import (eligible_curated_flashcards, load_curated_flashcard_bank,
+                                    scoped_flashcard_id, select_curated_flashcards)
 from deeptutor_integration.moodle_publication import MoodlePublicationAdapter
 from deeptutor_integration.auth_contracts import AuthContractError
 
@@ -38,7 +44,7 @@ class SafeLearningRoute(APIRoute):
             kind=None
             if request.method == "POST":
                 kind=("quiz" if request.url.path.endswith("/quizzes") else
-                      "flashcard" if request.url.path.endswith("/flashcards") else None)
+                      "flashcard" if request.url.path.endswith(("/flashcards","/flashcard-decks")) else None)
             if kind:
                 request.state.learning_kind=kind
                 request.state.learning_correlation_id=uuid4().hex
@@ -61,6 +67,8 @@ class SafeLearningRoute(APIRoute):
                        "idempotency_conflict":409,"learning_scope_forbidden":403,"flashcard_conflict":409,"flashcard_context_unavailable":409,
                        "learning_context_verifier_not_configured":503,"learning_context_rejected":409,"INVALID_LEARNING_CONTEXT":422,"persistence_failure":503,"mastery_not_found":404,
                        "INSUFFICIENT_GROUNDED_CONTEXT":409,"QUIZ_GENERATION_FAILED":502,
+                       "reviewed_question_unavailable":409,"curated_source_unavailable":409,
+                       "curated_question_unavailable":409,
                        "FLASHCARD_GENERATION_FAILED":502,"INVALID_QUIZ_SCHEMA":502,"INVALID_FLASHCARD_SCHEMA":502,
                        "QUIZ_GROUNDING_FAILED":422,"QUIZ_ANSWER_SPAN_MISMATCH":422,
                        "LEARNING_GENERATION_TIMEOUT":504,"LEARNING_PROVIDER_UNCONFIGURED":503,
@@ -70,6 +78,10 @@ class SafeLearningRoute(APIRoute):
                               "review_batch_lease_lost":409,"review_batch_not_found":404,
                               "invalid_flashcard":422,"invalid_plan_activity":422,
                               "plan_update_conflict":409})
+                if kind:
+                    record_generation_stage(kind,request.state.learning_correlation_id,
+                        "failure_classification","failed",(time.monotonic()-request.state.learning_started_at)*1000,
+                        error_code=code if code in known else "unclassified_value_error")
                 status=known.get(code,503)
                 if code not in known: code="learning_dependency_unavailable"
                 detail={"code":code,"message":"Learning request could not be completed."}
@@ -90,7 +102,11 @@ class SafeLearningRoute(APIRoute):
                         if type(value) is int and value >= 0:
                             detail[key]=value
                 raise HTTPException(status,detail=detail) from None
-            except Exception:
+            except Exception as error:
+                if kind:
+                    record_generation_stage(kind,request.state.learning_correlation_id,
+                        "failure_classification","failed",(time.monotonic()-request.state.learning_started_at)*1000,
+                        error_code=type(error).__name__)
                 raise HTTPException(503,detail={"code":"learning_dependency_unavailable","message":"Learning dependency is unavailable."}) from None
             finally:
                 if kind:
@@ -148,6 +164,20 @@ class GenerationInput(ChatInput):
         return None
 
 
+class FlashcardDeckInput(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    count: int=Field(default=5,ge=1,le=20,strict=True)
+    difficulty: Literal["easy","medium","hard","mixed"]="mixed"
+    topic: str | None=Field(default=None,min_length=1,max_length=256)
+    document_id: str | None=Field(default=None,min_length=1,max_length=200)
+    @field_validator("topic","document_id")
+    @classmethod
+    def deck_filter_nonblank(cls,value):
+        if value is not None:
+            value=value.strip()
+            if not value: raise ValueError("Filter must not be blank.")
+        return value
+
 class SubmissionInput(BaseModel):
     model_config=ConfigDict(extra="forbid")
     answers: list[SubmittedAnswer]=Field(default_factory=list)
@@ -160,10 +190,15 @@ class ReviewInput(BaseModel):
 
 
 @asynccontextmanager
-async def learning_context(publications,scope,question,*,deadline=None,document_id=None):
+async def learning_context(publications,scope,question,*,deadline=None,document_id=None,reviewed_bindings=None):
     kwargs={"deadline":deadline}
     if document_id is not None: kwargs["document_id"]=document_id
-    lease=publications.context(scope,question,**kwargs)
+    if reviewed_bindings:
+        if document_id is not None and any(item[1]!=document_id for item in reviewed_bindings):
+            raise DeepTutorError("reviewed_question_unavailable","No reviewed question is bound to the selected publication.",status_code=409)
+        lease=publications.reviewed_page_context(scope,question,reviewed_bindings)
+    else:
+        lease=publications.context(scope,question,**kwargs)
     context=await run_in_threadpool(lease.__enter__)
     try:
         if not context.chunks: raise DeepTutorError("no_verified_context","No verified active context is available.",status_code=409)
@@ -180,6 +215,10 @@ def public_quiz(quiz,context,display_scope=None):
     if isinstance(display_scope,dict) and display_scope.get("scope_mode") in {"chapter","course"}:
         result["scope_mode"]=display_scope["scope_mode"]
         if isinstance(display_scope.get("chapter_id"),str): result["chapter_id"]=display_scope["chapter_id"]
+        if display_scope.get("assessment_mode") in {"reviewed", "practice"}:
+            result["assessment_mode"]=display_scope["assessment_mode"]
+        if display_scope.get("source_mode") == "curated_bank":
+            result["source_mode"]="curated_bank"
     return result
 
 
@@ -214,6 +253,24 @@ def generation_topic(request, publications, scope):
     return "Kiến thức tổng hợp"
 
 
+def learning_retrieval_query(course_id, topic, question):
+    """Retrieve with the canonical topic label so aliases match Vietnamese sources."""
+    if not isinstance(topic, str) or not topic.strip():
+        return question
+    resolved = resolve_topic(course_id, topic)
+    entry = course_catalog(course_id).get(resolved[0]) if resolved else None
+    if not entry:
+        return f"{topic.strip()}\n{question}"
+    title, _, aliases = entry
+    terms = " ".join((title, *aliases))
+    return f"{terms}\n{question}"
+
+
+def quiz_retrieval_query(scope, request):
+    """Build a grounded query from the authorized Moodle scope's canonical key."""
+    return learning_retrieval_query(scope.course_key, request.topic, request.question)
+
+
 def chapter_labels(documents):
     """Label only current verified documents; identifiers remain server-side."""
     labels={}; used=set()
@@ -234,23 +291,34 @@ async def trusted_question_context(publications,access,scope,questions):
     if isinstance(questions,dict): questions=[questions]
     if not isinstance(questions,list) or not questions:
         raise ValueError("trusted_topic_mapping_unavailable")
-    required=set(); texts=[]
+    required=set(); required_pages=set(); texts=[]
     for question in questions:
         provenance=question.get("trusted_provenance") if isinstance(question,dict) else None
         bindings=provenance.get("bindings") if isinstance(provenance,dict) and provenance.get("version")==1 else None
         if not isinstance(bindings,list) or not bindings:
             raise ValueError("trusted_topic_mapping_unavailable")
-        bindings_set={(item.get("source_id"),item.get("chapter_id"),item.get("version"),item.get("content_hash"))
+        bindings_set={(item.get("source_id"),item.get("chapter_id"),item.get("version"),item.get("content_hash"),item.get("page"))
                       for item in bindings if isinstance(item,dict)}
         question_text=question.get("question") if isinstance(question,dict) else None
-        if len(bindings_set)!=len(bindings) or any(not all(item) for item in bindings_set) or not isinstance(question_text,str) or not question_text.strip():
+        if (len(bindings_set)!=len(bindings)
+                or any(not all(item[:4]) or (item[4] is not None and (type(item[4]) is not int or item[4]<1))
+                       for item in bindings_set)
+                or not isinstance(question_text,str) or not question_text.strip()):
             raise ValueError("trusted_topic_mapping_unavailable")
-        required.update(bindings_set); texts.append(question_text)
-    chapters={item[1] for item in required}
+        if any(item[4] is not None for item in bindings_set):
+            required_pages.update(bindings_set)
+        else:
+            required.update({item[:4] for item in bindings_set})
+        texts.append(question_text)
+    if required and required_pages:
+        raise ValueError("trusted_topic_mapping_unavailable")
+    all_bindings=required|{item[:4] for item in required_pages}
+    chapters={item[1] for item in all_bindings}
     if len(chapters)!=1:
         raise ValueError("trusted_topic_mapping_unavailable")
     await run_in_threadpool(access.reauthorize,scope)
-    lease=publications.provenance_context(scope,"\n".join(texts),required)
+    lease=(publications.reviewed_page_context(scope,"\n".join(texts),required_pages) if required_pages
+           else publications.provenance_context(scope,"\n".join(texts),required))
     try:
         context=await run_in_threadpool(lease.__enter__)
     except DeepTutorError as error:
@@ -258,9 +326,10 @@ async def trusted_question_context(publications,access,scope,questions):
             raise ValueError("trusted_topic_mapping_unavailable") from None
         raise
     try:
-        actual={(source.source_id,source.document_id,source.version,source.content_hash)
+        actual={(source.source_id,source.document_id,source.version,source.content_hash,source.page)
                 for source in publications.learning_context(context).sources}
-        if not required <= actual:
+        expected=required_pages|{(*item,None) for item in required}
+        if not expected <= actual:
             raise ValueError("trusted_topic_mapping_unavailable")
         yield context
     finally:
@@ -281,9 +350,12 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     persistence_reserve=float(persistence_reserve_seconds or os.getenv("LEARNING_PERSISTENCE_RESERVE_SECONDS","20"))
     if min(request_timeout,retrieval_timeout,persistence_reserve)<=0 or retrieval_timeout+persistence_reserve>=request_timeout:
         raise ValueError("Invalid learning timeout configuration")
+    curated_bank=load_curated_question_bank()
+    try: curated_flashcard_bank=load_curated_flashcard_bank()
+    except (OSError,ValueError,TypeError): curated_flashcard_bank={"flashcards":[]}
 
     async def generate_with_authority(access,context,kind,request,topic,correlation_id,deadline,timeout_seconds,
-                                      existing_pairs=None):
+                                      existing_pairs=None,require_reviewed=False):
         failures=[]
         def validate(scope,learning):
             try: return publications.validate_learning_context(scope,learning,access)
@@ -296,7 +368,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 return await generation.generate_quiz(learning.scope,learning,topic=topic,
                     question_count=request.count,difficulty=request.difficulty,correlation_id=correlation_id,
                     deadline=deadline,timeout_seconds=timeout_seconds,
-                    require_topic_match=request.topic is not None)
+                    require_topic_match=request.topic is not None,require_reviewed=require_reviewed)
             return await generation.generate_flashcards(learning.scope,learning,topic=topic,
                 count=request.count,difficulty=request.difficulty,correlation_id=correlation_id,
                 deadline=deadline,timeout_seconds=timeout_seconds,existing_pairs=existing_pairs,
@@ -304,6 +376,40 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         except ValueError:
             if failures: raise failures[-1]
             raise
+
+    async def generate_curated_with_authority(access,context,items,request,correlation_id):
+        failure=[]
+        def validate(scope,learning):
+            try: return publications.validate_learning_context(scope,learning,access)
+            except Exception as error:
+                failure.append(error); raise
+        generation=LearningGenerationService(quizzes,cards,repository.quizzes,repository.evidence,
+                                             context_validator=validate)
+        learning=publications.learning_context(context)
+        try:
+            return await generation.generate_curated_quiz(
+                learning.scope,learning,candidates=items,topic=request.topic,
+                correlation_id=correlation_id,
+                question_count=request.count,difficulty=request.difficulty)
+        except ValueError:
+            if failure: raise failure[-1]
+            raise
+
+    @asynccontextmanager
+    async def curated_learning_context(access,scope,items):
+        bindings={(item["source_binding"]["document_id"],
+                   item["source_binding"]["document_version_id"],
+                   item["source_binding"]["source_sha256"],
+                   item["source_binding"]["pdf_page"]) for item in items}
+        lease=publications.curated_page_context(
+            scope,"\n".join(item["question"] for item in items),bindings)
+        context=await run_in_threadpool(lease.__enter__)
+        try:
+            await run_in_threadpool(access.reauthorize,scope)
+            publications.revalidate(context)
+            yield context
+        finally:
+            await run_in_threadpool(lease.__exit__,None,None,None)
 
     def learning_scope(scope): return LearningScope(owner_id=scope.owner_ref,course_id=scope.course_key)
     def public_agent_profile(profile): return {key:value for key,value in profile.items() if key!="owner_ref"}
@@ -398,10 +504,14 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 candidates[key]=card if key not in candidates else None
         return candidates
 
-    async def owned(kind,identifier,access):
+    async def owned_record(kind,identifier,access):
         artifact=await run_in_threadpool(repository.get,kind,identifier)
         access.require_owner(artifact["owner_ref"])
         scope=await run_in_threadpool(access.scope,artifact["course_id"])
+        return artifact,scope
+
+    async def owned(kind,identifier,access):
+        artifact,scope=await owned_record(kind,identifier,access)
         context=restore_context(artifact["payload"]["context"])
         if context.scope!=scope: raise HTTPException(403,detail={"code":"context_scope_denied","message":"Context scope is not permitted."})
         return artifact,scope,context
@@ -421,6 +531,16 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         scope=access.scope(course_id)
         published=publications.documents(scope)
         return {"course_id":scope.course_key,"resources":[],"publications":published}
+
+    @router.get("/courses/{course_id}/documents/{document_id}/file")
+    def read_document(course_id:str,document_id:str,access=Depends(authorizer)):
+        source=moodle.read_active_document(access,course_id,document_id)
+        is_pdf=source.mime_type.casefold()=="application/pdf" or source.filename.casefold().endswith(".pdf")
+        disposition="inline" if is_pdf else "attachment"
+        safe_name=quote(source.filename,safe="")
+        return Response(source.content,media_type=source.mime_type,
+            headers={"Content-Disposition":f"{disposition}; filename*=UTF-8''{safe_name}",
+                     "Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
 
     @router.get("/courses/{course_id}/overview")
     def overview(course_id:str,access=Depends(authorizer)):
@@ -492,20 +612,62 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         http_request.state.learning_authorization_recorded=True
         retrieval_started=time.monotonic(); retrieval_finished=False
         try:
-            async with learning_context(publications,scope,request.question,
-                                        document_id=request.selected_document_id,
-                                        deadline=min(deadline-persistence_reserve,retrieval_started+retrieval_timeout)) as context:
-                record_quiz_stage(correlation_id,"retrieval_context","passed",(time.monotonic()-retrieval_started)*1000)
+            active_documents=publications.documents(scope)
+            active_document_ids={item.get("document_id") for item in active_documents}
+            active_document_bindings={item.get("document_id"):(item.get("document_version_id"),item.get("source_sha256"))
+                                      for item in active_documents}
+            reviewed_candidates=(approved_items_for_topic(scope.course_key,request.topic,request.difficulty)
+                if request.topic else approved_items_for_scope(scope.course_key,request.difficulty,active_document_ids))
+            reviewed_candidates=[item for item in reviewed_candidates
+                                 if item.get("active_document_id") in active_document_ids
+                                 and (item.get("active_source_version"),item.get("source_sha256"))
+                                     ==active_document_bindings.get(item.get("active_document_id"))]
+            reviewed_items=([item for item in reviewed_candidates
+                             if item.get("active_document_id")==request.selected_document_id]
+                            if request.selected_document_id is not None else reviewed_candidates)
+            curated_items=[] if reviewed_items else select_curated_questions(
+                curated_bank,scope.course_key,active_documents,request.topic,request.difficulty,
+                request.count,request.selected_document_id)
+            if reviewed_candidates and not reviewed_items and not curated_items:
+                raise DeepTutorError("reviewed_question_unavailable",
+                    "No reviewed question is bound to the selected publication.",status_code=409)
+            if not reviewed_items and not curated_items:
+                raise DeepTutorError("curated_question_unavailable",
+                    "Hiện có 0 câu luyện tập phù hợp với học phần, học liệu, chủ đề và độ khó đã chọn.",
+                    status_code=409)
+            if reviewed_items:
+                bindings={(item["active_source_id"],item["active_document_id"],item["active_source_version"],
+                           item["active_source_content_hash"],item["page"]) for item in reviewed_items}
+                retrieval_question="\n".join(item["question"]["question"] for item in reviewed_items)
+                context_manager=learning_context(publications,scope,retrieval_question,reviewed_bindings=bindings)
+            elif curated_items:
+                context_manager=curated_learning_context(access,scope,curated_items)
+            else:
+                retrieval_question=quiz_retrieval_query(scope,request)
+                context_manager=learning_context(publications,scope,retrieval_question,
+                    document_id=request.selected_document_id,
+                    deadline=min(deadline-persistence_reserve,retrieval_started+retrieval_timeout))
+            async with context_manager as context:
+                record_quiz_stage(correlation_id,
+                    "active_page_manifest" if curated_items else "retrieval_context","passed",
+                    (time.monotonic()-retrieval_started)*1000)
                 retrieval_finished=True
                 provider_timeout=deadline-time.monotonic()-persistence_reserve
                 if provider_timeout<=0: raise ValueError("LEARNING_GENERATION_TIMEOUT")
-                generated=await generate_with_authority(access,context,"quiz",request,topic,correlation_id,deadline,provider_timeout)
+                if curated_items:
+                    generated=await generate_curated_with_authority(
+                        access,context,curated_items,request,correlation_id)
+                else:
+                    generated=await generate_with_authority(access,context,"quiz",request,topic,correlation_id,
+                                                            deadline,provider_timeout,require_reviewed=bool(reviewed_items))
                 artifact_started=time.monotonic()
                 record_quiz_stage(correlation_id,"artifact_persistence","started",0)
                 try:
                     await run_in_threadpool(repository.put,"quiz",generated["quiz_id"],scope,{
                         "context":context_payload(context),
-                        "quiz_display":{"scope_mode":request.scope_mode,"chapter_id":request.selected_document_id},
+                        "quiz_display":{"scope_mode":request.scope_mode,"chapter_id":request.selected_document_id,
+                                        "assessment_mode":generated["assessment_mode"],
+                                        "source_mode":generated.get("source_mode")},
                     })
                 except Exception:
                     record_quiz_stage(correlation_id,"artifact_persistence","failed",(time.monotonic()-artifact_started)*1000)
@@ -569,6 +731,26 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                     item["correct_option_id"]=question["correct_option_id"]
                     item["correct_answer"]=options[question["correct_option_id"]]
                     question_sources=question_citations(question,context.citations())
+                    binding=question.get("curated_source_binding")
+                    if (question.get("assessment_use")=="practice"
+                            and question.get("review_status")=="pending_instructor_review"
+                            and question.get("assessment_eligible") is False
+                            and isinstance(binding,dict) and type(binding.get("page")) is int
+                            and binding["page"]>0):
+                        cited=[source for source in question_sources
+                               if source.get("document_id")==binding.get("document_id")
+                               and source.get("document_version_id")==binding.get("document_version_id")
+                               and source.get("source_sha256")==binding.get("source_sha256")]
+                        if not cited:
+                            item["explanation_status"]="publication_unavailable"
+                            results.append(item)
+                            continue
+                        item.update(explanation_status="available",
+                            explanation=question.get("explanation", ""),
+                            key_concept=question.get("curated_topic") or quiz["topic"],
+                            sources=[{**source,"page":binding["page"]} for source in cited])
+                        results.append(item)
+                        continue
                     try:
                         explanation=await explanations.generate_explanation(question["question"],
                             options.get(answer["selected_option_id"]),options[question["correct_option_id"]],
@@ -689,15 +871,79 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 record_generation_stage("flashcard",correlation_id,"retrieval","failed",(time.monotonic()-retrieval_started)*1000)
             raise
 
+    @router.post("/courses/{course_id}/flashcard-decks")
+    async def select_flashcard_deck(course_id:str,request:FlashcardDeckInput,access=Depends(authorizer)):
+        scope=await run_in_threadpool(access.scope,course_id)
+        active_documents=publications.documents(scope)
+        review_states=await run_in_threadpool(repository.curated_flashcard_review_states,scope)
+        selected,available=select_curated_flashcards(
+            curated_flashcard_bank,scope.course_key,active_documents,request.topic,
+            request.difficulty,request.count,request.document_id,
+            review_states)
+        if not selected:
+            topic_message=f" về chủ đề {request.topic}" if request.topic else ""
+            raise HTTPException(409,detail={"code":"curated_flashcard_unavailable",
+                "message":f"Hiện có 0 thẻ ôn tập phù hợp{topic_message} với học liệu ACTIVE và độ khó đã chọn. Hãy đổi bộ lọc."})
+        learning_scope=LearningScope(owner_id=scope.owner_ref,course_id=scope.course_key)
+        registrations=[]; payloads={}; projected=[]
+        for item in selected:
+            identifier=scoped_flashcard_id(scope.owner_ref,scope.course_key,item["id"])
+            source=item["source_binding"]
+            context=VerifiedLearningContext(scope=learning_scope,kb_id=scope.kb_name,
+                retrieval_id=f"curated-flashcard:{item['id']}",
+                text=f"Câu hỏi: {item['front']}\nĐáp án: {item['back']}")
+            card=FlashcardRegistration(flashcard_id=identifier,course_id=scope.course_key,
+                topic=item["topic"],front_text=item["front"],back_text=item["back"],
+                owner_id=scope.owner_ref,learning_context=context)
+            source_record={"curated_card_id":item["id"],"course_id":scope.course_key,
+                "document_id":source["document_id"],"document_version_id":source["document_version_id"],
+                "source_sha256":source["source_sha256"],
+                "publication_artifact_sha256":source["publication_artifact_sha256"],
+                "publication_status":"ACTIVE","filename":source["active_filename"],
+                "pdf_page":source["pdf_page"],"page_text_sha256":source["pdf_page_text_sha256"],
+                "page_evidence_kind":"verified_original_pdf_page",
+                "difficulty":item["difficulty"],"review_status":"pending_instructor_review",
+                "assessment_eligible":False}
+            registrations.append(card)
+            payloads[identifier]={"context":context.model_dump(exclude_none=True),"curated_source":source_record,
+                "practice_only":True,"assessment_eligible":False}
+            review_state=review_states.get(item["id"],{})
+            latest_rating=review_state.get("rating")
+            projected.append({"flashcard_id":identifier,"curated_card_id":item["id"],
+                "front_text":item["front"],"back_text":item["back"],"topic":item["topic"],
+                "difficulty":item["difficulty"],"review_status":"pending_instructor_review",
+                "assessment_eligible":False,"source":{key:source_record[key] for key in
+                    ("document_id","document_version_id","filename","pdf_page","source_sha256","page_evidence_kind")},
+                "reviewed":latest_rating is not None,
+                "needs_review":latest_rating in {None,"AGAIN","HARD"},"latest_rating":latest_rating})
+        await run_in_threadpool(repository.persist_curated_flashcards,registrations,payloads,scope)
+        return {"source_mode":"curated_bank","difficulty":request.difficulty,
+            "requested_count":request.count,"available_count":available,
+            "selected_count":len(projected),"assessment_eligible":False,
+            "review_status":"pending_instructor_review","flashcards":projected}
+
     @router.get("/courses/{course_id}/flashcards")
     def list_cards(course_id:str,access=Depends(authorizer)):
         scope=access.scope(course_id)
         labels=chapter_labels(publications.documents(scope))
+        active={item["document_id"]:item for item in publications.documents(scope)}
         result=[]
         for item in repository.list("flashcard",scope):
+            payload=repository.get("flashcard",item["artifact_id"])["payload"]
+            curated_source=payload.get("curated_source")
+            if isinstance(curated_source,dict):
+                publication=active.get(curated_source.get("document_id"))
+                if (not publication or publication.get("document_version_id")!=curated_source.get("document_version_id")
+                        or publication.get("source_sha256")!=curated_source.get("source_sha256")
+                        or publication.get("artifact_sha256")!=curated_source.get("publication_artifact_sha256")):
+                    continue
             card=repository.evidence.flashcard(item["artifact_id"],learning_scope(scope))
             result.append({key:card[key] for key in ("flashcard_id","front_text","back_text","topic")})
-            payload=repository.get("flashcard",item["artifact_id"])["payload"]
+            if isinstance(curated_source,dict):
+                result[-1].update({"curated_card_id":curated_source["curated_card_id"],
+                    "difficulty":curated_source["difficulty"],"review_status":curated_source["review_status"],
+                    "assessment_eligible":False,"source":{key:curated_source[key] for key in
+                        ("document_id","document_version_id","filename","pdf_page","source_sha256","page_evidence_kind")}})
             if isinstance(payload.get("display_topic"),str): result[-1]["display_topic"]=payload["display_topic"]
             result[-1]["sources"]=card["learning_context"]["sources"] if card.get("learning_context") else []
             document_ids={source.get("document_id") for source in result[-1]["sources"]
@@ -708,7 +954,11 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
 
     @router.post("/flashcards/{flashcard_id}/reviews")
     async def review_card(flashcard_id:str,request:ReviewInput,access=Depends(authorizer)):
-        _,scope,_=await owned("flashcard",flashcard_id,access)
+        # Reviews require the authenticated owner/course binding, but they do
+        # not consume a retrieval receipt. Curated cards store a compact,
+        # source-bound VerifiedLearningContext instead of the retrieval receipt
+        # used by generated artifacts.
+        _,scope=await owned_record("flashcard",flashcard_id,access)
         return await run_in_threadpool(repository.evidence.review,flashcard_id,
             FlashcardReviewRequest(student_id=scope.owner_ref,rating=request.rating,review_id=request.review_id),scope=learning_scope(scope))
 

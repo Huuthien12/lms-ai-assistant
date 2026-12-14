@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import sys
 sys.path.insert(0,str(Path(__file__).parents[1]/"lms-dlu-demo"))
 from urllib.parse import urlsplit
@@ -10,12 +11,12 @@ from verified_learning_ui import (VerifiedSession, display_quiz_text, progress_l
                                   progress_updated_at, session_messages, clear_scoped_work_state,
                                   flashcard_decks, flashcard_saved_decks, flashcard_study_cards, normalize_verified_tab)
 from ui.components import course_display_name, quiz_document_titles, render_verified_dashboard, render_verified_empty_state, render_verified_topbar
-from test_verified_learning_integration import learning, runtime
+from test_verified_learning_integration import learning, reviewed_learning, runtime
 
 
 @pytest.fixture
-def ui(learning,monkeypatch):
-    backend,*_=learning
+def ui(reviewed_learning,monkeypatch):
+    backend,_,fixture_state,*_=reviewed_learning
     def transport(method,url,**kwargs):
         assert kwargs["follow_redirects"] is False
         assert set(kwargs["headers"])=={"Authorization"}
@@ -25,6 +26,7 @@ def ui(learning,monkeypatch):
     monkeypatch.setattr("deeptutor_client.httpx.request",transport)
     app=AppTest.from_file(str(Path(__file__).parents[1]/"lms-dlu-demo"/"app.py"),default_timeout=30).run()
     assert not app.exception
+    app.fixture_state=fixture_state
     return app
 
 
@@ -42,7 +44,7 @@ def test_authenticated_streamlit_chat_quiz_grade_progress_and_logout(ui):
     login(ui)
     assert next(item for item in ui.selectbox if item.label=="Khóa học của tôi").options==["Lập trình Python"]
     assert ui.session_state["verified_course"]=="INT1339"
-    assert any(metric.label=="Tài liệu ACTIVE" and metric.value=="1" for metric in ui.metric)
+    assert any(metric.label=="Tài liệu đã sẵn sàng" and metric.value=="2" for metric in ui.metric)
     assert "Hồ sơ" not in [tab.label for tab in ui.tabs]
     assert [tab.label for tab in ui.tabs]==["Tổng quan","Tài liệu","AI Tutor","Quiz","Flashcards","Progress"]
     assert [radio.label for radio in ui.radio].count("Phạm vi kiến thức")==2
@@ -54,16 +56,19 @@ def test_authenticated_streamlit_chat_quiz_grade_progress_and_logout(ui):
     assert sources and sources[0]["verification_status"]=="VERIFIED_ACTIVE"
     ui.run()
     assert ui.session_state["work_messages"][-1]["sources"]==sources
+    next(item for item in ui.selectbox if item.label=="Chọn chương" and item.key=="quiz_chapter").set_value(
+        "moodle:802c9fc977a8335465ee:course:2:resource:1").run()
     ui.number_input[0].set_value(1)
     button(ui,"Tạo Quiz").click().run()
     assert not ui.exception
+    assert "work_quiz" in ui.session_state, [item.value for item in ui.error]
     assert "correct_option_id" not in str(ui.session_state["work_quiz"])
     question=ui.session_state["work_quiz"]["questions"][0]
     quiz_radio=next(radio for radio in ui.radio if radio.label==display_quiz_text(question["question"]))
     assert quiz_radio.value is None
     assert list(quiz_radio.options)==[display_quiz_text(option["text"]) for option in question["options"]]
-    option_id=question["options"][0]["id"]
-    quiz_radio.set_value(option_id)
+    private_question=json.loads(ui.fixture_state["definitions"][ui.session_state["work_quiz"]["quiz_id"]][3])[0]
+    quiz_radio.set_value(private_question["correct_option_id"])
     button(ui,"Nộp bài").click().run()
     assert not ui.exception
     assert ui.session_state["work_grade"]["score_percent"]==100
@@ -72,7 +77,7 @@ def test_authenticated_streamlit_chat_quiz_grade_progress_and_logout(ui):
     assert not ui.exception and ui.session_state["work_review"]["results"][0]["explanation_status"]=="available"
     ui.number_input[1].set_value(1)
     button(ui,"Tạo Flashcards").click().run()
-    assert not ui.exception and any("Python?" in item.value for item in ui.markdown)
+    assert not ui.exception and any("Hàm trong Python là gì?" in item.value for item in ui.markdown)
     saved_filter=next(select for select in ui.selectbox if select.label=="Xem thẻ đã lưu")
     assert list(saved_filter.options)==["Hàng đợi hiện tại","Tất cả thẻ đã lưu","Chưa đánh giá","Chưa nhớ","Khó nhớ","Nhớ tốt","Rất dễ nhớ"]
     button(ui,"Hiển thị đáp án").click().run()
@@ -98,8 +103,11 @@ def test_authenticated_streamlit_chat_quiz_grade_progress_and_logout(ui):
 
 def test_streamlit_post_quiz_flashcard_review_action(ui):
     login(ui)
+    next(item for item in ui.selectbox if item.label=="Chọn chương" and item.key=="quiz_chapter").set_value(
+        "moodle:802c9fc977a8335465ee:course:2:resource:1").run()
     ui.number_input[0].set_value(1)
     button(ui,"Tạo Quiz").click().run()
+    assert "work_quiz" in ui.session_state, [item.value for item in ui.error]
     question=ui.session_state["work_quiz"]["questions"][0]
     quiz_radio=next(radio for radio in ui.radio if radio.label==display_quiz_text(question["question"]))
     quiz_radio.set_value(question["options"][1]["id"])

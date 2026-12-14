@@ -19,11 +19,14 @@ def client(monkeypatch):
     def transport(url, **kw):
         token = kw["data"]["wstoken"]
         if token == "down": raise requests.ConnectionError("private-token")
-        uid = {"A": 1, "B": 2}.get(token)
+        uid = {"A": 1, "B": 2, "C": 3}.get(token)
         if not uid: return httpx.Response(200, json={"errorcode": "invalidtoken"})
         if kw["data"]["wsfunction"] == "core_webservice_get_site_info":
             return httpx.Response(200, json={"userid": uid,"siteurl":"https://moodle.test","functions":[{"name":"core_enrol_get_users_courses"}]})
-        return httpx.Response(200, json=[{"id": uid, "shortname": "INT1339" if uid == 1 else "INT2001"}])
+        course = {"id": uid, "shortname": {1: "INT1339", 2: "INT2001", 3: "INT3000"}[uid]}
+        if uid != 3:
+            course["fullname"] = "Lập trình Python" if uid == 1 else "Phát triển ứng dụng Web nâng cao"
+        return httpx.Response(200, json=[course])
     monkeypatch.setattr("deeptutor_integration.moodle_trust.requests.post", transport)
     app = FastAPI(); app.include_router(create_identity_router(create_moodle_query_authorizer(service, "https://moodle.test")))
     return TestClient(app)
@@ -36,6 +39,10 @@ def test_principal_bound_course_visibility(client):
     assert [c["course_key"] for c in a["courses"]] == ["INT1339"]
     assert a["courses"][0]["kb_name"] == "int1339-python"
     assert [c["course_key"] for c in b["courses"]] == ["INT2001"]
+    assert a["courses"][0]["fullname"] == "Lập trình Python"
+    assert b["courses"][0]["fullname"] == "Phát triển ứng dụng Web nâng cao"
+    assert a["courses"][0]["moodle_course_id"] == 1
+    assert b["courses"][0]["moodle_course_id"] == 2
     assert b["courses"][0]["kb_name"] == "lms-int2001"
     assert "Bearer" not in str(a) and "_token" not in str(a)
 
@@ -45,6 +52,15 @@ def test_self_profile_is_read_only_and_excludes_internal_owner_reference(client)
     assert profile.status_code==200
     assert profile.json()=={"moodle_user_id":1,"course_count":1,"account_status":"VERIFIED"}
     assert "owner_ref" not in profile.text and "Bearer" not in profile.text
+
+
+def test_missing_moodle_fullname_is_empty_and_keeps_canonical_identity(client):
+    response=client.get("/auth/me",headers={"Authorization":"Bearer C"})
+    assert response.status_code==200
+    course=response.json()["courses"][0]
+    assert course["fullname"]==""
+    assert course["course_key"]=="INT3000"
+    assert course["moodle_course_id"]==3
 
 
 @pytest.mark.parametrize("token,status", [(None,401),("bad",401),("down",503)])

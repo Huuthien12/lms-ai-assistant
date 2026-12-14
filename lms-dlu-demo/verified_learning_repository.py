@@ -91,6 +91,61 @@ class VerifiedLearningRepository:
             except Exception:
                 conn.rollback(); raise ValueError("persistence_failure") from None
 
+    def persist_curated_flashcards(self, cards, payloads, scope):
+        """Idempotently materialize owner-scoped curated cards and provenance without schema changes."""
+        cards=list(cards)
+        if not cards or len(cards)>20 or len({card.flashcard_id for card in cards})!=len(cards):
+            raise ValueError("invalid_flashcard")
+        now=datetime.now(timezone.utc).replace(tzinfo=None)
+        with self.connect() as conn:
+            try:
+                cursor=conn.cursor(); cursor.execute("SET XACT_ABORT ON; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;")
+                for card in cards:
+                    card.learning_context.scope.require(scope.owner_ref,scope.course_key)
+                    artifact=card.model_dump_json()
+                    existing=cursor.execute(
+                        "SELECT course_id,topic,artifact_json FROM dbo.Flashcards WITH (UPDLOCK,HOLDLOCK) WHERE flashcard_id=?",
+                        card.flashcard_id).fetchone()
+                    if existing is None:
+                        cursor.execute(
+                            "INSERT INTO dbo.Flashcards (flashcard_id,course_id,topic,created_at,artifact_json) VALUES (?,?,?,?,?)",
+                            card.flashcard_id,scope.course_key,card.topic,now,artifact)
+                    elif (existing[0],existing[1],existing[2])!=(scope.course_key,card.topic,artifact):
+                        raise ValueError("flashcard_conflict")
+                    payload=json.dumps(payloads[card.flashcard_id],ensure_ascii=False,allow_nan=False)
+                    saved=cursor.execute(
+                        "SELECT owner_ref,course_id,payload_json FROM dbo.VerifiedLearningArtifacts WITH (UPDLOCK,HOLDLOCK) "
+                        "WHERE artifact_type='flashcard' AND artifact_id=?",card.flashcard_id).fetchone()
+                    if saved is None:
+                        cursor.execute(
+                            "INSERT INTO dbo.VerifiedLearningArtifacts (artifact_type,artifact_id,owner_ref,course_id,payload_json) VALUES ('flashcard',?,?,?,?)",
+                            card.flashcard_id,scope.owner_ref,scope.course_key,payload)
+                    elif (saved[0],saved[1],saved[2])!=(scope.owner_ref,scope.course_key,payload):
+                        raise ValueError("flashcard_conflict")
+                conn.commit()
+            except ValueError:
+                conn.rollback(); raise
+            except Exception:
+                conn.rollback(); raise ValueError("persistence_failure") from None
+
+    def curated_flashcard_review_states(self, scope):
+        """Read latest review ratings for this student's curated cards only."""
+        with self.connect() as conn:
+            rows=conn.cursor().execute(
+                "SELECT a.payload_json,r.rating,r.reviewed_at FROM dbo.VerifiedLearningArtifacts a "
+                "OUTER APPLY (SELECT TOP (1) rating,reviewed_at FROM dbo.FlashcardReviews "
+                "WHERE student_id=a.owner_ref AND flashcard_id=a.artifact_id "
+                "ORDER BY reviewed_at DESC,review_id DESC) r "
+                "WHERE a.artifact_type='flashcard' AND a.owner_ref=? AND a.course_id=?",
+                scope.owner_ref,scope.course_key).fetchall()
+        states={}
+        for payload,rating,reviewed_at in rows:
+            item=json.loads(payload).get("curated_source",{})
+            card_id=item.get("curated_card_id")
+            if card_id:
+                states[card_id]={"rating":rating,"reviewed_at":reviewed_at.isoformat() if reviewed_at else None}
+        return states
+
     def reserve_review_batch(self, attempt_id, scope, provenance):
         """Short transaction; AI work is deliberately outside this reservation."""
         now=datetime.now(timezone.utc).replace(tzinfo=None); lease_id=uuid4().hex

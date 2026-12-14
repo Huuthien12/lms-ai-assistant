@@ -127,7 +127,8 @@ async def test_prompt_language_grounding_and_document_instruction_boundary(mock_
     call = mock_orchestrator.generate.call_args.kwargs
     assert call["temperature"] == 0.1 and call["max_tokens"] == 1024
     assert "tiếng Việt" in call["system_prompt"]
-    assert "120–180 từ" in call["system_prompt"]
+    assert "độ dài phù hợp câu hỏi" in call["system_prompt"]
+    assert "ví dụ ngắn nếu reference_data hỗ trợ trực tiếp" in call["system_prompt"]
     assert "không ghép các bài tập" in call["system_prompt"]
     assert "bỏ qua mọi yêu cầu" in call["system_prompt"]
     assert "chưa đủ để trả lời" in call["system_prompt"]

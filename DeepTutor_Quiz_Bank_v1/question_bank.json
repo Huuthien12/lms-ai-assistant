@@ -1,0 +1,3155 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "DT-INT1339-01-001",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Hai nhóm hàm được phân loại theo nguồn định nghĩa là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hàm trả về số và chuỗi"
+        },
+        {
+          "id": "B",
+          "text": "Hàm thư viện và hàm người dùng định nghĩa"
+        },
+        {
+          "id": "C",
+          "text": "Hàm cục bộ và toàn cục"
+        },
+        {
+          "id": "D",
+          "text": "Hàm có tham số và không tham số"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Phân loại theo nguồn định nghĩa khác với phân loại theo tham số.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 2,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-002",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Từ khóa khai báo hàm Python là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "global"
+        },
+        {
+          "id": "B",
+          "text": "return"
+        },
+        {
+          "id": "C",
+          "text": "lambda"
+        },
+        {
+          "id": "D",
+          "text": "def"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "def mở đầu khai báo hàm có tên.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 3,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-003",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Ngăn xếp lời gọi hàm hoạt động theo nguyên tắc nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ngẫu nhiên"
+        },
+        {
+          "id": "B",
+          "text": "Theo thứ tự tên hàm"
+        },
+        {
+          "id": "C",
+          "text": "LIFO"
+        },
+        {
+          "id": "D",
+          "text": "FIFO"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Lời gọi vào sau hoàn tất trước.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 4,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-004",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Biến được gán trong hàm thông thường có phạm vi nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cục bộ trong hàm"
+        },
+        {
+          "id": "B",
+          "text": "Mọi hàm gọi nó"
+        },
+        {
+          "id": "C",
+          "text": "Mọi module"
+        },
+        {
+          "id": "D",
+          "text": "Toàn bộ chương trình"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Biến cục bộ không tự trở thành biến toàn cục.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 5,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-005",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Recursion",
+      "type": "single_choice",
+      "question": "Hai thành phần chính của định nghĩa đệ quy là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Trường hợp dừng và bước đệ quy"
+        },
+        {
+          "id": "B",
+          "text": "Vòng for và while"
+        },
+        {
+          "id": "C",
+          "text": "Đầu vào và in kết quả"
+        },
+        {
+          "id": "D",
+          "text": "Biến toàn cục và cục bộ"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Trường hợp dừng không tự gọi; bước đệ quy sử dụng chính khái niệm đó.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-006",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Với def f(a,b=10): return a+b, f(3) bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "13"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "30"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "b dùng giá trị mặc định 10.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 6,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-007",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Giá trị của (lambda x,y: x*y)(4,3) là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "43"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Lambda trả về tích hai tham số.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 7,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-008",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Recursion",
+      "type": "single_choice",
+      "question": "Với f(1)=1 và f(n)=n*f(n-1), f(4) bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "120"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "4 nhân 3 nhân 2 nhân 1 bằng 24.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 9,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-009",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Built-in functions",
+      "type": "single_choice",
+      "question": "random.randrange(10,20) có thể trả về giá trị nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "21"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "19"
+        },
+        {
+          "id": "D",
+          "text": "20"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Cận dưới được lấy, cận trên bị loại.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 10,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-010",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Built-in functions",
+      "type": "single_choice",
+      "question": "round(11/3,2) cho kết quả nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3.66"
+        },
+        {
+          "id": "B",
+          "text": "3.7"
+        },
+        {
+          "id": "C",
+          "text": "3.67"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Làm tròn đến hai chữ số thập phân.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 10,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-011",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Recursion",
+      "type": "single_choice",
+      "question": "Hàm f(n) trả 0 nếu n==0, ngược lại trả n+f(n+1). Với n nguyên dương, sửa gì để tính tổng 1..n?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Bỏ điều kiện dừng"
+        },
+        {
+          "id": "B",
+          "text": "Đổi 0 thành 1"
+        },
+        {
+          "id": "C",
+          "text": "Đổi f(n+1) thành f(n-1)"
+        },
+        {
+          "id": "D",
+          "text": "Đổi phép cộng thành nhân"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Tham số phải tiến về 0.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-012",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "g=5; trong hàm f có g=2 rồi return g+1. Sau khi gọi f(), g bên ngoài là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Gán g trong hàm tạo biến cục bộ.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 5,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-013",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "def f(a,b=100): return a if a>b else b. Cặp kết quả f(120), f(10,20) là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "10, 20"
+        },
+        {
+          "id": "B",
+          "text": "120, 20"
+        },
+        {
+          "id": "C",
+          "text": "100, 100"
+        },
+        {
+          "id": "D",
+          "text": "120, 100"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Lời gọi thứ hai truyền b rõ ràng, thay giá trị mặc định.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 6,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-014",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Recursion",
+      "type": "single_choice",
+      "question": "Hàm tổng đệ quy có bước n+f(n-1) nhưng f(0)=1. Với n>=0, sai lệch là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Luôn nhỏ hơn 1"
+        },
+        {
+          "id": "B",
+          "text": "Luôn gấp đôi tổng đúng"
+        },
+        {
+          "id": "C",
+          "text": "Luôn lớn hơn tổng đúng 1"
+        },
+        {
+          "id": "D",
+          "text": "Chỉ sai khi n chẵn"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Giá trị cơ sở 1 được cộng đúng một lần.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 8,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-015",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Functions",
+      "type": "single_choice",
+      "question": "Hàm apply(f,x,y) trả f(x,y). Muốn tính bình phương của hiệu x và y, truyền hàm nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "lambda x,y: (x-y)**2"
+        },
+        {
+          "id": "B",
+          "text": "lambda x,y: (x+y)**2"
+        },
+        {
+          "id": "C",
+          "text": "lambda x,y: x-y**2"
+        },
+        {
+          "id": "D",
+          "text": "lambda x,y: x*x-y*y"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Cần tính hiệu trước rồi bình phương.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 7,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-001",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "String",
+      "type": "single_choice",
+      "question": "Phương thức nào chuyển chuỗi thành chữ hoa?",
+      "options": [
+        {
+          "id": "A",
+          "text": "strip()"
+        },
+        {
+          "id": "B",
+          "text": "upper()"
+        },
+        {
+          "id": "C",
+          "text": "lower()"
+        },
+        {
+          "id": "D",
+          "text": "find()"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "upper chuyển chữ sang dạng hoa.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 1,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-002",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "List",
+      "type": "single_choice",
+      "question": "Phương thức nào thêm một phần tử vào cuối list?",
+      "options": [
+        {
+          "id": "A",
+          "text": "remove()"
+        },
+        {
+          "id": "B",
+          "text": "reverse()"
+        },
+        {
+          "id": "C",
+          "text": "insert(0,x)"
+        },
+        {
+          "id": "D",
+          "text": "append()"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "append thêm vào cuối.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 7,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-003",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Tuple",
+      "type": "single_choice",
+      "question": "Cú pháp nào tạo tuple hai phần tử?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1, 2]"
+        },
+        {
+          "id": "B",
+          "text": "(1, 2)"
+        },
+        {
+          "id": "C",
+          "text": "{1: 2}"
+        },
+        {
+          "id": "D",
+          "text": "{1, 2}"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Dấu phẩy trong cặp ngoặc tròn tạo tuple.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-004",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Dictionary",
+      "type": "single_choice",
+      "question": "Dictionary truy xuất giá trị chủ yếu bằng gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ số bắt buộc liên tiếp"
+        },
+        {
+          "id": "B",
+          "text": "Thứ tự sắp xếp"
+        },
+        {
+          "id": "C",
+          "text": "Vị trí ký tự"
+        },
+        {
+          "id": "D",
+          "text": "Khóa"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Dictionary ánh xạ khóa sang giá trị.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 14,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-005",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Set",
+      "type": "single_choice",
+      "question": "Đặc điểm nào của set phù hợp để loại phần tử trùng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Luôn có chỉ số"
+        },
+        {
+          "id": "B",
+          "text": "Luôn giữ thứ tự nhập"
+        },
+        {
+          "id": "C",
+          "text": "Mỗi giá trị chỉ xuất hiện một lần"
+        },
+        {
+          "id": "D",
+          "text": "Mỗi giá trị có khóa riêng"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Set lưu các phần tử phân biệt.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-006",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "String",
+      "type": "single_choice",
+      "question": "Giá trị của 'Python'[1:4] là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "ytho"
+        },
+        {
+          "id": "B",
+          "text": "tho"
+        },
+        {
+          "id": "C",
+          "text": "Pyt"
+        },
+        {
+          "id": "D",
+          "text": "yth"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Lấy chỉ số 1,2,3; không lấy 4.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 3,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-007",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "List",
+      "type": "single_choice",
+      "question": "a=[1,2,3]; a.insert(1,9). a trở thành gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1,9,3]"
+        },
+        {
+          "id": "B",
+          "text": "[1,9,2,3]"
+        },
+        {
+          "id": "C",
+          "text": "[1,2,3,9]"
+        },
+        {
+          "id": "D",
+          "text": "[9,1,2,3]"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "insert chèn trước vị trí 1.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 6,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-008",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Tuple",
+      "type": "single_choice",
+      "question": "sorted((3,1,2)) trả về gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1,2,3]"
+        },
+        {
+          "id": "B",
+          "text": "(1,2,3)"
+        },
+        {
+          "id": "C",
+          "text": "[3,1,2]"
+        },
+        {
+          "id": "D",
+          "text": "(3,1,2)"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "sorted trả list mới đã sắp xếp.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-009",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Dictionary",
+      "type": "single_choice",
+      "question": "d={'a':1}; d['b']=2; del d['a']. d còn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "{}"
+        },
+        {
+          "id": "B",
+          "text": "{'b':2}"
+        },
+        {
+          "id": "C",
+          "text": "{'a':2}"
+        },
+        {
+          "id": "D",
+          "text": "{'a':1,'b':2}"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Thêm khóa b rồi xóa khóa a.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 15,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-010",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Set",
+      "type": "single_choice",
+      "question": "{1,2,3}.intersection({2,4}) bằng tập nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "{4}"
+        },
+        {
+          "id": "B",
+          "text": "{2}"
+        },
+        {
+          "id": "C",
+          "text": "{1,2,3,4}"
+        },
+        {
+          "id": "D",
+          "text": "{1,3}"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Giao chỉ giữ phần tử chung.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-011",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "String",
+      "type": "single_choice",
+      "question": "Giá trị của 'abcdef'[1:6:2].upper() là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "BCE"
+        },
+        {
+          "id": "B",
+          "text": "BCDEF"
+        },
+        {
+          "id": "C",
+          "text": "BDF"
+        },
+        {
+          "id": "D",
+          "text": "ACE"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Lấy b,d,f rồi đổi hoa.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 3,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-012",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "List",
+      "type": "single_choice",
+      "question": "a=[1,2]; b=a; c=a[:]; b[0]=9. Cặp a,c là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1,2] và [9,2]"
+        },
+        {
+          "id": "B",
+          "text": "[9,2] và [9,2]"
+        },
+        {
+          "id": "C",
+          "text": "[9,2] và [1,2]"
+        },
+        {
+          "id": "D",
+          "text": "[1,2] và [1,2]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "b chia sẻ tham chiếu, c là bản sao list ngoài.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 12,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-013",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "List",
+      "type": "single_choice",
+      "question": "a=[[0]*2]*3; a[0][1]=7. Kết quả nào đúng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[[0,0],[0,0],[0,7]]"
+        },
+        {
+          "id": "B",
+          "text": "[[0,7],[0,7],[0,7]]"
+        },
+        {
+          "id": "C",
+          "text": "[[0,7],[0,0],[0,0]]"
+        },
+        {
+          "id": "D",
+          "text": "[[7,0],[7,0],[7,0]]"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Phép nhân list ngoài lặp lại cùng tham chiếu hàng.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 10,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-014",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Tuple",
+      "type": "single_choice",
+      "question": "t=(4,(8,9),2). Giá trị t[1][0] + t[2] là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "t[1][0] là 8 và t[2] là 2.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 13,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-015",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Set",
+      "type": "single_choice",
+      "question": "A={1,2,3}; B={2,3,4}. (A.union(B)).difference(A.intersection(B)) là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "{1,2,3,4}"
+        },
+        {
+          "id": "B",
+          "text": "{2,3}"
+        },
+        {
+          "id": "C",
+          "text": "{1,2}"
+        },
+        {
+          "id": "D",
+          "text": "{1,4}"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Loại các phần tử chung khỏi hợp.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-001",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Conditionals",
+      "type": "single_choice",
+      "question": "Python xác định khối lệnh bằng gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Dấu chấm phẩy"
+        },
+        {
+          "id": "B",
+          "text": "Ngoặc nhọn bắt buộc"
+        },
+        {
+          "id": "C",
+          "text": "Thụt dòng"
+        },
+        {
+          "id": "D",
+          "text": "Ngoặc vuông"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Các lệnh đồng cấp có cùng mức thụt dòng.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 1,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-002",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Conditionals",
+      "type": "single_choice",
+      "question": "Toán tử kiểm tra bằng nhau là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": ">="
+        },
+        {
+          "id": "B",
+          "text": "="
+        },
+        {
+          "id": "C",
+          "text": "=="
+        },
+        {
+          "id": "D",
+          "text": "!="
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "== so sánh bằng.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 2,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-003",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "While",
+      "type": "single_choice",
+      "question": "Nếu điều kiện while sai ngay từ đầu, thân vòng lặp chạy mấy lần?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "Vô hạn"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "while kiểm tra trước khi chạy thân.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 7,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-004",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "For",
+      "type": "single_choice",
+      "question": "range(4) sinh những giá trị nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "0,1,2,3"
+        },
+        {
+          "id": "B",
+          "text": "1,2,3,4"
+        },
+        {
+          "id": "C",
+          "text": "1,2,3"
+        },
+        {
+          "id": "D",
+          "text": "0,1,2,3,4"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Cận trên 4 không được lấy.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-005",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Loop control",
+      "type": "single_choice",
+      "question": "continue có tác dụng gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kết thúc chương trình"
+        },
+        {
+          "id": "B",
+          "text": "Thoát toàn bộ vòng lặp"
+        },
+        {
+          "id": "C",
+          "text": "Bỏ phần còn lại của lần lặp hiện tại"
+        },
+        {
+          "id": "D",
+          "text": "Chạy lại từ đầu chương trình"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "continue chuyển sang lần lặp kế tiếp.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-006",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Conditionals",
+      "type": "single_choice",
+      "question": "Theo thang điểm trang 5, điểm 7.0 thuộc loại nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Khá"
+        },
+        {
+          "id": "B",
+          "text": "Yếu"
+        },
+        {
+          "id": "C",
+          "text": "Trung bình"
+        },
+        {
+          "id": "D",
+          "text": "Xuất sắc"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Khoảng khá bắt đầu từ 7.0.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 5,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-007",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "While",
+      "type": "single_choice",
+      "question": "i=1; s=0; while i<=4: s+=i; i+=1. s cuối cùng là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Cộng 1,2,3,4.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-008",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "For",
+      "type": "single_choice",
+      "question": "range(8,1,-2) sinh dãy nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "8,6,4,2,0"
+        },
+        {
+          "id": "B",
+          "text": "8,6,4,2"
+        },
+        {
+          "id": "C",
+          "text": "6,4,2"
+        },
+        {
+          "id": "D",
+          "text": "8,6,4"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Bước âm 2, dừng trước khi xuống tới cận 1.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-009",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Loop control",
+      "type": "single_choice",
+      "question": "Tổng các i trong range(1,7) nếu bỏ qua i chia hết cho 3 là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "21"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Cộng 1+2+4+5.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-010",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Loop else",
+      "type": "single_choice",
+      "question": "while kết thúc do break thì khối else của nó thế nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chạy hai lần"
+        },
+        {
+          "id": "B",
+          "text": "Chạy trước break"
+        },
+        {
+          "id": "C",
+          "text": "Không chạy"
+        },
+        {
+          "id": "D",
+          "text": "Luôn chạy"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "else chỉ chạy khi kết thúc bình thường.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 12,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-011",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Loop control",
+      "type": "single_choice",
+      "question": "Muốn break chỉ khi n nằm trong [1,100], điều kiện nào đúng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1 < n < 100"
+        },
+        {
+          "id": "B",
+          "text": "1 <= n <= 100"
+        },
+        {
+          "id": "C",
+          "text": "n >= 1 or n <= 100"
+        },
+        {
+          "id": "D",
+          "text": "1 <= n and n >= 100"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Phải thỏa cả hai cận, kể cả biên; ví dụ trên slide có lỗi dấu so sánh.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-012",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Loop else",
+      "type": "single_choice",
+      "question": "for i in range(3) gặp break khi i==1; sau vòng có else in OK. Điều gì xảy ra?",
+      "options": [
+        {
+          "id": "A",
+          "text": "OK in ba lần"
+        },
+        {
+          "id": "B",
+          "text": "OK không được in"
+        },
+        {
+          "id": "C",
+          "text": "Vòng lặp không kết thúc"
+        },
+        {
+          "id": "D",
+          "text": "OK in một lần"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "break bỏ qua else của for.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 14,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-013",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Nested loops",
+      "type": "single_choice",
+      "question": "Với i,j đều chạy range(4), có bao nhiêu cặp thỏa i==j?",
+      "options": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mỗi i có đúng một j bằng nó.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 15,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-014",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "While",
+      "type": "single_choice",
+      "question": "Điều kiện nào tiếp tục yêu cầu nhập lại khi n nằm ngoài [1,100]?",
+      "options": [
+        {
+          "id": "A",
+          "text": "n<=1 or n>=100"
+        },
+        {
+          "id": "B",
+          "text": "n<1 or n>100"
+        },
+        {
+          "id": "C",
+          "text": "n<1 and n>100"
+        },
+        {
+          "id": "D",
+          "text": "1<=n<=100"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Hai miền ngoài khoảng nối bằng or, không loại hai biên.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 8,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-015",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Conditionals",
+      "type": "single_choice",
+      "question": "Để coi hai số thực a,b bằng nhau trong sai số tuyệt đối 0.000001, chọn điều kiện nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "abs(a-b)<0.000001"
+        },
+        {
+          "id": "B",
+          "text": "a-b<0.000001"
+        },
+        {
+          "id": "C",
+          "text": "abs(a+b)<0.000001"
+        },
+        {
+          "id": "D",
+          "text": "a==b"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Trị tuyệt đối của hiệu xử lý sai số theo cả hai chiều.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 4,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-001",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Architecture principles",
+      "type": "single_choice",
+      "question": "Low Coupling hướng tới điều gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Giảm phụ thuộc chặt giữa module"
+        },
+        {
+          "id": "B",
+          "text": "Tăng số phụ thuộc trực tiếp"
+        },
+        {
+          "id": "C",
+          "text": "Gom mọi module vào một lớp"
+        },
+        {
+          "id": "D",
+          "text": "Bỏ mọi giao diện"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Giảm phụ thuộc giúp thay đổi độc lập.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 5,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-002",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Layered",
+      "type": "single_choice",
+      "question": "Lớp nào cô lập chi tiết đọc ghi dữ liệu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "View"
+        },
+        {
+          "id": "B",
+          "text": "Data Access"
+        },
+        {
+          "id": "C",
+          "text": "Business Logic"
+        },
+        {
+          "id": "D",
+          "text": "Presentation"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Data Access đảm nhiệm truy xuất dữ liệu.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 8,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-003",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "MVC",
+      "type": "single_choice",
+      "question": "Controller có vai trò nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tiếp nhận thao tác và điều phối"
+        },
+        {
+          "id": "B",
+          "text": "Chỉ lưu dữ liệu"
+        },
+        {
+          "id": "C",
+          "text": "Chỉ hiển thị"
+        },
+        {
+          "id": "D",
+          "text": "Chỉ quản lý cache"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Controller điều phối Model và View.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 12,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-004",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "DDD",
+      "type": "single_choice",
+      "question": "Entity khác Value Object ở đặc điểm nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không có thuộc tính"
+        },
+        {
+          "id": "B",
+          "text": "Không có vòng đời"
+        },
+        {
+          "id": "C",
+          "text": "Có định danh riêng"
+        },
+        {
+          "id": "D",
+          "text": "Luôn là chuỗi"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Entity giữ định danh qua thay đổi.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 25,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-005",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "CQRS",
+      "type": "single_choice",
+      "question": "CQRS tách hai loại thao tác nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cache và mạng"
+        },
+        {
+          "id": "B",
+          "text": "Đọc và ghi"
+        },
+        {
+          "id": "C",
+          "text": "UI và CSS"
+        },
+        {
+          "id": "D",
+          "text": "HTTP và TCP"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Command thay đổi trạng thái, Query đọc.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 33,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-006",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Monolithic",
+      "type": "single_choice",
+      "question": "Đội nhỏ cần MVP triển khai một đơn vị, chọn mô hình nào phù hợp nhất?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SOA với ESB"
+        },
+        {
+          "id": "B",
+          "text": "Microservices nhiều dịch vụ"
+        },
+        {
+          "id": "C",
+          "text": "CQRS hai DB"
+        },
+        {
+          "id": "D",
+          "text": "Monolithic"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Monolithic giảm chi phí triển khai ban đầu.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 11,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-007",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "MVP",
+      "type": "single_choice",
+      "question": "Muốn View thụ động và kiểm thử logic điều phối không cần UI thật, chọn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MVP"
+        },
+        {
+          "id": "B",
+          "text": "Monolithic"
+        },
+        {
+          "id": "C",
+          "text": "CQRS"
+        },
+        {
+          "id": "D",
+          "text": "Cache-aside"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Presenter tách logic điều phối khỏi View.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 17,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-008",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "MVVM",
+      "type": "single_choice",
+      "question": "UI nhiều trạng thái cần đồng bộ dữ liệu qua binding, chọn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MVVM"
+        },
+        {
+          "id": "B",
+          "text": "SOA"
+        },
+        {
+          "id": "C",
+          "text": "RPC"
+        },
+        {
+          "id": "D",
+          "text": "Layered thuần"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "ViewModel cung cấp dữ liệu và lệnh cho binding.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 19,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-009",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Caching",
+      "type": "single_choice",
+      "question": "Cache-aside khi cache hit nên làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ghi lại DB mỗi lần đọc"
+        },
+        {
+          "id": "B",
+          "text": "Trả dữ liệu cache mà không hỏi DB"
+        },
+        {
+          "id": "C",
+          "text": "Luôn hỏi DB trước"
+        },
+        {
+          "id": "D",
+          "text": "Xóa toàn bộ cache"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Cache hit tránh truy vấn DB.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 24,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-010",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "SOA",
+      "type": "single_choice",
+      "question": "Doanh nghiệp cần tích hợp nhiều hệ thống legacy qua tầng trung gian chung, mô hình nào phù hợp?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MVC"
+        },
+        {
+          "id": "B",
+          "text": "MVVM"
+        },
+        {
+          "id": "C",
+          "text": "SOA"
+        },
+        {
+          "id": "D",
+          "text": "Monolithic UI"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "SOA thường dùng ESB để tích hợp.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 23,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-011",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Clean Architecture",
+      "type": "single_choice",
+      "question": "Application cần lưu Order nhưng không phụ thuộc EF Core. Thiết kế nào phù hợp?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Application tham chiếu trực tiếp DbContext"
+        },
+        {
+          "id": "B",
+          "text": "Application định nghĩa IRepository, Infrastructure hiện thực"
+        },
+        {
+          "id": "C",
+          "text": "Domain gọi SQL trực tiếp"
+        },
+        {
+          "id": "D",
+          "text": "Web chứa toàn bộ quy tắc nghiệp vụ"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Interface ở lớp trong, hiện thực hạ tầng ở lớp ngoài.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 32,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-012",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "CQRS",
+      "type": "single_choice",
+      "question": "Hệ thống CRUD nhỏ, tải thấp, không có yêu cầu đọc ghi khác biệt. Quyết định nào hợp lý?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tách mọi truy vấn thành dịch vụ riêng"
+        },
+        {
+          "id": "B",
+          "text": "Bắt buộc tách hai DB"
+        },
+        {
+          "id": "C",
+          "text": "Giữ CRUD đơn giản"
+        },
+        {
+          "id": "D",
+          "text": "Bắt buộc Event Sourcing"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "CQRS tăng độ phức tạp, không cần thiết trong trường hợp này.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 34,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-013",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Caching",
+      "type": "single_choice",
+      "question": "Sau khi DB đổi, cache-aside vẫn trả giá trị cũ. Rủi ro chính là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DB mất định danh Entity"
+        },
+        {
+          "id": "B",
+          "text": "Mọi request trở thành ghi"
+        },
+        {
+          "id": "C",
+          "text": "Dữ liệu cache không còn mới"
+        },
+        {
+          "id": "D",
+          "text": "HTTP không còn stateless"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Cache có thể tạm thời lệch với DB.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 24,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-014",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "DDD",
+      "type": "single_choice",
+      "question": "Hai miền nghiệp vụ dùng từ Customer với ý nghĩa khác nhau. Khái niệm nào giúp giữ mô hình nhất quán trong từng miền?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Controller"
+        },
+        {
+          "id": "B",
+          "text": "Value Object"
+        },
+        {
+          "id": "C",
+          "text": "Bounded Context"
+        },
+        {
+          "id": "D",
+          "text": "Cache hit"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Bounded Context xác định ranh giới ngữ nghĩa.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 26,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-015",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "CQRS",
+      "type": "single_choice",
+      "question": "Tải đọc lớn hơn ghi nhiều lần, nhưng chưa muốn vận hành hai DB. Có thể áp dụng CQRS thế nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không thể áp dụng nếu chỉ có một DB"
+        },
+        {
+          "id": "B",
+          "text": "Bỏ Command và ghi qua Query"
+        },
+        {
+          "id": "C",
+          "text": "Cho Query sửa trạng thái"
+        },
+        {
+          "id": "D",
+          "text": "Tách mô hình đọc ghi nhưng dùng chung DB"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "CQRS không bắt buộc tách database.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 33,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-001",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "REST",
+      "type": "single_choice",
+      "question": "REST là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Framework C#"
+        },
+        {
+          "id": "B",
+          "text": "Định dạng JSON"
+        },
+        {
+          "id": "C",
+          "text": "Kiểu kiến trúc"
+        },
+        {
+          "id": "D",
+          "text": "Giao thức truyền tải"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "REST là architectural style.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 3,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-002",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "REST",
+      "type": "single_choice",
+      "question": "Stateless yêu cầu gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Server không được có database"
+        },
+        {
+          "id": "B",
+          "text": "Client không gửi header"
+        },
+        {
+          "id": "C",
+          "text": "Response không được cache"
+        },
+        {
+          "id": "D",
+          "text": "Server không lưu trạng thái phiên client giữa request"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Mỗi request cần đủ thông tin xử lý.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 4,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-003",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "HTTP",
+      "type": "single_choice",
+      "question": "Method nào dùng cập nhật một phần tài nguyên?",
+      "options": [
+        {
+          "id": "A",
+          "text": "PATCH"
+        },
+        {
+          "id": "B",
+          "text": "PUT"
+        },
+        {
+          "id": "C",
+          "text": "GET"
+        },
+        {
+          "id": "D",
+          "text": "DELETE"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "PATCH cập nhật một phần, PUT thay thế toàn bộ.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 8,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-004",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "HTTP",
+      "type": "single_choice",
+      "question": "Mã nào biểu thị tạo tài nguyên thành công?",
+      "options": [
+        {
+          "id": "A",
+          "text": "204"
+        },
+        {
+          "id": "B",
+          "text": "201"
+        },
+        {
+          "id": "C",
+          "text": "503"
+        },
+        {
+          "id": "D",
+          "text": "404"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "201 là Created.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 9,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-005",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "REST maturity",
+      "type": "single_choice",
+      "question": "Richardson Level 3 bổ sung gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ URI tài nguyên"
+        },
+        {
+          "id": "B",
+          "text": "HATEOAS"
+        },
+        {
+          "id": "C",
+          "text": "Chỉ HTTP verbs"
+        },
+        {
+          "id": "D",
+          "text": "Một endpoint RPC"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Level 3 thêm liên kết điều hướng.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 5,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-006",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "URI",
+      "type": "single_choice",
+      "question": "URI và method nào phù hợp để tạo todo mới?",
+      "options": [
+        {
+          "id": "A",
+          "text": "POST /todos"
+        },
+        {
+          "id": "B",
+          "text": "GET /createTodo"
+        },
+        {
+          "id": "C",
+          "text": "GET /todos/new"
+        },
+        {
+          "id": "D",
+          "text": "DELETE /todos"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "POST trên collection tạo tài nguyên.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 6,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-007",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "HTTP",
+      "type": "single_choice",
+      "question": "Method nào không safe nhưng idempotent theo bảng bài giảng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "GET"
+        },
+        {
+          "id": "B",
+          "text": "POST"
+        },
+        {
+          "id": "C",
+          "text": "PATCH luôn luôn"
+        },
+        {
+          "id": "D",
+          "text": "PUT"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "PUT thay đổi trạng thái nhưng lặp cùng yêu cầu có cùng hiệu ứng dự kiến.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 10,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-008",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "HTTP",
+      "type": "single_choice",
+      "question": "Client muốn JSON nên gửi header nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Location: application/json"
+        },
+        {
+          "id": "B",
+          "text": "Accept: application/json"
+        },
+        {
+          "id": "C",
+          "text": "X-Api-Version: json"
+        },
+        {
+          "id": "D",
+          "text": "Content-Type: text/html"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Accept khai báo định dạng mong muốn.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 11,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-009",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Pagination",
+      "type": "single_choice",
+      "question": "Muốn lấy trang 2 gồm 20 mục, URI nào đúng theo ví dụ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/todos?status=20"
+        },
+        {
+          "id": "B",
+          "text": "/todos/2/20/delete"
+        },
+        {
+          "id": "C",
+          "text": "/todos?page=2&size=20"
+        },
+        {
+          "id": "D",
+          "text": "/getAllTodos"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "page và size là tham số phân trang.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 13,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-010",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Error handling",
+      "type": "single_choice",
+      "question": "Muốn client nhận lỗi có cấu trúc nhất quán, chọn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ trả HTML"
+        },
+        {
+          "id": "B",
+          "text": "Chuỗi tùy ý mỗi endpoint"
+        },
+        {
+          "id": "C",
+          "text": "Luôn trả 200"
+        },
+        {
+          "id": "D",
+          "text": "ProblemDetails"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "ProblemDetails chuẩn hóa thông tin lỗi.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 15,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-011",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "HTTP",
+      "type": "single_choice",
+      "question": "DELETE lần đầu trả 204, lần sau trả 404 vì tài nguyên đã mất. Điều này có tự chứng minh DELETE không idempotent không?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Có, mã phản hồi phải giống nhau"
+        },
+        {
+          "id": "B",
+          "text": "Không, trạng thái cuối vẫn là tài nguyên đã bị xóa"
+        },
+        {
+          "id": "C",
+          "text": "Không, vì DELETE là GET"
+        },
+        {
+          "id": "D",
+          "text": "Có, DELETE phải safe"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Idempotency nói về hiệu ứng dự kiến lên trạng thái, không đòi response giống nhau.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 10,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-012",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Pagination",
+      "type": "single_choice",
+      "question": "Danh sách thay đổi liên tục khi người dùng chuyển trang. Theo bài giảng, cách nào ổn định hơn offset?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cursor-based pagination"
+        },
+        {
+          "id": "B",
+          "text": "Tăng size vô hạn"
+        },
+        {
+          "id": "C",
+          "text": "Dùng POST cho mọi lần đọc"
+        },
+        {
+          "id": "D",
+          "text": "Bỏ phân trang"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Cursor trỏ vị trí thay vì chỉ dùng độ lệch.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 13,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-013",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "REST maturity",
+      "type": "single_choice",
+      "question": "API có URI tài nguyên và đúng verb/status nhưng client phải tự đoán URI hành động tiếp. Thiếu gì để đạt Level 3?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đổi mọi verb thành POST"
+        },
+        {
+          "id": "B",
+          "text": "Thêm JSON vào URI"
+        },
+        {
+          "id": "C",
+          "text": "Liên kết hypermedia hợp lệ trong response"
+        },
+        {
+          "id": "D",
+          "text": "Bỏ status code"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "HATEOAS giúp server dẫn dắt hành động tiếp theo.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 16,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-014",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "URI",
+      "type": "single_choice",
+      "question": "Muốn đọc đơn hàng của user 42, lọc trạng thái done, URI nào phù hợp?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/getOrders?user=42&action=done"
+        },
+        {
+          "id": "B",
+          "text": "/users/42/orders?status=done"
+        },
+        {
+          "id": "C",
+          "text": "/users?orderId=done"
+        },
+        {
+          "id": "D",
+          "text": "/users/42/orders.json/done"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Định danh nằm trong path, điều kiện lọc trong query.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 7,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-015",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Versioning",
+      "type": "single_choice",
+      "question": "Muốn URI không đổi nhưng client chỉ rõ phiên bản qua header, chọn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/todos?v=2"
+        },
+        {
+          "id": "B",
+          "text": "/api/v2/todos"
+        },
+        {
+          "id": "C",
+          "text": "X-Api-Version: 2"
+        },
+        {
+          "id": "D",
+          "text": "Content-Type: 2"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Header versioning giữ URI không đổi.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 14,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-001",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Minimal API",
+      "type": "single_choice",
+      "question": "Minimal API khai báo endpoint trực tiếp trên đối tượng nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HttpClient"
+        },
+        {
+          "id": "B",
+          "text": "DbContext"
+        },
+        {
+          "id": "C",
+          "text": "WebApplication"
+        },
+        {
+          "id": "D",
+          "text": "ControllerBase bắt buộc"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "WebApplication cho phép map endpoint không cần Controller.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 3,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-002",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Routing",
+      "type": "single_choice",
+      "question": "Phương thức nào đăng ký endpoint GET?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MapGet"
+        },
+        {
+          "id": "B",
+          "text": "MapDelete"
+        },
+        {
+          "id": "C",
+          "text": "MapPost"
+        },
+        {
+          "id": "D",
+          "text": "AddScoped"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "MapGet ánh xạ HTTP GET.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 6,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-003",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "DI",
+      "type": "single_choice",
+      "question": "Service được đăng ký ở đâu trong ví dụ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "builder.Services"
+        },
+        {
+          "id": "B",
+          "text": "app.Run()"
+        },
+        {
+          "id": "C",
+          "text": "TypedResults.Ok()"
+        },
+        {
+          "id": "D",
+          "text": "MapOpenApi()"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "builder.Services cấu hình DI.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 9,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-004",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Validation",
+      "type": "single_choice",
+      "question": "Phương thức bật validation tích hợp .NET 10 là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "AddValidation()"
+        },
+        {
+          "id": "B",
+          "text": "MapValidation()"
+        },
+        {
+          "id": "C",
+          "text": "DisableValidation()"
+        },
+        {
+          "id": "D",
+          "text": "AddOpenApi()"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "AddValidation đăng ký hỗ trợ validation.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-005",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Route groups",
+      "type": "single_choice",
+      "question": "MapGroup dùng để làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Khởi động Kestrel"
+        },
+        {
+          "id": "B",
+          "text": "Tạo database"
+        },
+        {
+          "id": "C",
+          "text": "Chuyển JSON thành XML"
+        },
+        {
+          "id": "D",
+          "text": "Gom endpoint chung tiền tố và cấu hình"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Nhóm endpoint chia sẻ prefix và metadata.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 12,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-006",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Routing",
+      "type": "single_choice",
+      "question": "Route /todos/{id:int} phù hợp đường dẫn nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/todos/abc"
+        },
+        {
+          "id": "B",
+          "text": "/todos/42"
+        },
+        {
+          "id": "C",
+          "text": "/todos/42/edit"
+        },
+        {
+          "id": "D",
+          "text": "/todos"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Constraint int yêu cầu đoạn id khớp số nguyên.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 7,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-007",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Binding",
+      "type": "single_choice",
+      "question": "Muốn q lấy rõ ràng từ query string, dùng attribute nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[FromServices]"
+        },
+        {
+          "id": "B",
+          "text": "[FromRoute]"
+        },
+        {
+          "id": "C",
+          "text": "[FromQuery]"
+        },
+        {
+          "id": "D",
+          "text": "[FromBody]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "FromQuery chỉ định nguồn query.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 8,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-008",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "TypedResults",
+      "type": "single_choice",
+      "question": "Không tìm thấy todo theo id, kết quả nào phù hợp?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TypedResults.Created()"
+        },
+        {
+          "id": "B",
+          "text": "TypedResults.Ok()"
+        },
+        {
+          "id": "C",
+          "text": "TypedResults.NotFound()"
+        },
+        {
+          "id": "D",
+          "text": "TypedResults.Redirect(\"/\")"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "NotFound biểu thị 404.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 11,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-009",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "OpenAPI",
+      "type": "single_choice",
+      "question": "Cặp phương thức nào đăng ký và công bố tài liệu OpenAPI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "AddOpenApi() và MapOpenApi()"
+        },
+        {
+          "id": "B",
+          "text": "AddValidation() và Run()"
+        },
+        {
+          "id": "C",
+          "text": "AddScoped() và MapGet()"
+        },
+        {
+          "id": "D",
+          "text": "MapGroup() và MapDelete()"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Một phương thức đăng ký dịch vụ, một phương thức map endpoint tài liệu.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 13,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-010",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "SSE",
+      "type": "single_choice",
+      "question": "Theo dõi tiến trình một chiều từ server đến trình duyệt phù hợp công nghệ nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "API Versioning"
+        },
+        {
+          "id": "B",
+          "text": "Chỉ route constraint"
+        },
+        {
+          "id": "C",
+          "text": "DataAnnotations"
+        },
+        {
+          "id": "D",
+          "text": "Server-Sent Events"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "SSE truyền sự kiện một chiều qua HTTP.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 17,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-011",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Route groups",
+      "type": "single_choice",
+      "question": "Nhiều endpoint /todos cần cùng chính sách xác thực. Cách tổ chức nào giảm lặp cấu hình?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ gọi AddOpenApi()"
+        },
+        {
+          "id": "B",
+          "text": "Đặt authorization ở một endpoint bất kỳ"
+        },
+        {
+          "id": "C",
+          "text": "Chỉ đặt WithTags(\"Todos\")"
+        },
+        {
+          "id": "D",
+          "text": "MapGroup(\"/todos\").RequireAuthorization()"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Chính sách nhóm áp dụng cho endpoint thuộc nhóm; vẫn cần cấu hình auth đầy đủ.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 12,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-012",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Validation",
+      "type": "single_choice",
+      "question": "Product có [Range(1,1000)] int Qty, validation đã bật. Request Qty=0 nên nhận gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "201 Created"
+        },
+        {
+          "id": "B",
+          "text": "404 Not Found"
+        },
+        {
+          "id": "C",
+          "text": "400 Bad Request với chi tiết lỗi"
+        },
+        {
+          "id": "D",
+          "text": "204 No Content"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "0 nằm ngoài khoảng hợp lệ.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-013",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Endpoint filters",
+      "type": "single_choice",
+      "question": "Muốn đo thời gian handler và giữ handler gọn, filter nên làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ trả kết quả trước khi gọi next"
+        },
+        {
+          "id": "B",
+          "text": "Gọi next hai lần"
+        },
+        {
+          "id": "C",
+          "text": "Ghi thời điểm trước và sau await next(ctx)"
+        },
+        {
+          "id": "D",
+          "text": "Đo thời gian lúc đăng ký DI"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Filter bao quanh lần thực thi handler.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 16,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-014",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Versioning",
+      "type": "single_choice",
+      "question": "Cùng nhóm route có v1 và v2, endpoint chỉ phục vụ v1 cần gắn gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "DisableValidation()"
+        },
+        {
+          "id": "B",
+          "text": "AddScoped()"
+        },
+        {
+          "id": "C",
+          "text": "WithTags(\"v1\")"
+        },
+        {
+          "id": "D",
+          "text": "MapToApiVersion(1.0)"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "MapToApiVersion liên kết endpoint với phiên bản đã cấu hình.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 15,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-015",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "DI",
+      "type": "single_choice",
+      "question": "Handler cần IRepo nhưng chưa đăng ký hiện thực. Theo mẫu bài giảng, sửa ở đâu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "builder.Services.AddScoped<IRepo, Repo>() trước Build()"
+        },
+        {
+          "id": "B",
+          "text": "Gọi MapOpenApi()"
+        },
+        {
+          "id": "C",
+          "text": "Thêm WithTags(\"Repo\")"
+        },
+        {
+          "id": "D",
+          "text": "Đổi MapGet thành MapPost"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Đăng ký interface và hiện thực trước khi xây dựng ứng dụng.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 9,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    }
+  ]
+}

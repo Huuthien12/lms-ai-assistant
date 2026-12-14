@@ -220,3 +220,42 @@ def test_provenance_context_rejects_changed_active_version(publication):
         with service.provenance_context(scope,"What is covered?",bindings):
             pytest.fail("Stale provenance must not become a fresh receipt")
     assert error.value.code=="inactive_context" and error.value.status_code==409
+
+
+def test_curated_page_context_uses_active_manifest_without_semantic_retrieval(publication):
+    service,scope,adapter=publication
+    service.publish(scope,doc())
+    record=next(iter(service.ledger.snapshot().records.values()))
+    adapter.manifest.side_effect=lambda kb,**kwargs:{"provider":"llamaindex",
+        "index_version":record.index_version,"publication_ref":record.provider_publication_ref,
+        "chunks":[{"chunk_id":"real-node","content":doc().markdown,"page":5}]}
+    adapter.retrieve.side_effect=AssertionError("curated practice must not use semantic retrieval")
+    binding={(record.document_id,record.document_version_id,record.source_sha256,5)}
+
+    with service.curated_page_context(scope,"A page-grounded practice question",binding) as context:
+        assert context.chunks[0].page==5
+        assert context.citations()[0]["verification_status"]=="VERIFIED_ACTIVE"
+
+    adapter.retrieve.assert_not_called()
+    adapter.manifest.assert_called_once_with(record.provider_publication_ref)
+
+    with pytest.raises(DeepTutorError,match="page"):
+        with service.curated_page_context(scope,"Wrong page",{
+            (record.document_id,record.document_version_id,record.source_sha256,6)}):
+            pytest.fail("A source from another page must not be used")
+
+
+def test_curated_page_context_retains_exact_active_document_when_index_has_no_page_metadata(publication):
+    service,scope,adapter=publication
+    service.publish(scope,doc())
+    record=next(iter(service.ledger.snapshot().records.values()))
+    adapter.manifest.side_effect=lambda kb,**kwargs:{"provider":"llamaindex",
+        "index_version":record.index_version,"publication_ref":record.provider_publication_ref,
+        "chunks":[{"chunk_id":"real-node","content":doc().markdown,"page":None}]}
+    with service.curated_page_context(scope,"Question from verified source PDF",{
+        (record.document_id,record.document_version_id,record.source_sha256,5),
+        (record.document_id,record.document_version_id,record.source_sha256,6)}) as context:
+        assert len(context.chunks)==1
+        assert context.chunks[0].source_ref==record.chunk_manifest[0].source_ref
+        assert context.chunks[0].page is None
+    adapter.retrieve.assert_not_called()

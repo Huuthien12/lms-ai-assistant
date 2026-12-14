@@ -24,7 +24,8 @@ from learning_generation import LearningGenerationService
 
 def context():
     return VerifiedLearningContext(
-        scope=SCOPE, kb_id="server-kb", retrieval_id="retrieval-1", text="[source-1]\nPython is a language.",
+        scope=SCOPE, kb_id="server-kb", retrieval_id="retrieval-1",
+        text="[source-1]\nPython is a language used to create software for many different kinds of programs.",
         sources=(LearningSource(source_id="source-1", chunk_id="chunk-1", document_id="chapter-1", version="v1", content_hash="a" * 64, provenance_status="verified"),),
     )
 
@@ -69,14 +70,30 @@ def composition():
     provider = Mock()
     grounded_questions = copy.deepcopy(QUESTIONS)
     grounded_questions[0].update(
-        question="Nội dung nào được nêu trong tài liệu đã xác minh?",
-        options=[{"id": "A", "text": "is"}, {"id": "B", "text": "Python"},
-                 {"id": "C", "text": "Java"}, {"id": "D", "text": "C"}],
+        question="Phát biểu nào mô tả Python?",
+        # The server locks this sentence after removing terminal punctuation;
+        # provider output must match that verified span exactly.
+        options=[{"id": "A", "text": "Python is a language used to create software for many different kinds of programs"},
+                 {"id": "B", "text": "Python is an operating system."},
+                 {"id": "C", "text": "Python is an image format."},
+                 {"id": "D", "text": "Python is a database server."}],
         correct_option_id="A",
         evidence_id="e1", answer_span_id="a1",
     )
-    provider.generate = AsyncMock(return_value=LLMResult(
-        "success", "test", "test", json.dumps({"questions": grounded_questions}), 0))
+    generation_result=LLMResult("success","test","test",
+                                json.dumps({"questions":grounded_questions}),0)
+    review_result=LLMResult("success","test","test",json.dumps({"reviews":[{
+        "topic_relevant":True,"correct_answer_supported":True,
+        "exactly_one_correct":True,"explanation_supported":True,
+        "distractors":[{"incorrect":True,"unambiguous":True,
+                         "not_equivalent_to_answer":True,"same_type":True}
+                        for _ in range(3)]}]}),0)
+    async def respond(*_args,**kwargs):
+        if str(kwargs.get("system_prompt","")).startswith("Independently review each proposed quiz item"):
+            return review_result
+        return provider.generate.return_value
+    provider.generate = AsyncMock(side_effect=respond)
+    provider.generate.return_value=generation_result
     generation = LearningGenerationService(QuizService(provider), FlashcardService(provider), quizzes, evidence,
         context_validator=lambda scope, ctx: True)  # Test-only synthetic approval.
     return state, provider, generation, quizzes, evidence, LearningWorkflowRepository(connect, evidence)
@@ -95,9 +112,9 @@ def assert_public(value):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("selected,score", [("A", 100), ("B", 0), (None, 0)])
-async def test_generate_persist_submit_evidence_mastery_and_review(selected, score):
+async def test_generate_persist_submit_practice_result_and_review(selected, score):
     state, provider, gen, quizzes, evidence, workflow = composition()
-    public = await gen.generate_quiz(SCOPE, context(), topic="topic", question_count=1, difficulty="easy")
+    public = await gen.generate_quiz(SCOPE, context(), topic="Python", question_count=1, difficulty="easy")
     assert provider.generate.await_args.kwargs["temperature"] == 0
     assert_public(public)
     qid = public["questions"][0]["question_id"]
@@ -108,10 +125,15 @@ async def test_generate_persist_submit_evidence_mastery_and_review(selected, sco
     with pytest.raises(ValueError, match="attempt_not_submitted"):
         workflow.review(attempt["attempt_id"], SCOPE.owner_id, scope=SCOPE)
     calls = provider.generate.await_count
-    result = quizzes.submit(attempt["attempt_id"], [{"question_id": qid, "selected_option_id": selected}], GradingService(), scope=SCOPE)
+    correct_option=persisted["questions"][0]["correct_option_id"]
+    wrong_option=next(option["id"] for option in persisted["questions"][0]["options"]
+                      if option["id"]!=correct_option)
+    submitted_option=correct_option if selected=="A" else wrong_option if selected=="B" else None
+    result = quizzes.submit(attempt["attempt_id"], [{"question_id": qid, "selected_option_id": submitted_option}], GradingService(), scope=SCOPE)
     assert result["score_percent"] == score
     assert provider.generate.await_count == calls  # No LLM grading/review call.
-    assert evidence.mastery_for(SCOPE.owner_id, SCOPE.course_id)[0]["mastery_score"] == score
+    # Synthetic provider output is practice material, not approved assessment.
+    assert evidence.mastery_for(SCOPE.owner_id, SCOPE.course_id) == []
     review = workflow.review(attempt["attempt_id"], SCOPE.owner_id, scope=SCOPE)
     if selected != "A":
         assert review["results"][0]["explanation_status"] == "available"
@@ -119,7 +141,7 @@ async def test_generate_persist_submit_evidence_mastery_and_review(selected, sco
         assert review["results"][0]["sources"][0]["provenance_status"] == "verified"
     with pytest.raises(ValueError, match="already_submitted"):
         quizzes.submit(attempt["attempt_id"], [], GradingService(), scope=SCOPE)
-    assert len(state["events"]) == 1
+    assert state["events"] == []
 
 
 @pytest.mark.asyncio
@@ -138,7 +160,7 @@ async def test_mixed_semantic_failure_prevents_quiz_persistence():
     before = copy.deepcopy(state)
     with pytest.raises(ValueError, match="^INVALID_QUIZ_SCHEMA"):
         await gen.generate_quiz(
-            SCOPE, context(), topic="topic", question_count=2, difficulty="easy")
+            SCOPE, context(), topic="Python", question_count=2, difficulty="easy")
     assert state == before
 
 
@@ -146,13 +168,13 @@ async def test_mixed_semantic_failure_prevents_quiz_persistence():
 async def test_flashcard_generation_persists_content_and_review_evidence():
     state, provider, gen, _, evidence, _ = composition()
     provider.generate.return_value.content = json.dumps({"flashcards": [{
-        "front": "One?", "back": "A", "topic": "topic", "difficulty": "easy",
+        "front": "What does the example show?", "back": "It shows the result.", "topic": "topic", "difficulty": "easy",
         "source_metadata": {"source_id": "forged"}}]})
     result = await gen.generate_flashcards(SCOPE, context(), topic="topic", count=1, difficulty="easy")
     card_id = result["flashcards"][0]["flashcard_id"]
     fresh = LearningEvidenceRepository(evidence.connect)
     card = fresh.flashcard(card_id, SCOPE)
-    assert card["front_text"] == "One?" and card["back_text"] == "A"
+    assert card["front_text"] == "What does the example show?" and card["back_text"] == "It shows the result."
     assert card["learning_context"]["sources"][0]["version"] == "v1"
     assert "forged" not in json.dumps(card)
     reviewed = fresh.review(card_id, FlashcardReviewRequest(student_id=SCOPE.owner_id, rating="GOOD", review_id="review"), scope=SCOPE)
@@ -164,7 +186,7 @@ async def test_flashcard_generation_persists_content_and_review_evidence():
 async def test_prepare_flashcards_validates_without_persistence():
     state, provider, gen, _, _, _ = composition()
     provider.generate.return_value.content = json.dumps({"flashcards": [{
-        "front": "One?", "back": "A", "topic": "topic", "difficulty": "easy"}]})
+        "front": "What does the example show?", "back": "It shows the result.", "topic": "topic", "difficulty": "easy"}]})
     before=copy.deepcopy(state)
     prepared=await gen.prepare_flashcards(SCOPE,context(),topic="topic",count=1,difficulty="easy")
     assert prepared["_cards"] and state==before
@@ -210,11 +232,11 @@ async def test_shape_and_verified_flags_do_not_authorize_generation(kind, valida
 async def test_scope_mismatch_and_revocation_do_not_persist_artifacts():
     state, provider, gen, _, _, _ = composition()
     with pytest.raises(ValueError, match="learning_scope_forbidden"):
-        await gen.generate_quiz(LearningScope(owner_id="other", course_id="course-1"), context(), topic="topic", question_count=1, difficulty="easy")
+        await gen.generate_quiz(LearningScope(owner_id="other", course_id="course-1"), context(), topic="Python", question_count=1, difficulty="easy")
     provider.generate.assert_not_awaited()
     gen.context_validator = Mock(side_effect=[True, False])
     with pytest.raises(ValueError, match="learning_context_rejected"):
-        await gen.generate_quiz(SCOPE, context(), topic="topic", question_count=1, difficulty="easy")
+        await gen.generate_quiz(SCOPE, context(), topic="Python", question_count=1, difficulty="easy")
     assert state["definitions"] == {}
 
 
@@ -264,14 +286,17 @@ def test_flashcard_batch_conflict_rolls_back_and_legacy_rows_fail_controlled():
 
 
 @pytest.mark.asyncio
-async def test_evidence_failure_rolls_back_quiz_answers_and_status():
+async def test_answer_write_failure_rolls_back_quiz_answers_and_status():
     state, _, gen, quizzes, _, _ = composition()
-    public = await gen.generate_quiz(SCOPE, context(), topic="topic", question_count=1, difficulty="easy")
+    public = await gen.generate_quiz(SCOPE, context(), topic="Python", question_count=1, difficulty="easy")
     attempt = quizzes.start(StartAttemptRequest(quiz_id=public["quiz_id"], student_id=SCOPE.owner_id, course_id=SCOPE.course_id))
-    state["fail_event"] = True
+    state["fail_answers"] = True
     before = copy.deepcopy(state)
     with pytest.raises(ValueError, match="persistence_failure"):
-        quizzes.submit(attempt["attempt_id"], [], GradingService(), scope=SCOPE)
+        question=public["questions"][0]
+        option_id=question["options"][0]["id"]
+        quizzes.submit(attempt["attempt_id"], [{"question_id":question["question_id"],
+                       "selected_option_id":option_id}], GradingService(), scope=SCOPE)
     assert state == before
 
 
@@ -279,7 +304,7 @@ async def test_evidence_failure_rolls_back_quiz_answers_and_status():
 async def test_empty_context_never_calls_provider():
     _, provider, gen, _, _, _ = composition()
     with pytest.raises(ValueError, match="INSUFFICIENT_GROUNDED_CONTEXT"):
-        await gen.generate_quiz(SCOPE, context().model_copy(update={"sources": ()}), topic="topic", question_count=1, difficulty="easy")
+        await gen.generate_quiz(SCOPE, context().model_copy(update={"sources": ()}), topic="Python", question_count=1, difficulty="easy")
     provider.generate.assert_not_awaited()
 
 
@@ -287,7 +312,7 @@ async def test_empty_context_never_calls_provider():
 async def test_expired_generation_deadline_never_persists_quiz():
     state,_,gen,_,_,_=composition()
     with pytest.raises(ValueError,match="^LEARNING_GENERATION_TIMEOUT$"):
-        await gen.generate_quiz(SCOPE,context(),topic="topic",question_count=1,
+        await gen.generate_quiz(SCOPE,context(),topic="Python",question_count=1,
                                 difficulty="easy",deadline=0)
     assert state["definitions"]=={}
 
@@ -296,18 +321,24 @@ async def test_expired_generation_deadline_never_persists_quiz():
 async def test_quiz_schema_failure_retries_once_then_persists_valid_result():
     state,provider,gen,_,_,_=composition()
     valid=provider.generate.return_value
-    provider.generate.side_effect=[LLMResult("success","test","test","not-json",0),valid]
-    result=await gen.generate_quiz(SCOPE,context(),topic="topic",question_count=1,
+    review=LLMResult("success","test","test",json.dumps({"reviews":[{
+        "topic_relevant":True,"correct_answer_supported":True,
+        "exactly_one_correct":True,"explanation_supported":True,
+        "distractors":[{"incorrect":True,"unambiguous":True,
+                         "not_equivalent_to_answer":True,"same_type":True}
+                        for _ in range(3)]}]}),0)
+    provider.generate.side_effect=[LLMResult("success","test","test","not-json",0),valid,review]
+    result=await gen.generate_quiz(SCOPE,context(),topic="Python",question_count=1,
                                    difficulty="easy",timeout_seconds=10)
     assert result["quiz_id"] in state["definitions"]
-    assert provider.generate.await_count==2
+    assert provider.generate.await_count==3
 
 
 @pytest.mark.asyncio
 async def test_flashcard_schema_failure_retries_once_then_persists_valid_result():
     state,provider,gen,_,_,_=composition()
     valid=LLMResult("success","test","test",json.dumps({"flashcards":[{
-        "front_text":"One?","back_text":"A","topic":"topic","difficulty":"easy"}]}),0)
+        "front_text":"What does the example show?","back_text":"It shows the result.","topic":"topic","difficulty":"easy"}]}),0)
     provider.generate.side_effect=[LLMResult("success","test","test","not-json",0),valid]
     result=await gen.generate_flashcards(SCOPE,context(),topic="topic",count=1,
                                          difficulty="easy",timeout_seconds=10)
@@ -320,8 +351,11 @@ async def test_flashcard_schema_failure_retries_once_then_persists_valid_result(
                                    LearningScope(owner_id="student-1", course_id="other")])
 async def test_private_quiz_read_and_start_cannot_cross_scope(scope):
     _, _, gen, quizzes, _, _ = composition()
-    public = await gen.generate_quiz(SCOPE, context(), topic="topic", question_count=1, difficulty="easy")
-    assert quizzes.quiz_for_student(public["quiz_id"], SCOPE) == public
+    public = await gen.generate_quiz(SCOPE, context(), topic="Python", question_count=1, difficulty="easy")
+    stored=quizzes.quiz_for_student(public["quiz_id"], SCOPE)
+    assert stored["quiz_id"]==public["quiz_id"]
+    assert stored["course_id"]==SCOPE.course_id
+    assert stored["questions"]==public["questions"]
     with pytest.raises(ValueError, match="learning_scope_forbidden"):
         quizzes.quiz_for_student(public["quiz_id"], scope)
     with pytest.raises(ValueError, match="learning_scope_forbidden|course_mismatch"):

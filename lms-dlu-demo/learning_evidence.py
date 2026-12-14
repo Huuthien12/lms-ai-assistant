@@ -116,10 +116,14 @@ class LearningEvidenceRepository:
                 conn.rollback(); raise ValueError("persistence_failure") from None
 
     def record_quiz(self, cursor: Any, *, attempt_id: str, student_id: str, course_id: str, topic: str,
-                    results: list[dict[str, Any]], topic_by_question: dict[str, str] | None = None) -> None:
+                    results: list[dict[str, Any]], topic_by_question: dict[str, str] | None = None,
+                    practice_question_ids: set[str] | None = None) -> None:
         topic_by_question=topic_by_question or {}
+        practice_question_ids=practice_question_ids or set()
         affected=set()
         for result in results:
+            if result["question_id"] in practice_question_ids:
+                continue
             event_topic=topic_by_question.get(result["question_id"],topic)
             cursor.execute("INSERT INTO dbo.LearningEvents (event_id, student_id, course_id, topic, event_type, source_id, correct, rating, created_at) VALUES (?, ?, ?, ?, 'QUIZ_ANSWER', ?, ?, NULL, ?)", str(uuid.uuid4()), student_id, course_id, event_topic, f"{attempt_id}:{result['question_id']}", result["correct"], _now())
             affected.add(event_topic)

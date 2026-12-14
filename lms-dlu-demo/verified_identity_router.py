@@ -16,7 +16,10 @@ def create_identity_router(authorizer):
             if access.boundary.capability_evidence is not None:
                 try: access.scope(course["id"],action=CourseAction.SYNC_COURSE_RESOURCE); can_sync=True
                 except HTTPException: pass
-            courses.append({**asdict(scope),"can_sync":can_sync})
+            # Moodle's authenticated enrollment response is authoritative for
+            # the display name; keep the canonical scope fields as identifiers.
+            fullname=course.get("fullname")
+            courses.append({**asdict(scope),"fullname":fullname if isinstance(fullname,str) else "","can_sync":can_sync})
         return {"owner_ref":access.owner_ref,"moodle_user_id":access.binding.moodle_user_id,"courses":courses}
 
     @router.get("/auth/me/profile")

@@ -1,10 +1,12 @@
 """DeepTutor-venv bridge: existing LlamaIndex nodes, no synthesis/query-fusion LLM."""
 import contextlib
+import copy
 import io
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def execute(operation, physical_kb, query=""):
@@ -21,7 +23,32 @@ def execute(operation, physical_kb, query=""):
     kb_dir = (base / physical_kb).resolve()
     if not kb_dir.is_relative_to(base): raise ValueError("invalid publication path")
     pipeline=LlamaIndexPipeline(str(base))
-    storage=resolve_storage_dir_for_read(kb_dir, pipeline._current_signature())
+    active_signature=pipeline._current_signature()
+    storage=resolve_storage_dir_for_read(kb_dir, active_signature)
+    if storage is None:
+        # Publications are immutable and may have been indexed with a different
+        # already-configured local Ollama model. Use that version's recorded
+        # model for this one worker process instead of rebuilding its index or
+        # changing the shared active embedding setting.
+        from deeptutor.services.embedding import get_embedding_config
+        from deeptutor.services.rag.index_versioning import EmbeddingSignature, list_kb_versions
+
+        active_config=get_embedding_config()
+        for version in list_kb_versions(kb_dir):
+            if not version.get("ready"):
+                continue
+            stored=_stored_local_ollama_config(version,active_config,EmbeddingSignature)
+            if stored is None:
+                continue
+            stored_signature,stored_config=stored
+            candidate=resolve_storage_dir_for_read(kb_dir,stored_signature)
+            if candidate is None:
+                continue
+            from deeptutor.services.rag.pipelines.llamaindex.embedding_adapter import CustomEmbedding
+            from llama_index.core import Settings
+            Settings.embed_model=CustomEmbedding(embedding_config=stored_config)
+            storage=candidate
+            break
     if storage is None: return {"needs_reindex":True, "status_code":409}
     storage=Path(storage).resolve()
     if not storage.is_relative_to(kb_dir): raise ValueError("invalid index path")
@@ -44,6 +71,39 @@ def execute(operation, physical_kb, query=""):
     if operation=="manifest" and not chunks: raise ValueError("empty publication")
     return {"provider":"llamaindex","index_version":storage.name,
             "publication_ref":physical_kb,"chunks":chunks}
+
+
+def _stored_local_ollama_config(version,active_config,signature_type):
+    """Return a validated existing local Ollama version and its query config."""
+    binding=str(version.get("binding") or "").strip().lower()
+    model=str(version.get("model") or "").strip()
+    endpoint=str(version.get("base_url") or "").strip()
+    api_version=str(version.get("api_version") or "").strip()
+    try:
+        parsed=urlsplit(endpoint)
+        dimension=int(version.get("dimension") or 0)
+        signature=signature_type(binding,model,dimension,endpoint,api_version)
+        active_endpoint=(getattr(active_config,"effective_url",None)
+                         or getattr(active_config,"base_url",None) or "").strip()
+        if (binding!="ollama" or getattr(active_config,"binding","").strip().lower()!="ollama"
+                or getattr(active_config,"provider_mode","").strip().lower()!="local"
+                or active_endpoint!=endpoint or parsed.scheme!="http"
+                or parsed.hostname not in {"127.0.0.1","localhost","::1"}
+                or parsed.port!=11434 or parsed.path!="/api/embed"
+                or not re.fullmatch(r"[A-Za-z0-9._:-]{1,120}",model)
+                or not 1<=dimension<=8192
+                or version.get("signature")!=signature.hash()):
+            return None
+        config=copy.copy(active_config)
+        config.model=model
+        config.dim=dimension
+        config.binding=binding
+        config.base_url=endpoint
+        config.effective_url=endpoint
+        config.api_version=api_version
+        return signature,config
+    except (TypeError,ValueError,AttributeError):
+        return None
 
 
 if __name__=="__main__":
