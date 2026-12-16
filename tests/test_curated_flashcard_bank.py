@@ -32,7 +32,7 @@ def active(bank):
 
 def test_manifest_is_bound_to_single_authoring_source_and_practice_policy(bank):
     authored = json.loads((Path(__file__).parents[1] / "DeepTutor_Flashcard_Bank_v1" / "flashcard_bank.json").read_text(encoding="utf-8"))
-    assert len(bank["flashcards"]) == len(authored["flashcards"]) == 120
+    assert len(bank["flashcards"]) == len(authored["flashcards"]) == 180
     assert len(bank["documents"]) == 6
     assert bank["excluded_flashcards"] == []
     assert all(card["assessment_eligible"] is False
@@ -52,7 +52,7 @@ def test_each_active_pdf_supports_each_difficulty_and_unique_five_and_ten_card_d
         selected, available = select_curated_flashcards(
             bank, binding["course_code"], active, None, difficulty, count, binding["document_id"])
         assert len(selected) == min(count, available)
-        assert available == {"easy": 8, "medium": 7, "hard": 5, "mixed": 20}[difficulty]
+        assert available == {"easy": 11, "medium": 11, "hard": 8, "mixed": 30}[difficulty]
         assert len({card["id"] for card in selected}) == len(selected)
         assert {card["source_binding"]["document_id"] for card in selected} == {binding["document_id"]}
         if difficulty != "mixed":
@@ -60,7 +60,7 @@ def test_each_active_pdf_supports_each_difficulty_and_unique_five_and_ten_card_d
             assert all(card["difficulty"] == authored for card in selected)
 
 
-@pytest.mark.parametrize("course,expected", [("INT1339", 60), ("INT2001", 60)])
+@pytest.mark.parametrize("course,expected", [("INT1339", 90), ("INT2001", 90)])
 def test_course_and_mixed_level_selection(bank, active, course, expected):
     selected, available = select_curated_flashcards(bank, course, active, None, "mixed", 20)
     assert available == expected

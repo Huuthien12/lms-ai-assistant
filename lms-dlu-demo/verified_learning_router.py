@@ -29,7 +29,7 @@ from verified_chat import verified_chat
 from backend.services.ai.learning_context import LearningScope, VerifiedLearningContext
 from personalized_learning import PersonalizedLearningService, order_study_tasks
 from learning_generation import LearningGenerationService
-from agent_evidence_policy import approved_items_for_scope, approved_items_for_topic, course_catalog, resolve_topic
+from agent_evidence_policy import REVIEWED_ITEMS, approved_items_for_scope, approved_items_for_topic, course_catalog, resolve_topic
 from curated_question_bank import load_curated_question_bank, select_curated_questions
 from curated_flashcard_bank import (eligible_curated_flashcards, load_curated_flashcard_bank,
                                     scoped_flashcard_id, select_curated_flashcards)
@@ -136,6 +136,7 @@ class ChatInput(BaseModel):
 
 
 class GenerationInput(ChatInput):
+    knowledge_id: str | None=Field(default=None,min_length=1,max_length=80)
     question: str=Field(default="Tạo nội dung ôn tập từ các kiến thức trọng tâm trong học liệu ACTIVE.",min_length=1,max_length=8000)
     topic: str | None=Field(default=None,min_length=1,max_length=256)
     count: int=Field(default=3,ge=1,le=20,strict=True)
@@ -165,6 +166,7 @@ class GenerationInput(ChatInput):
 
 
 class FlashcardDeckInput(BaseModel):
+    knowledge_id: str | None=Field(default=None,min_length=1,max_length=80)
     model_config=ConfigDict(extra="forbid")
     count: int=Field(default=5,ge=1,le=20,strict=True)
     difficulty: Literal["easy","medium","hard","mixed"]="mixed"
@@ -350,6 +352,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
     persistence_reserve=float(persistence_reserve_seconds or os.getenv("LEARNING_PERSISTENCE_RESERVE_SECONDS","20"))
     if min(request_timeout,retrieval_timeout,persistence_reserve)<=0 or retrieval_timeout+persistence_reserve>=request_timeout:
         raise ValueError("Invalid learning timeout configuration")
+    from curated_knowledge_bank import activity_bank
     curated_bank=load_curated_question_bank()
     try: curated_flashcard_bank=load_curated_flashcard_bank()
     except (OSError,ValueError,TypeError): curated_flashcard_bank={"flashcards":[]}
@@ -579,8 +582,14 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         history_key=(scope.owner_ref,scope.course_key)
         async with chat_history_lock:
             request_epoch=chat_history_epochs.get(history_key,0)
+        from knowledge_first_tutor import is_followup
+        previous=None
+        if is_followup(request.question):
+            recent=await run_in_threadpool(repository.list,"chat",scope)
+            if recent:
+                previous=recent[-1]["payload"].get("response")
         response=await verified_chat(publications,access,request.question,scope.course_key,scope.kb_name,chat_service,
-                                     document_id=request.document_id)
+                                     document_id=request.document_id,knowledge_first=True,previous=previous)
         async with chat_history_lock:
             if chat_history_epochs.get(history_key,0)!=request_epoch:
                 raise HTTPException(409,detail={"code":"chat_history_cleared","message":"Chat history was cleared while this response was processing."})
@@ -625,9 +634,19 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
             reviewed_items=([item for item in reviewed_candidates
                              if item.get("active_document_id")==request.selected_document_id]
                             if request.selected_document_id is not None else reviewed_candidates)
+            practice_bank=activity_bank(curated_bank,"questions",scope.course_key,active_documents,
+                                        request.selected_document_id,request.topic,request.knowledge_id)
+            if request.knowledge_id:
+                reviewed_items=[]
             curated_items=[] if reviewed_items else select_curated_questions(
-                curated_bank,scope.course_key,active_documents,request.topic,request.difficulty,
-                request.count,request.selected_document_id)
+                practice_bank,scope.course_key,active_documents,None if request.knowledge_id else request.topic,request.difficulty,
+                len(practice_bank["questions"]),request.selected_document_id)
+            seen=set()
+            if curated_items:
+                seen=await run_in_threadpool(repository.quizzes.attempted_question_ids,
+                                             scope.course_key,scope.owner_ref,None)
+                curated_items.sort(key=lambda item:item["id"] in seen)
+                curated_items=curated_items[:request.count]
             if reviewed_candidates and not reviewed_items and not curated_items:
                 raise DeepTutorError("reviewed_question_unavailable",
                     "No reviewed question is bound to the selected publication.",status_code=409)
@@ -677,6 +696,10 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                 result={**generated,"topic":topic,"context_id":context.context_id,
                         "scope_mode":request.scope_mode,
                         "sources":publications.learning_context(context).source_metadata()}
+                if seen:
+                    for question in result.get("questions",[]):
+                        if question["question_id"] in seen:
+                            question["previously_attempted"]=True
                 if request.selected_document_id is not None: result["chapter_id"]=request.selected_document_id
                 record_quiz_stage(correlation_id,"response","passed",(time.monotonic()-request_started)*1000)
                 http_request.state.learning_response_recorded=True
@@ -709,6 +732,8 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         if attempt["status"]!="SUBMITTED": raise HTTPException(409,detail={"code":"attempt_not_submitted","message":"Attempt is not submitted."})
         quiz=await run_in_threadpool(repository.quizzes.quiz,attempt["quiz_id"])
         answers=await run_in_threadpool(repository.answers,attempt_id)
+        positions={q["question_id"]:(index,q) for index,q in enumerate(quiz["questions"],1)}
+        answers.sort(key=lambda row:positions.get(row["question_id"],(len(positions)+1,None))[0])
         if question_id is not None:
             requested=set(question_id)
             answers=[answer for answer in answers if answer["question_id"] in requested]
@@ -721,16 +746,30 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
             except DeepTutorError: active=False
             for answer in answers:
                 item={**answer,"explanation_status":"publication_unavailable" if not active else "provider_unavailable"}
+                number,question=positions.get(answer["question_id"],(None,None))
+                item["question_number"]=number
                 if active:
-                    question=next((q for q in quiz["questions"] if q["question_id"]==answer["question_id"]),None)
                     if question is None:
                         item["explanation_status"]="question_unavailable"
                         results.append(item)
                         continue
+                    item["question"]=question["question"]
                     options={o["id"]:o["text"] for o in question["options"]}
                     item["correct_option_id"]=question["correct_option_id"]
                     item["correct_answer"]=options[question["correct_option_id"]]
                     question_sources=question_citations(question,context.citations())
+                    approved=REVIEWED_ITEMS.get(question["question_id"])
+                    if approved and scope.course_key=="INT1339":
+                        original=approved["question"]
+                        cited=[s for s in question_sources if s.get("source_id")==approved["active_source_id"]
+                               and s.get("document_id")==approved["active_document_id"]
+                               and s.get("document_version_id")==approved["active_source_version"]
+                               and s.get("source_sha256")==approved["source_sha256"]]
+                        if cited and all(original[k]==question[k] for k in ("question","options","correct_option_id")):
+                            item.update(explanation_status="available",explanation=original["explanation"],
+                                        sources=[{**s,"page":approved["page"]} for s in cited])
+                            results.append(item)
+                            continue
                     binding=question.get("curated_source_binding")
                     if (question.get("assessment_use")=="practice"
                             and question.get("review_status")=="pending_instructor_review"
@@ -745,8 +784,9 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                             item["explanation_status"]="publication_unavailable"
                             results.append(item)
                             continue
-                        item.update(explanation_status="available",
-                            explanation=question.get("explanation", ""),
+                        text=(question.get("explanation") or "").strip()
+                        item.update(explanation_status="available" if text else "explanation_unavailable",
+                            explanation=text,
                             key_concept=question.get("curated_topic") or quiz["topic"],
                             sources=[{**source,"page":binding["page"]} for source in cited])
                         results.append(item)
@@ -760,6 +800,7 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
                         item.update(explanation_status="available",explanation=explanation["explanation"],
                                     key_concept=explanation["key_concept"],sources=explanation["sources"])
                     except ValueError as error:
+                        item["sources"]=question_sources
                         code=str(error).split(":",1)[0]
                         item["explanation_status"]={
                             "LEARNING_RATE_LIMITED":"provider_rate_limited",
@@ -876,8 +917,10 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         scope=await run_in_threadpool(access.scope,course_id)
         active_documents=publications.documents(scope)
         review_states=await run_in_threadpool(repository.curated_flashcard_review_states,scope)
+        deck_bank=activity_bank(curated_flashcard_bank,"flashcards",scope.course_key,active_documents,
+                                request.document_id,request.topic,request.knowledge_id)
         selected,available=select_curated_flashcards(
-            curated_flashcard_bank,scope.course_key,active_documents,request.topic,
+            deck_bank,scope.course_key,active_documents,None if request.knowledge_id else request.topic,
             request.difficulty,request.count,request.document_id,
             review_states)
         if not selected:
@@ -958,7 +1001,16 @@ def create_verified_learning_router(authorizer,publications,repository,orchestra
         # not consume a retrieval receipt. Curated cards store a compact,
         # source-bound VerifiedLearningContext instead of the retrieval receipt
         # used by generated artifacts.
-        _,scope=await owned_record("flashcard",flashcard_id,access)
+        artifact,scope=await owned_record("flashcard",flashcard_id,access)
+        source=artifact["payload"].get("curated_source")
+        if source and not any(doc.get("status")=="ACTIVE"
+                and doc.get("document_id")==source["document_id"]
+                and doc.get("document_version_id")==source["document_version_id"]
+                and doc.get("source_sha256")==source["source_sha256"]
+                and doc.get("artifact_sha256")==source["publication_artifact_sha256"]
+                for doc in await run_in_threadpool(publications.documents,scope)):
+            raise HTTPException(409,detail={"code":"publication_unavailable",
+                "message":"Nguồn thẻ không còn khả dụng. Vui lòng chọn lại bộ thẻ."})
         return await run_in_threadpool(repository.evidence.review,flashcard_id,
             FlashcardReviewRequest(student_id=scope.owner_ref,rating=request.rating,review_id=request.review_id),scope=learning_scope(scope))
 

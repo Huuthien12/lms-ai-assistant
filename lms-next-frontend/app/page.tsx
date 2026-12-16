@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LearningDashboard, type AgentProfile, type AgentTask, type AgentPlan } from './learning-dashboard';
 import { courseDisplayName } from '../lib/course-display';
 
@@ -9,14 +9,18 @@ type Document = { document_id: string; resource_id?: string; filename?: string; 
 type CardSource = { document_id: string; document_version_id: string; filename: string; pdf_page: number; source_sha256: string; page_evidence_kind: 'verified_original_pdf_page' };
 type Card = { flashcard_id: string; curated_card_id?: string; front_text: string; back_text: string; topic?: string; difficulty?: 'basic' | 'intermediate' | 'advanced'; chapter_label?: string; source?: CardSource; review_status?: string; assessment_eligible?: boolean; reviewed?: boolean; needs_review?: boolean; latest_rating?: string | null };
 type Option = { id: string; text: string };
-type Quiz = { quiz_id: string; assessment_mode?: 'practice' | 'reviewed'; source_mode?: 'curated_bank'; requested_count?: number; generated_count?: number; questions: { question_id: string; question: string; options: Option[] }[] };
+type Quiz = { quiz_id: string; assessment_mode?: 'practice' | 'reviewed'; source_mode?: 'curated_bank'; requested_count?: number; generated_count?: number; questions: { question_id: string; previously_attempted?: boolean; question: string; options: Option[] }[] };
 type Result = { attempt_id: string; score_percent: number; correct_count: number; total_questions: number };
-type ChatSource = { source_id?: string; document_id?: string; title?: string; filename?: string; page?: string | number };
-type History = { question: string; response: { answer?: string; sources?: ChatSource[] } };
+type ChatSource = { source_id?: string; document_id?: string; document_version_id?: string; source_sha256?: string;
+  verification_status?: string; title?: string; filename?: string; page?: string | number };
+type History = { question: string; clientRevealId?: number; clientRevealComplete?: boolean; response: { answer?: string; sources?: ChatSource[];
+  ai?: { provider?: string; model?: string; fallback_used?: boolean; provider_calls?: number; latency_ms?: number };
+  routing?: { path: string; reason: string; total_latency_ms: number; model_calls: number;
+    vector_search_calls: number; source_count: number } } };
 type Summary = { accessible_document_count: number; completed_quiz_attempts?: number; reviewed_flashcards?: number; overall_mastery?: number | null };
 type ProgressDocument = { title: string; activity_count: number; mastery_score?: number | null; confidence?: 'LOW' | 'MEDIUM' | 'HIGH' | null; recommendation?: { reason?: string } };
 type Progress = { summary: Summary; documents: ProgressDocument[] };
-type Review = { results: { question_id: string; correct_answer?: string; explanation?: string; explanation_status?: string; sources?: ChatSource[] }[] };
+type Review = { results: { question_id: string; question_number?: number; question?: string; correct_answer?: string; explanation?: string; explanation_status?: string; sources?: ChatSource[] }[] };
 type DemoAccount = { key: string; label: string; description: string; icon: 'teacher' | 'student' };
 type Tab = 'Tổng quan' | 'Học liệu' | 'Trợ lý AI' | 'Luyện tập' | 'Thẻ ôn tập' | 'Tiến độ học tập' | 'Kế hoạch cá nhân';
 
@@ -95,17 +99,154 @@ function sourceGroups(sources: ChatSource[]) {
   return [...grouped.values()];
 }
 
-function MarkdownAnswer({ text }: { text: string }) {
-  const inline = (value: string) => value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
-    part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> :
-      part.startsWith('`') ? <code key={i}>{part.slice(1, -1)}</code> : part);
-  const blocks = (text || '').split(/\n\s*\n/);
-  return <div className="markdown-answer">{blocks.map((block, i) => {
-    const lines = block.split('\n').filter(Boolean);
-    if (lines.every(line => /^\s*[-*]\s+/.test(line))) return <ul key={i}>{lines.map((line, n) => <li key={n}>{inline(line.replace(/^\s*[-*]\s+/, ''))}</li>)}</ul>;
-    if (lines.length === 1 && /^#{1,3}\s/.test(lines[0])) return <h4 key={i}>{inline(lines[0].replace(/^#{1,3}\s+/, ''))}</h4>;
-    return <p key={i}>{lines.map((line, n) => <span key={n}>{n > 0 && <br />}{inline(line)}</span>)}</p>;
-  })}</div>;
+type InlinePart = { kind: 'text' | 'bold' | 'code'; chunks: string[] };
+type MarkdownBlock =
+  | { kind: 'paragraph'; lines: InlinePart[][] }
+  | { kind: 'heading'; content: InlinePart[] }
+  | { kind: 'list'; items: InlinePart[][] }
+  | { kind: 'fence'; language: string; content: string };
+
+function plainTextChunks(value: string) {
+  const tokens = value.match(/\s+|[^\s]+/g) ?? [];
+  const chunks: string[] = [];
+  let current = '', words = 0;
+  for (const token of tokens) {
+    if (!/^\s+$/.test(token) && words === 5) { chunks.push(current); current = ''; words = 0; }
+    current += token;
+    if (!/^\s+$/.test(token)) words += 1;
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+function inlineParts(value: string): InlinePart[] {
+  return value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map(part => {
+    if (part.startsWith('**') && part.endsWith('**')) return { kind: 'bold', chunks: [part.slice(2, -2)] };
+    if (part.startsWith('`') && part.endsWith('`')) return { kind: 'code', chunks: [part.slice(1, -1)] };
+    return { kind: 'text', chunks: plainTextChunks(part) };
+  });
+}
+
+function markdownBlocks(text: string): MarkdownBlock[] {
+  const lines = (text || '').replace(/\r\n/g, '\n').split('\n');
+  const blocks: MarkdownBlock[] = [];
+  let paragraph: string[] = [];
+  const flushParagraph = () => {
+    if (paragraph.length) blocks.push({ kind: 'paragraph', lines: paragraph.map(inlineParts) });
+    paragraph = [];
+  };
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    const fence = line.match(/^\s*```\s*([\w+-]*)\s*$/);
+    if (fence) {
+      flushParagraph();
+      const code: string[] = [];
+      i += 1;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i++]);
+      if (i < lines.length) i += 1;
+      blocks.push({ kind: 'fence', language: fence[1], content: code.join('\n') });
+      continue;
+    }
+    if (!line.trim()) { flushParagraph(); i += 1; continue; }
+    const heading = line.match(/^\s*(#{1,3})\s+(.+)$/);
+    if (heading) { flushParagraph(); blocks.push({ kind: 'heading', content: inlineParts(heading[2]) }); i += 1; continue; }
+    if (/^\s*[-*]\s+/.test(line)) {
+      flushParagraph();
+      const items: InlinePart[][] = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) items.push(inlineParts(lines[i++].replace(/^\s*[-*]\s+/, '')));
+      blocks.push({ kind: 'list', items });
+      continue;
+    }
+    paragraph.push(line); i += 1;
+  }
+  flushParagraph();
+  return blocks;
+}
+
+function markdownChunkCount(blocks: MarkdownBlock[]) {
+  return blocks.reduce((count, block) => {
+    if (block.kind === 'fence') return count + 1;
+    const groups = block.kind === 'heading' ? [block.content] : block.kind === 'paragraph' ? block.lines : block.items;
+    return count + groups.reduce((total, parts) => total + parts.reduce((sum, part) => sum + part.chunks.length, 0), 0);
+  }, 0);
+}
+
+function MarkdownAnswer({ text, animated = false, onComplete }: { text: string; animated?: boolean; onComplete?: () => void }) {
+  const blocks = useMemo(() => markdownBlocks(text), [text]);
+  const totalChunks = useMemo(() => markdownChunkCount(blocks), [blocks]);
+  const [visibleChunks, setVisibleChunks] = useState(() => animated ? 0 : totalChunks);
+  const frameRef = useRef<number | null>(null);
+  const onCompleteRef = useRef(onComplete);
+  const skippedRef = useRef(false);
+  onCompleteRef.current = onComplete;
+
+  useEffect(() => {
+    if (!animated || totalChunks === 0) { setVisibleChunks(totalChunks); return; }
+    skippedRef.current = false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleChunks(totalChunks);
+      onCompleteRef.current?.();
+      return;
+    }
+    const startedAt = performance.now();
+    const duration = Math.min(900, Math.max(300, totalChunks * 34));
+    const tick = (time: number) => {
+      if (skippedRef.current) return;
+      const next = Math.min(totalChunks, Math.max(1, Math.ceil(((time - startedAt) / duration) * totalChunks)));
+      setVisibleChunks(current => current === next ? current : next);
+      if (next === totalChunks) onCompleteRef.current?.();
+      else frameRef.current = window.requestAnimationFrame(tick);
+    };
+    frameRef.current = window.requestAnimationFrame(tick);
+    return () => { if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current); };
+  }, [animated, text, totalChunks]);
+
+  const revealAll = () => {
+    skippedRef.current = true;
+    if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+    setVisibleChunks(totalChunks);
+    onCompleteRef.current?.();
+  };
+  const cursor = { value: 0 };
+  const renderInline = (parts: InlinePart[]) => parts.flatMap((part, partIndex) => part.chunks.map((chunk, chunkIndex) => {
+    const visible = cursor.value < visibleChunks;
+    cursor.value += 1;
+    if (!visible) return null;
+    const content = part.kind === 'bold' ? <strong>{chunk}</strong> : part.kind === 'code' ? <code>{chunk}</code> : chunk;
+    return <span className="answer-reveal-chunk" key={`${partIndex}-${chunkIndex}`}>{content}</span>;
+  }));
+  const rendered = blocks.map((block, index) => {
+    if (block.kind === 'fence') {
+      const visible = cursor.value < visibleChunks;
+      cursor.value += 1;
+      return visible ? <pre className="markdown-code-block" key={index}><code className={block.language ? `language-${block.language}` : undefined}>{block.content}</code></pre> : null;
+    }
+    if (block.kind === 'heading') {
+      const start = cursor.value;
+      const content = renderInline(block.content);
+      return cursor.value > start && start < visibleChunks ? <h4 key={index}>{content}</h4> : null;
+    }
+    if (block.kind === 'list') {
+      const items = block.items.map((item, itemIndex) => {
+        const start = cursor.value;
+        const content = renderInline(item);
+        return cursor.value > start && start < visibleChunks ? <li key={itemIndex}>{content}</li> : null;
+      });
+      return items.some(Boolean) ? <ul key={index}>{items}</ul> : null;
+    }
+    const start = cursor.value;
+    const lines = block.lines.map((line, lineIndex) => {
+      const start = cursor.value;
+      const content = renderInline(line);
+      return cursor.value > start && start < visibleChunks ? <Fragment key={lineIndex}>{lineIndex > 0 && <br/>}{content}</Fragment> : null;
+    });
+    return cursor.value > start && start < visibleChunks ? <p key={index}>{lines}</p> : null;
+  });
+  const complete = visibleChunks >= totalChunks;
+  return <div className="markdown-answer" aria-live="off">
+    {rendered}
+    {animated && !complete && <button className="reveal-answer" type="button" onClick={revealAll}>Hiện toàn bộ câu trả lời</button>}
+  </div>;
 }
 
 function FlashcardCopy({ text }: { text: string }) {
@@ -132,30 +273,107 @@ export default function Home() {
   const [question, setQuestion] = useState(''), [chatDoc, setChatDoc] = useState(''), [quizDoc, setQuizDoc] = useState(''), [flashcardDoc, setFlashcardDoc] = useState('');
   const [quizCount, setQuizCount] = useState(3), [quizTopic, setQuizTopic] = useState(''), [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('medium');
   const [flashcardCount, setFlashcardCount] = useState(5), [flashcardTopic, setFlashcardTopic] = useState(''), [chatPending, setChatPending] = useState(false);
+  const [pendingChatQuestion, setPendingChatQuestion] = useState<string | null>(null), [chatError, setChatError] = useState('');
+  const [historyReadyCourse, setHistoryReadyCourse] = useState(''), [activeRevealId, setActiveRevealId] = useState<number | null>(null);
+  const [showScrollLatest, setShowScrollLatest] = useState(false);
   const [quiz, setQuiz] = useState<Quiz | null>(null), [answers, setAnswers] = useState<Record<string, string>>({});
   const [grade, setGrade] = useState<Result | null>(null), [review, setReview] = useState<Review | null>(null);
   const [shown, setShown] = useState(false), [cardIndex, setCardIndex] = useState(0), [message, setMessage] = useState('');
   const [reviewedThisDeck, setReviewedThisDeck] = useState<Set<string>>(new Set());
   const chatAbortRef = useRef<AbortController | null>(null), chatRequestRef = useRef(0);
+  const chatSubmitInFlightRef = useRef(false), conversationRef = useRef<HTMLDivElement | null>(null);
+  const conversationContentRef = useRef<HTMLDivElement | null>(null), conversationBottomRef = useRef<HTMLDivElement | null>(null);
+  const scrollFrameRef = useRef<number | null>(null), programmaticScrollUntilRef = useRef(0);
+  const userScrollIntentRef = useRef(false), userScrollTimerRef = useRef<number | null>(null);
+  const autoFollowRef = useRef(true), initializedChatCourseRef = useRef('');
 
   const selectedCourse = courses.find(item => item.course_key === course);
   const selectedCourseName = courseDisplayName(selectedCourse ?? { course_key: course });
   const canSync = selectedCourse?.can_sync === true;
   const prefix = '/learning/courses/' + encodeURIComponent(course);
-  const currentCard = cards[cardIndex];
+  const [deckDifficulty, setDeckDifficulty] = useState<typeof difficulty>('medium');
+  const [pendingDeck, setPendingDeck] = useState(false);
+  function changeDeck() {
+    setCards([]); setShown(false); setCardIndex(0); setReviewedThisDeck(new Set());
+    setPendingDeck(true); setMessage('');
+  }
+  function plannedScope(kind: string, topic: string, doc: string) {
+    return plannedGeneration?.task_type === kind && plannedGeneration.topic === topic
+      && plannedGeneration.source_materials[0]?.document_id === doc
+      ? { knowledge_id: plannedGeneration.knowledge_id } : {};
+  }
+  const currentCard = pendingDeck ? undefined : cards[cardIndex];
   const dueCount = cards.filter(card => card.needs_review === true).length;
-  const masteryReliable = Boolean(progress?.documents.length && progress.documents.every(document =>
-    document.confidence === 'MEDIUM' || document.confidence === 'HIGH'));
+  const assessedMastery = agentProfile?.overall_mastery;
   const courseOptions = useMemo(() => courses.map(item => item.course_key), [courses]);
+
+  const scrollToLatest = useCallback((behavior: ScrollBehavior = 'auto', force = false) => {
+    if (force) { autoFollowRef.current = true; setShowScrollLatest(false); }
+    if (!force && !autoFollowRef.current) return;
+    if (scrollFrameRef.current !== null) window.cancelAnimationFrame(scrollFrameRef.current);
+    scrollFrameRef.current = window.requestAnimationFrame(() => {
+      scrollFrameRef.current = null;
+      const container = conversationRef.current;
+      if (!container || !conversationBottomRef.current) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (behavior === 'smooth' && !reducedMotion) {
+        programmaticScrollUntilRef.current = Date.now() + 650;
+        container.scrollTo({ top: Math.max(0, container.scrollHeight - container.clientHeight), behavior: 'smooth' });
+      } else {
+        container.scrollTop = Math.max(0, container.scrollHeight - container.clientHeight);
+      }
+      setShowScrollLatest(false);
+    });
+  }, []);
+
+  const handleConversationScroll = useCallback(() => {
+    const container = conversationRef.current;
+    if (!container) return;
+    const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight <= 100;
+    if (nearBottom) {
+      autoFollowRef.current = true;
+      setShowScrollLatest(false);
+    } else if (userScrollIntentRef.current || Date.now() >= programmaticScrollUntilRef.current) {
+      autoFollowRef.current = false;
+      setShowScrollLatest(true);
+    }
+  }, []);
+
+  function noteUserScrollIntent() {
+    userScrollIntentRef.current = true;
+    if (userScrollTimerRef.current !== null) window.clearTimeout(userScrollTimerRef.current);
+    userScrollTimerRef.current = window.setTimeout(() => { userScrollIntentRef.current = false; }, 1200);
+  }
+
+  useLayoutEffect(() => {
+    if (tab !== 'Trợ lý AI' || !course || historyReadyCourse !== course || initializedChatCourseRef.current === course) return;
+    initializedChatCourseRef.current = course;
+    autoFollowRef.current = true;
+    scrollToLatest('auto', true);
+  }, [tab, course, historyReadyCourse, scrollToLatest]);
+
+  useEffect(() => {
+    const content = conversationContentRef.current;
+    if (!content || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => scrollToLatest('auto'));
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [tab, course, scrollToLatest]);
 
   function cancelChatRequest() {
     chatRequestRef.current += 1;
+    chatSubmitInFlightRef.current = false;
     chatAbortRef.current?.abort(); chatAbortRef.current = null; setChatPending(false);
+    setPendingChatQuestion(null); setChatError('');
   }
   function clearScope() {
     scopeVersion.current += 1;
     cancelChatRequest();
-    setPublications([]); setResources([]); setHistory([]); setCards([]); setProgress(null); setAgentProfile(null); setAgentPlan(null); setQuiz(null); setGrade(null); setChatDoc('');
+    if (scrollFrameRef.current !== null) { window.cancelAnimationFrame(scrollFrameRef.current); scrollFrameRef.current = null; }
+    if (userScrollTimerRef.current !== null) { window.clearTimeout(userScrollTimerRef.current); userScrollTimerRef.current = null; }
+    userScrollIntentRef.current = false; programmaticScrollUntilRef.current = 0;
+    autoFollowRef.current = true; initializedChatCourseRef.current = ''; setShowScrollLatest(false); setHistoryReadyCourse(''); setActiveRevealId(null);
+    setPublications([]); setResources([]); setHistory([]); setCards([]); setPendingDeck(false); setProgress(null); setAgentProfile(null); setAgentPlan(null); setQuiz(null); setGrade(null); setChatDoc('');
     setPlannedGeneration(null); setFailedGeneration(null);
     setReview(null); setAnswers({}); setShown(false); setCardIndex(0); setMessage(''); setQuestion(''); setQuizTopic(''); setFlashcardTopic(''); setQuizDoc(''); setFlashcardDoc('');
     setReviewedThisDeck(new Set());
@@ -218,6 +436,7 @@ export default function Home() {
           activeDocuments.find(doc => /\.pdf$/i.test(doc.filename || ''))?.document_id || '');
       }
       if (chat.status === 'fulfilled') setHistory(chat.value.history);
+      setHistoryReadyCourse(course);
       if (flashcards.status === 'fulfilled') {
         setCards(flashcards.value.flashcards);
         setReviewedThisDeck(new Set(flashcards.value.flashcards.filter(card => card.reviewed).map(card => card.flashcard_id)));
@@ -249,6 +468,7 @@ export default function Home() {
         throw new Error('Yêu cầu đã nhận nhưng tài liệu vẫn còn ACTIVE.');
       if (quizDoc === document.document_id) setQuizDoc('');
       if (flashcardDoc === document.document_id) setFlashcardDoc('');
+      changeDeck();
       setMessage('Đã hủy đồng bộ học liệu. Tài liệu Moodle và lịch sử học tập vẫn được giữ nguyên.');
     });
     setPendingUnpublish(null);
@@ -272,28 +492,44 @@ export default function Home() {
     return `Tạo ${label} từ các kiến thức trọng tâm trong tài liệu ${title}.`;
   }
   async function sendTutorQuestion(submitted: string) {
+    if (chatSubmitInFlightRef.current || !course) return;
+    chatSubmitInFlightRef.current = true;
     const controller = new AbortController();
     chatAbortRef.current?.abort(); chatAbortRef.current = controller;
     const requestId = ++chatRequestRef.current;
-    setChatPending(true); setError('');
+    setPendingChatQuestion(submitted); setChatError(''); setChatPending(true); setError('');
+    scrollToLatest('smooth', true);
     try {
       const answer = await api<History['response']>(prefix + '/chat', 'POST', { question: submitted, document_id: chatDoc || null }, controller.signal);
       if (requestId === chatRequestRef.current) {
-        setHistory(previous => [...previous, { question: submitted, response: answer }]); setQuestion('');
+        setHistory(previous => [...previous, { question: submitted, response: answer, clientRevealId: requestId }]);
+        setActiveRevealId(requestId); setPendingChatQuestion(null); setQuestion('');
+        scrollToLatest('smooth');
       }
     } catch (reason) {
-      if (requestId === chatRequestRef.current && !(reason instanceof DOMException && reason.name === 'AbortError'))
-        setError(reason instanceof Error ? reason.message : 'Không thể gửi câu hỏi.');
+      if (requestId === chatRequestRef.current && !(reason instanceof DOMException && reason.name === 'AbortError')) {
+        const chatFailure = reason instanceof Error ? reason.message : 'Không thể gửi câu hỏi.';
+        setChatError(chatFailure); setError(chatFailure);
+        scrollToLatest('smooth');
+      }
     } finally {
-      if (requestId === chatRequestRef.current) { chatAbortRef.current = null; setChatPending(false); }
+      if (requestId === chatRequestRef.current) {
+        chatSubmitInFlightRef.current = false; chatAbortRef.current = null; setChatPending(false);
+      }
     }
   }
   async function clearTutorHistory() {
     if (!window.confirm(`Xóa toàn bộ lịch sử Trợ lý AI của bạn trong học phần ${selectedCourseName}? Quiz, thẻ ôn tập và tiến độ không bị ảnh hưởng.`)) return;
-    cancelChatRequest(); setError(''); setMessage('');
+    cancelChatRequest(); setActiveRevealId(null); setError(''); setMessage('');
     try {
       await api(prefix + '/history', 'DELETE'); setHistory([]); setMessage('Đã xóa lịch sử Trợ lý AI của học phần này.');
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Không thể xóa lịch sử.'); }
+  }
+
+  function completeChatReveal(revealId: number) {
+    setHistory(previous => previous.map(item => item.clientRevealId === revealId
+      ? { ...item, clientRevealComplete: true } : item));
+    setActiveRevealId(current => current === revealId ? null : current);
   }
 
   async function openMaterialFile(document: Document, page?: number, download = false) {
@@ -323,7 +559,7 @@ export default function Home() {
     }
   }
   async function refreshCards(preferredCardId?: string) {
-    const data = await api<{ flashcards: Card[] }>(prefix + '/flashcards'); setCards(data.flashcards);
+    const data = await api<{ flashcards: Card[] }>(prefix + '/flashcards'); setCards(data.flashcards); setPendingDeck(false); setFlashcardTopic(""); setFlashcardDoc("");
     const preferredIndex = preferredCardId ? data.flashcards.findIndex(card => card.flashcard_id === preferredCardId) : -1;
     setCardIndex(current => preferredIndex >= 0 ? preferredIndex : Math.min(current, Math.max(0, data.flashcards.length - 1))); setShown(false);
   }
@@ -375,12 +611,9 @@ export default function Home() {
   }
   function openTutorReview(task: AgentTask) {
     const source = task.source_materials.find(item => item.document_id && publications.some(doc => doc.document_id === item.document_id));
-    const canonicalTopic = agentProfile?.topic_catalog?.find(topic => topic.topic_id === task.topic_id)?.topic;
-    const mistake = agentProfile?.wrong_answers.find(answer => answer.topic === task.topic || answer.topic === canonicalTopic);
-    const mistakeContext = mistake
-      ? ` Gần đây em trả lời chưa đúng câu: “${mistake.question}” Em đã chọn: “${mistake.selected_answer || 'chưa ghi nhận'}”; đáp án đã đối chiếu: “${mistake.correct_answer || 'chưa có'}”. Hãy giải thích ngắn gọn vì sao lựa chọn chưa đúng, nêu khái niệm đúng và đưa một ví dụ ngắn nếu học liệu được chọn có hỗ trợ; nếu không có ví dụ trong nguồn, hãy nói rõ.`
-      : '';
-    setQuestion(`Giúp tôi ôn tập chủ đề ${task.topic}${source?.pages ? ` trong trang ${source.pages}` : ''}, dựa trên học liệu ACTIVE.${mistakeContext}`);
+    const entry = agentProfile?.wrong_answers.flatMap(answer => answer.knowledge_entries ?? [])
+      .find(item => item.id === task.knowledge_id && item.authorized_source.document_id === source?.document_id);
+    setQuestion(entry ? `Giải thích ${entry.title}.` : `Giúp tôi ôn tập chủ đề ${task.topic} dựa trên học liệu đã chọn.`);
     setChatDoc(source?.document_id ?? '');
     setFailedGeneration(null);
     navigate('Trợ lý AI');
@@ -390,26 +623,32 @@ export default function Home() {
     setFailedGeneration(null);
     if (task.task_type === 'targeted_quiz' || task.task_type === 'diagnostic_quiz') {
       setPlannedGeneration(task);
+      setQuiz(null); setGrade(null); setReview(null); setAnswers({});
       setQuizTopic(task.topic); setQuizCount(1); setQuizDoc(source?.document_id ?? ''); if (task.quiz_difficulty) setDifficulty(task.quiz_difficulty); navigate('Luyện tập'); return;
     }
     if (task.task_type === 'generate_flashcard') {
       setPlannedGeneration(task);
+      changeDeck();
       setFlashcardTopic(task.topic); setFlashcardCount(1); setFlashcardDoc(source?.document_id ?? '');
-      if (task.flashcard_difficulty) setDifficulty(task.flashcard_difficulty);
-      setMessage(`Bộ thẻ được chọn theo chủ đề ${task.topic} và học liệu của nhiệm vụ.`); navigate('Thẻ ôn tập'); return;
+      if (task.flashcard_difficulty) setDeckDifficulty(task.flashcard_difficulty);
+      setMessage(`Đã điền bộ lọc cho ${task.topic}. Nhấn “Bắt đầu ôn tập” để mở bộ thẻ.`); navigate('Thẻ ôn tập'); return;
     }
     setPlannedGeneration(null);
     if (task.task_type === 'tutor_review') { openTutorReview(task); return; }
     if (['review_material', 'introductory_material'].includes(task.task_type)) {
       if (!source) { setError('Tài liệu của nhiệm vụ này không còn ACTIVE hoặc không khả dụng.'); return; }
-      void openMaterialFile(publications.find(doc => doc.document_id === source.document_id)!);
+      void openMaterialFile(publications.find(doc => doc.document_id === source.document_id)!, Number(source.pages) || undefined);
       return;
     }
     setMessage('');
     navigate('Học liệu');
   }
   function navigate(next: Tab) { setTab(next); setMobileNav(false); setError(''); }
-  useEffect(() => () => { chatAbortRef.current?.abort(); }, []);
+  useEffect(() => () => {
+    chatAbortRef.current?.abort();
+    if (scrollFrameRef.current !== null) window.cancelAnimationFrame(scrollFrameRef.current);
+    if (userScrollTimerRef.current !== null) window.clearTimeout(userScrollTimerRef.current);
+  }, []);
 
   return <div className="app-shell">
     <header className="header">
@@ -453,7 +692,7 @@ export default function Home() {
           <label className="course-picker">Học phần<select value={course} disabled={busy || courses.length < 2} onChange={event => { clearScope(); setCourse(event.target.value); }}>{courses.map(item => <option key={item.course_key} value={item.course_key}>{courseDisplayName(item)}</option>)}</select></label>
         </div>
         {courses.length === 0 && <div className="empty-state"><h1>Chưa có học phần được cấp quyền</h1><p>Tài khoản đã xác thực nhưng Moodle hiện không trả về học phần khả dụng.</p><button onClick={() => void logout()}>Đăng xuất</button></div>}
-        {error && <div className="error page-alert" role="alert">{error}{failedGeneration && publications.length > 0 && <div className="actions">
+        {error && !(tab === 'Trợ lý AI' && chatError) && <div className="error page-alert" role="alert">{error}{failedGeneration && publications.length > 0 && <div className="actions">
           <button className="secondary" onClick={() => { setFailedGeneration(null); navigate('Học liệu'); }}>Xem học liệu chính thức</button>
           <button className="secondary" onClick={() => openTutorReview(failedGeneration)}>Ôn chủ đề với Trợ lý AI</button>
         </div>}</div>}{message && <div className="notice page-alert" role="status">{message}</div>}
@@ -466,9 +705,38 @@ export default function Home() {
           </section>}
           {tab === 'Học liệu' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">HỌC PHẦN {selectedCourseName}</p><h1>Học liệu</h1><p>Tài liệu ACTIVE có thể dùng trong AI Tutor và hoạt động học tập.</p></div></div><section className="panel"><div className="section-title"><span/>Tài liệu đã sẵn sàng</div>{publications.length ? <div className="document-list">{publications.map(doc => <article key={doc.document_id}><div><span className="doc-icon">▤</span><div><strong>{doc.filename || 'Tài liệu đã xác minh'}</strong><small>Nguồn đã xác minh · trạng thái ACTIVE · {doc.filename?.split('.').pop()?.toUpperCase() || 'Tài liệu'}</small></div></div><div className="actions"><span className="pill">ACTIVE</span><button className="secondary" onClick={() => void openMaterialFile(doc)}>{/\.pdf$/i.test(doc.filename || '') ? 'Đọc tài liệu' : 'Mở tài liệu'}</button><button onClick={() => void openMaterialFile(doc, undefined, true)}>Tải xuống</button></div></article>)}</div> : <p className="empty">Chưa có tài liệu ACTIVE trong học phần này.</p>}</section>
             {canSync && resources.length > 0 && <section className="panel"><div className="section-title"><span/>Tài nguyên Moodle</div><p>Đồng bộ chỉ báo hoàn tất khi tài liệu xuất hiện trong danh sách ACTIVE.</p><div className="document-list">{resources.map(doc => { const active = publications.some(pub => pub.document_id === doc.document_id); return <article key={doc.document_id}><div><span className="doc-icon">▤</span><div><strong>{doc.filename || 'Tài liệu Moodle'}</strong><small>{active ? 'Đã ACTIVE' : 'Chưa đồng bộ'}</small></div></div>{active ? <button className="secondary" disabled={busy} onClick={() => setPendingUnpublish(doc)}>Hủy đồng bộ</button> : <button disabled={busy} onClick={() => void syncDocument(doc)}>{busy && syncingDocumentId === doc.document_id ? 'Đang đồng bộ…' : 'Đồng bộ'}</button>}</article>; })}</div></section>}</section>}
-          {tab === 'Trợ lý AI' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">HỎI ĐÁP TỪ HỌC LIỆU</p><h1>Trợ lý AI</h1><p>Câu trả lời chỉ hiển thị khi có trích dẫn phù hợp với học liệu.</p></div><button className="secondary clear-history" onClick={() => void clearTutorHistory()} disabled={!history.length && !chatPending}>Xóa lịch sử</button></div><section className="panel tutor-panel"><div className="conversation" aria-live="polite">{history.length ? history.map((item, index) => <div key={index} className="exchange"><div className="user-message"><strong>Bạn</strong><p>{item.question}</p></div><div className="assistant-message"><strong>DeepTutor</strong><MarkdownAnswer text={item.response?.answer || 'Chưa có nội dung trả lời.'}/>{item.response?.sources?.length ? <div className="sources"><strong>Nguồn tham khảo</strong>{sourceGroups(item.response.sources).map((source, i) => { const ids = [...new Set(source.chunks.map(chunk => chunk.document_id).filter((id): id is string => Boolean(id)))]; const document = ids.length === 1 ? publications.find(doc => doc.document_id === ids[0]) : undefined; const pageValues = [...source.pages]; const page = pageValues.length === 1 && /^\d+$/.test(pageValues[0]) ? Number(pageValues[0]) : undefined; const label = `${source.title}${source.pages.size ? ` · trang ${[...source.pages].join(', ')}` : ''}`; return document ? <button className="text-button" key={`${source.title}-${i}`} onClick={() => void openMaterialFile(document, page)}>{label} ↗</button> : <span key={`${source.title}-${i}`}>{label}</span>; })}</div> : null}</div></div>) : <div className="empty tutor-empty"><strong>Bắt đầu từ một câu hỏi</strong><span>Hỏi về khái niệm trong tài liệu ACTIVE của học phần {selectedCourseName}.</span></div>}</div>
-              <form className="chat-form" onSubmit={event => { event.preventDefault(); const submitted = question.trim(); if (!submitted || chatPending) return; void sendTutorQuestion(submitted); }}><label htmlFor="chat-document">Tài liệu truy xuất</label><select id="chat-document" value={chatDoc} disabled={!publications.length || chatPending} onChange={event => setChatDoc(event.target.value)}><option value="">Toàn bộ học liệu ACTIVE</option>{publications.map(doc => <option key={doc.document_id} value={doc.document_id}>{doc.filename || 'Tài liệu đã xác minh'}</option>)}</select><label htmlFor="question">Câu hỏi của bạn</label><div className="chat-compose"><textarea id="question" value={question} onChange={event => setQuestion(event.target.value)} required placeholder="Nhập câu hỏi về học liệu…"/><button className="primary" disabled={chatPending || !question.trim()}>{chatPending ? 'Đang tìm…' : 'Gửi câu hỏi'}</button></div></form></section></section>}
-          {tab === 'Luyện tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">ÔN TẬP KIẾN THỨC</p><h1>Luyện tập Quiz</h1><p>Câu hỏi được tạo từ học liệu ACTIVE và kiểm tra grounding ở backend.</p></div></div><section className="panel"><div className="section-title"><span/>Tạo bài luyện tập</div><form className="quiz-config" onSubmit={event => { event.preventDefault(); void action(async () => { const scope = quizDoc ? { scope_mode: 'chapter', chapter_id: quizDoc } : { scope_mode: 'course', chapter_id: null }; const topic = quizTopic.trim(); const created = await generateWithPlanFallback<Quiz>('/quizzes', topic, { question: topic || generationQuestion(quizDoc, 'quiz'), ...(topic ? { topic } : {}), count: quizCount, difficulty, ...scope }); setQuiz(created); setAnswers({}); setGrade(null); setReview(null); }); }}>
+          {tab === 'Trợ lý AI' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">HỎI ĐÁP TỪ HỌC LIỆU</p><h1>Trợ lý AI</h1><p>Câu trả lời chỉ hiển thị khi có trích dẫn phù hợp với học liệu.</p></div><button className="secondary clear-history" onClick={() => void clearTutorHistory()} disabled={!history.length && !chatPending}>Xóa lịch sử</button></div><section className="panel tutor-panel"><div className="conversation-shell">
+                <div className="conversation" ref={conversationRef} aria-label="Lịch sử trò chuyện với DeepTutor" tabIndex={0} onScroll={handleConversationScroll} onWheel={noteUserScrollIntent} onTouchStart={noteUserScrollIntent} onPointerDown={event => { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX >= bounds.right - 16) noteUserScrollIntent(); }} onKeyDown={event => { if (['ArrowUp', 'PageUp', 'Home'].includes(event.key)) noteUserScrollIntent(); }}>
+                  <div className="conversation-content" ref={conversationContentRef}>
+                    {history.length || pendingChatQuestion ? <>
+                      {history.map((item, index) => {
+                        const responseText = item.response?.answer || 'Chưa có nội dung trả lời.';
+                        const revealId = item.clientRevealId;
+                        const showSources = !revealId || item.clientRevealComplete;
+                        return <div key={`${course}-${index}-${revealId ?? item.question}`} className="exchange">
+                          <div className="user-message"><strong>Bạn</strong><p>{item.question}</p></div>
+                          <div className="assistant-message">
+                            <div className="assistant-heading"><span className="assistant-avatar" aria-hidden="true">D</span><strong>DeepTutor</strong></div>
+                            <MarkdownAnswer text={responseText} animated={revealId !== undefined && activeRevealId === revealId} onComplete={() => { if (revealId !== undefined) completeChatReveal(revealId); }}/>
+                            {showSources && item.response?.sources?.length ? <div className={`sources${revealId ? ' citation-fade-in' : ''}`}><strong>Nguồn tham khảo</strong>{sourceGroups(item.response.sources).map((source, i) => { const ids = [...new Set(source.chunks.map(chunk => chunk.document_id).filter((id): id is string => Boolean(id)))]; const document = ids.length === 1 ? publications.find(doc => doc.document_id === ids[0]) : undefined; const pageValues = [...source.pages]; const page = /^\d+$/.test(pageValues[0] ?? '') ? Number(pageValues[0]) : undefined; const label = `${source.title}${source.pages.size ? ` · trang ${[...source.pages].join(', ')}` : ' · mở tài liệu, chưa xác định trang'}`; return document ? <button className="text-button" key={`${source.title}-${i}`} onClick={() => void openMaterialFile(document, page)}>{label} ↗</button> : <span key={`${source.title}-${i}`}>{label}</span>; })}</div> : null}
+                          </div>
+                        </div>;
+                      })}
+                      {pendingChatQuestion && <div className="exchange pending-exchange">
+                        <div className="user-message"><strong>Bạn</strong><p>{pendingChatQuestion}</p></div>
+                        <div className="assistant-message"><div className="assistant-heading"><span className="assistant-avatar" aria-hidden="true">D</span><strong>DeepTutor</strong></div>
+                          {chatPending ? <div className="chat-status" role="status" aria-live="polite"><span className="loading-dots" aria-hidden="true"><i/><i/><i/></span><span>Đang xử lý câu hỏi…</span></div>
+                            : chatError ? <p className="chat-inline-error" role="alert">{chatError}</p> : null}
+                        </div>
+                      </div>}
+                    </> : <div className="empty tutor-empty"><strong>Bắt đầu từ một câu hỏi</strong><span>Hỏi về khái niệm trong tài liệu ACTIVE của học phần {selectedCourseName}.</span></div>}
+                    <div className="conversation-bottom" ref={conversationBottomRef} aria-hidden="true"/>
+                  </div>
+                </div>
+                <div className="scroll-latest-row"><button className="scroll-latest" type="button" aria-label="Cuộn đến tin nhắn mới nhất" title="Tin nhắn mới nhất" aria-hidden={!showScrollLatest} tabIndex={showScrollLatest ? 0 : -1} onClick={() => { userScrollIntentRef.current = false; if (userScrollTimerRef.current !== null) window.clearTimeout(userScrollTimerRef.current); scrollToLatest('smooth', true); }}>↓</button></div>
+              </div>
+              <form className="chat-form" onSubmit={event => { event.preventDefault(); const submitted = question.trim(); if (!submitted || chatPending) return; void sendTutorQuestion(submitted); }}><label htmlFor="chat-document">Tài liệu truy xuất</label><select id="chat-document" value={chatDoc} disabled={!publications.length || chatPending} onChange={event => setChatDoc(event.target.value)}><option value="">Toàn bộ học liệu ACTIVE</option>{publications.map(doc => <option key={doc.document_id} value={doc.document_id}>{doc.filename || 'Tài liệu đã xác minh'}</option>)}</select><label htmlFor="question">Câu hỏi của bạn</label><div className="chat-compose"><textarea id="question" value={question} onChange={event => setQuestion(event.target.value)} required placeholder="Nhập câu hỏi về học liệu…"/><button className="primary" disabled={chatPending || !question.trim()}>{chatPending ? 'Đang xử lý…' : 'Gửi câu hỏi'}</button></div></form></section></section>}
+          {tab === 'Luyện tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">ÔN TẬP KIẾN THỨC</p><h1>Luyện tập Quiz</h1><p>Câu hỏi được tạo từ học liệu ACTIVE và kiểm tra grounding ở backend.</p></div></div><section className="panel"><div className="section-title"><span/>Tạo bài luyện tập</div><form className="quiz-config" onSubmit={event => { event.preventDefault(); void action(async () => { const scope = quizDoc ? { scope_mode: 'chapter', chapter_id: quizDoc } : { scope_mode: 'course', chapter_id: null }; const topic = quizTopic.trim(); const created = await generateWithPlanFallback<Quiz>('/quizzes', topic, { question: topic || generationQuestion(quizDoc, 'quiz'), ...(topic ? { topic } : {}), count: quizCount, difficulty, ...scope, ...plannedScope("targeted_quiz", topic, quizDoc) }); setQuiz(created); setAnswers({}); setGrade(null); setReview(null); }); }}>
               <label htmlFor="quiz-document">Học liệu</label><select id="quiz-document" value={quizDoc} disabled={!publications.length || busy} onChange={event => setQuizDoc(event.target.value)}><option value="">Toàn bộ học liệu ACTIVE</option>{publications.map(doc => <option key={doc.document_id} value={doc.document_id}>{doc.filename || 'Tài liệu đã xác minh'}</option>)}</select>
               <label htmlFor="quiz-topic">Chủ đề trọng tâm (tùy chọn)<input id="quiz-topic" type="text" maxLength={256} value={quizTopic} onChange={event => setQuizTopic(event.target.value)} placeholder="Ví dụ: Lệnh break trong vòng lặp Python"/></label>
               <label htmlFor="quiz-count">Số câu hỏi<input id="quiz-count" type="number" min={1} max={20} step={1} value={quizCount} onChange={event => setQuizCount(Math.max(1, Math.min(20, Number(event.target.value) || 1)))}/></label>
@@ -478,30 +746,33 @@ export default function Home() {
               {!publications.length && <p className="hint">{loading ? 'Đang kiểm tra học liệu ACTIVE của học phần…' : 'Học phần chưa có học liệu ACTIVE. Hãy chọn học phần có tài liệu đã xác minh trước khi tạo Quiz.'}</p>}
             </form>
             {quiz?.assessment_mode && <p className="hint">{quiz.assessment_mode === 'reviewed' ? 'Câu hỏi đã được duyệt và đối chiếu với học liệu.' : quiz.source_mode === 'curated_bank' ? 'Câu hỏi từ ngân hàng biên soạn, đang chờ giảng viên duyệt; chỉ dùng để luyện tập và không tính vào mức thành thạo đã đánh giá.' : 'Câu hỏi luyện tập do AI tạo, không tính vào mức thành thạo đã đánh giá.'}</p>}
-            {quiz && typeof quiz.generated_count === 'number' && typeof quiz.requested_count === 'number' && quiz.generated_count < quiz.requested_count && <p className="hint">Hiện có {quiz.generated_count} câu phù hợp với học phần, học liệu, chủ đề và độ khó đã chọn. Hãy chọn số câu không vượt quá số này.</p>}
+            {quiz && typeof quiz.generated_count === 'number' && typeof quiz.requested_count === 'number' && quiz.generated_count < quiz.requested_count && <p className="hint">Hiện có {quiz.generated_count} câu phù hợp với học phần, học liệu, chủ đề và độ khó đã chọn. Bạn có thể làm và nộp ngay số câu này.</p>}
             {quiz && !grade && <form className="quiz-questions" onSubmit={event => { event.preventDefault(); if (busy) return; void action(async () => { const attempt = await api<{ attempt_id: string }>('/learning/quizzes/' + quiz.quiz_id + '/attempts', 'POST'); const result = await api<Result>('/learning/attempts/' + attempt.attempt_id + '/submit', 'POST', { answers: quiz.questions.map(item => ({ question_id: item.question_id, selected_option_id: answers[item.question_id] ?? null })) }); setGrade(result); await refreshProgress(); await evaluateAgentPlan(); await refreshAgent(); }); }}>
               <div className="quiz-intro"><span className="pill">{quiz.questions.length}{quiz.requested_count && quiz.requested_count !== quiz.questions.length ? `/${quiz.requested_count}` : ''} câu</span><span>{quizDoc ? publications.find(doc => doc.document_id === quizDoc)?.filename : 'Học liệu của học phần'}</span></div>
-              {quiz.questions.map((item, index) => <fieldset key={item.question_id} className="question-card"><legend><span className="question-number">Câu {index + 1}</span><span className="quiz-question-text">{renderQuizText(item.question)}</span></legend><div className="option-list">{item.options.map(option => <label className="option" key={option.id}><input type="radio" name={item.question_id} checked={answers[item.question_id] === option.id} onChange={() => setAnswers(previous => ({ ...previous, [item.question_id]: option.id }))}/><span className="quiz-option-text">{renderQuizText(option.text)}</span></label>)}</div></fieldset>)}
+              {quiz.questions.map((item, index) => <fieldset key={item.question_id} className="question-card"><legend><span className="question-number">Câu {index + 1}</span><span className="quiz-question-text">{item.previously_attempted && <small>Ôn lại · </small>}{renderQuizText(item.question)}</span></legend><div className="option-list">{item.options.map(option => <label className="option" key={option.id}><input type="radio" name={item.question_id} checked={answers[item.question_id] === option.id} onChange={() => setAnswers(previous => ({ ...previous, [item.question_id]: option.id }))}/><span className="quiz-option-text">{renderQuizText(option.text)}</span></label>)}</div></fieldset>)}
               <button className="primary" disabled={busy || Object.keys(answers).length !== quiz.questions.length}>{busy ? 'Đang nộp bài…' : 'Nộp bài'}</button>
             </form>}
-            {grade && <div className="result"><div className="result-score"><span>Kết quả</span><strong>{grade.score_percent}%</strong><p>Đúng {grade.correct_count}/{grade.total_questions} câu</p></div><div className="actions"><button disabled={busy} onClick={() => void action(async () => setReview(await api<Review>('/learning/attempts/' + grade.attempt_id + '/review')))}>Xem giải thích</button>{grade.correct_count < grade.total_questions && <button disabled={busy} onClick={() => void action(async () => { const batch = await api<{ status: string }>('/learning/attempts/' + grade.attempt_id + '/review-flashcards', 'POST'); await refreshCards(); setMessage(batch.status === 'READY' ? 'Đã tạo bộ thẻ ôn cho câu trả lời sai.' : batch.status === 'NO_REVIEW_NEEDED' ? 'Không có câu trả lời sai cần ôn.' : 'Trạng thái bộ ôn: ' + batch.status); navigate('Thẻ ôn tập'); })}>Ôn câu sai bằng thẻ</button>}</div>{review?.results.map((item, index) => <article className="explanation" key={item.question_id}><strong>Câu {index + 1} · Đáp án: {item.correct_answer || 'Đang tải'}</strong><p>{item.explanation || (item.explanation_status ? 'Giải thích chưa khả dụng.' : '')}</p>{item.sources?.map((source, sourceIndex) => { const document = publications.find(candidate => candidate.document_id === source.document_id); return document ? <button className="explanation-source" type="button" key={`${item.question_id}-${sourceIndex}`} onClick={() => void openMaterialFile(document, typeof source.page === 'number' ? source.page : Number(source.page) || undefined)}>Mở nguồn: {source.title || document.filename}{source.page ? ` · trang ${source.page}` : ''}</button> : null; })}</article>)}</div>}
+            {grade && <div className="result"><div className="result-score"><span>Kết quả</span><strong>{grade.score_percent}%</strong><p>Đúng {grade.correct_count}/{grade.total_questions} câu</p></div><div className="actions"><button disabled={busy} onClick={() => void action(async () => setReview(await api<Review>('/learning/attempts/' + grade.attempt_id + '/review')))}>Xem giải thích</button>{grade.correct_count < grade.total_questions && <button disabled={busy} onClick={() => void action(async () => { const batch = await api<{ status: string }>('/learning/attempts/' + grade.attempt_id + '/review-flashcards', 'POST'); await refreshCards(); setMessage(batch.status === 'READY' ? 'Đã tạo bộ thẻ ôn cho câu trả lời sai.' : batch.status === 'NO_REVIEW_NEEDED' ? 'Không có câu trả lời sai cần ôn.' : 'Trạng thái bộ ôn: ' + batch.status); navigate('Thẻ ôn tập'); })}>Ôn câu sai bằng thẻ</button>}</div>{review?.results.map(item => <article className="explanation" key={item.question_id}><strong>Câu {item.question_number ?? '—'} · {item.question && renderQuizText(item.question)}</strong><p>Đáp án: {renderQuizText(item.correct_answer || 'Chưa khả dụng')}</p><p>{item.explanation ? renderQuizText(item.explanation) : (item.explanation_status ? 'Giải thích chưa khả dụng.' : '')}</p>{item.sources?.map((source, sourceIndex) => { const document = publications.find(candidate => candidate.document_id === source.document_id); return document ? <button className="explanation-source" type="button" key={`${item.question_id}-${sourceIndex}`} onClick={() => void openMaterialFile(document, typeof source.page === 'number' ? source.page : Number(source.page) || undefined)}>Mở nguồn: {source.title || document.filename}{source.page ? ` · trang ${source.page}` : ''}</button> : null; })}</article>)}</div>}
           </section></section>}
-          {tab === 'Thẻ ôn tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">ÔN TẬP CÁ NHÂN</p><h1>Thẻ ôn tập</h1><p>{dueCount} thẻ đang cần ôn · {cards.length} thẻ đã lưu</p></div></div><section className="panel flashcard-panel"><div className="section-title"><span/>Bộ thẻ ôn tập</div>
-              <form className="create-card-form" onSubmit={event => { event.preventDefault(); void action(async () => {
+          {tab === 'Thẻ ôn tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">ÔN TẬP CÁ NHÂN</p><h1>Thẻ ôn tập</h1><p>{dueCount} thẻ đang cần ôn · {cards.length} thẻ trong bộ hiện tại</p></div></div><section className="panel flashcard-panel"><div className="section-title"><span/>Bộ thẻ ôn tập</div>
+              <form className="create-card-form" onChange={changeDeck} onSubmit={event => { event.preventDefault(); void action(async () => {
+                const version = scopeVersion.current;
                 const deck = await api<{ requested_count: number; available_count: number; selected_count: number; flashcards: Card[] }>(prefix + '/flashcard-decks', 'POST', {
-                  count: flashcardCount, difficulty, topic: flashcardTopic.trim() || undefined,
+                  count: flashcardCount, difficulty: deckDifficulty, ...plannedScope("generate_flashcard", flashcardTopic.trim(), flashcardDoc), topic: flashcardTopic.trim() || undefined,
                   document_id: flashcardDoc || undefined,
                 });
+                if (version !== scopeVersion.current) return;
+                setPendingDeck(false);
                 setCards(deck.flashcards.map(card => ({ ...card, chapter_label: card.source?.filename || card.topic || 'Học liệu đã xác minh' })));
                 setCardIndex(0); setShown(false);
                 setReviewedThisDeck(new Set(deck.flashcards.filter(card => card.reviewed).map(card => card.flashcard_id)));
                 setMessage(`Đã chọn ${deck.selected_count}/${deck.requested_count} thẻ ôn tập · ${deck.available_count} thẻ phù hợp.`);
               }); }}>
                 <label htmlFor="flashcard-document">Học liệu<select id="flashcard-document" value={flashcardDoc} disabled={!publications.length || busy} onChange={event => setFlashcardDoc(event.target.value)}><option value="">Toàn bộ học liệu ACTIVE</option>{publications.map(doc => <option key={doc.document_id} value={doc.document_id}>{doc.filename || 'Tài liệu đã xác minh'}</option>)}</select></label>
-                <label htmlFor="flashcard-topic">Chủ đề trọng tâm (tùy chọn)<input id="flashcard-topic" type="text" maxLength={256} value={flashcardTopic} onChange={event => setFlashcardTopic(event.target.value)} placeholder="Ví dụ: Hàm thư viện và hàm do người dùng định nghĩa"/></label>
-                <label htmlFor="flashcard-count">Số thẻ<input id="flashcard-count" type="number" min={1} max={20} step={1} value={flashcardCount} onChange={event => setFlashcardCount(Math.max(1, Math.min(20, Number(event.target.value) || 1)))}/></label>
-                <div className="segmented" role="group" aria-label="Chọn nhanh số thẻ">{[5, 10, 15, 20].map(count => <button type="button" key={count} aria-pressed={flashcardCount === count} className={flashcardCount === count ? 'selected' : ''} onClick={() => setFlashcardCount(count)}>{count}</button>)}</div>
-                <label htmlFor="flashcard-difficulty">Độ khó<select id="flashcard-difficulty" value={difficulty} onChange={event => setDifficulty(event.target.value as typeof difficulty)}><option value="easy">Cơ bản</option><option value="medium">Trung bình</option><option value="hard">Nâng cao</option><option value="mixed">Kết hợp</option></select></label>
+                <label htmlFor="flashcard-topic">Chủ đề trọng tâm (tùy chọn)<input id="flashcard-topic" disabled={busy} type="text" maxLength={256} value={flashcardTopic} onChange={event => setFlashcardTopic(event.target.value)} placeholder="Ví dụ: Hàm thư viện và hàm do người dùng định nghĩa"/></label>
+                <label htmlFor="flashcard-count">Số thẻ<input id="flashcard-count" disabled={busy} type="number" min={1} max={20} step={1} value={flashcardCount} onChange={event => setFlashcardCount(Math.max(1, Math.min(20, Number(event.target.value) || 1)))}/></label>
+                <div className="segmented" role="group" aria-label="Chọn nhanh số thẻ">{[5, 10, 15, 20].map(count => <button type="button" key={count} aria-pressed={flashcardCount === count} className={flashcardCount === count ? 'selected' : ''} disabled={busy} onClick={() => { changeDeck(); setFlashcardCount(count); }}>{count}</button>)}</div>
+                <label htmlFor="flashcard-difficulty">Độ khó<select id="flashcard-difficulty" disabled={busy} value={deckDifficulty} onChange={event => setDeckDifficulty(event.target.value as typeof difficulty)}><option value="easy">Cơ bản</option><option value="medium">Trung bình</option><option value="hard">Nâng cao</option><option value="mixed">Kết hợp</option></select></label>
                 <button className="secondary" disabled={busy || publications.length === 0}>{busy ? 'Đang chuẩn bị thẻ…' : 'Bắt đầu ôn tập'}</button>
                 {!publications.length && <p className="hint">{loading ? 'Đang kiểm tra học liệu ACTIVE của học phần…' : 'Học phần chưa có học liệu ACTIVE. Hãy chọn học phần có tài liệu đã xác minh trước khi ôn tập.'}</p>}
               </form>
@@ -515,12 +786,12 @@ export default function Home() {
                   const completed=new Set(reviewedThisDeck); completed.add(reviewedId); setReviewedThisDeck(completed);
                   await refreshProgress(); await evaluateAgentPlan(); await refreshAgent(); setShown(false);
                   if (reviewedIndex < cards.length - 1) setCardIndex(reviewedIndex + 1);
-                  setMessage(completed.size===cards.length ? 'Hoàn thành ôn tập. Lượt tự đánh giá đã được lưu làm hoạt động practice.' : 'Đã lưu lượt ôn tập và chuyển đến thẻ tiếp theo.');
+                  setMessage(completed.size===cards.length ? 'Đã đánh giá đủ bộ. Thẻ chưa nhớ hoặc khó nhớ vẫn cần ôn lại.' : 'Đã lưu lượt ôn tập và chuyển đến thẻ tiếp theo.');
                 })}>{label}</button>)}</div>}
-                {reviewedThisDeck.size===cards.length && <p className="hint">Hoàn thành ôn tập · đánh giá tự báo cáo không làm tăng assessed mastery.</p>}
-              </> : <p className="empty">Chưa có thẻ trong bộ ôn tập. Chọn học liệu, chủ đề và độ khó rồi bắt đầu.</p>}
+                {reviewedThisDeck.size===cards.length && <p className="hint">Đã đánh giá đủ bộ · {dueCount} thẻ cần ôn lại. Tự đánh giá không làm tăng mức thành thạo.</p>}
+              </> : <p className="empty">{pendingDeck ? 'Bộ lọc đã thay đổi. Nhấn “Bắt đầu ôn tập” để tải bộ mới.' : 'Chưa có thẻ trong bộ ôn tập. Chọn học liệu, chủ đề và độ khó rồi bắt đầu.'}</p>}
             </section></section>}
-          {tab === 'Tiến độ học tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">TỔNG KẾT HOẠT ĐỘNG</p><h1>Tiến độ học tập</h1><p>Chỉ số được hiển thị khi backend có dữ liệu học tập tương ứng.</p></div></div>{progress ? <><div className="stats"><article><span className="stat-icon">▤</span><strong>{progress.summary.accessible_document_count}</strong><span>Học liệu được phép</span></article><article><span className="stat-icon">☑</span><strong>{progress.summary.completed_quiz_attempts ?? '—'}</strong><span>Quiz hoàn thành</span></article><article><span className="stat-icon">▱</span><strong>{progress.summary.reviewed_flashcards ?? '—'}</strong><span>Lượt ôn thẻ</span></article></div>{masteryReliable && typeof progress.summary.overall_mastery === 'number' ? <section className="panel mastery-summary"><div className="section-title"><span/>Mức thành thạo tổng hợp</div><strong>{Math.round(progress.summary.overall_mastery)}%</strong><div className="mastery-track"><span style={{ width: `${Math.max(0, Math.min(100, progress.summary.overall_mastery))}%` }}/></div></section> : <section className="panel mastery-summary"><div className="section-title"><span/>Mức thành thạo tổng hợp</div><p className="progress-confidence-note">Chưa đủ bằng chứng có độ tin cậy phù hợp để hiển thị mức thành thạo tổng hợp.</p></section>}<section className="panel"><div className="section-title"><span/>Theo học liệu</div>{progress.documents.length ? <div className="progress-list">{progress.documents.map((document, index) => <article className="progress-item" key={`${document.title}-${index}`}><div className="progress-title"><strong>{document.title}</strong><span>{document.activity_count ? `${document.activity_count} hoạt động` : 'Chưa có hoạt động học tập'}</span></div>{typeof document.mastery_score === 'number' && (document.confidence === 'MEDIUM' || document.confidence === 'HIGH') ? <><div className="mastery-track"><span style={{ width: `${Math.max(0, Math.min(100, document.mastery_score))}%` }}/></div><small>Mức thành thạo {Math.round(document.mastery_score)}%</small></> : document.confidence === 'LOW' ? <p className="progress-confidence-note">Độ tin cậy còn thấp với {document.activity_count} hoạt động; chưa hiển thị mức thành thạo.</p> : null}{document.recommendation?.reason && <p className="recommendation">{document.recommendation.reason}</p>}</article>)}</div> : <p className="empty">Chưa có học liệu hoặc dữ liệu tiến độ.</p>}</section></> : <p className="empty">Chưa có dữ liệu tiến độ.</p>}</section>}
+          {tab === 'Tiến độ học tập' && <section className="page-content"><div className="page-heading"><div><p className="eyebrow">TỔNG KẾT HOẠT ĐỘNG</p><h1>Tiến độ học tập</h1><p>Chỉ số được hiển thị khi backend có dữ liệu học tập tương ứng.</p></div></div>{progress ? <><div className="stats"><article><span className="stat-icon">▤</span><strong>{progress.summary.accessible_document_count}</strong><span>Học liệu được phép</span></article><article><span className="stat-icon">☑</span><strong>{progress.summary.completed_quiz_attempts ?? '—'}</strong><span>Quiz hoàn thành</span></article><article><span className="stat-icon">▱</span><strong>{progress.summary.reviewed_flashcards ?? '—'}</strong><span>Lượt ôn thẻ</span></article></div>{typeof assessedMastery === 'number' ? <section className="panel mastery-summary"><div className="section-title"><span/>Mức thành thạo tổng hợp</div><strong>{Math.round(assessedMastery)}%</strong><div className="mastery-track"><span style={{ width: `${Math.max(0, Math.min(100, assessedMastery))}%` }}/></div></section> : <section className="panel mastery-summary"><div className="section-title"><span/>Mức thành thạo tổng hợp</div><p className="progress-confidence-note">Cần ít nhất 5 câu đã duyệt khác nhau trong một chủ đề để tính mức thành thạo. Lượt luyện và tự đánh giá thẻ chỉ ghi nhận hoạt động.</p></section>}<section className="panel"><div className="section-title"><span/>Theo học liệu</div>{progress.documents.length ? <div className="progress-list">{progress.documents.map((document, index) => <article className="progress-item" key={`${document.title}-${index}`}><div className="progress-title"><strong>{document.title}</strong><span>{document.activity_count ? `${document.activity_count} hoạt động` : 'Chưa có hoạt động được quy về tài liệu này'}</span></div>{typeof document.mastery_score === 'number' && (document.confidence === 'MEDIUM' || document.confidence === 'HIGH') ? <><div className="mastery-track"><span style={{ width: `${Math.max(0, Math.min(100, document.mastery_score))}%` }}/></div><small>Chỉ số riêng theo tài liệu {Math.round(document.mastery_score)}% · không phải mức thành thạo chủ đề của Agent</small></> : document.confidence === 'LOW' ? <p className="progress-confidence-note">Độ tin cậy còn thấp với {document.activity_count} hoạt động; chưa hiển thị mức thành thạo.</p> : null}{document.recommendation?.reason && <p className="recommendation">{document.recommendation.reason}</p>}</article>)}</div> : <p className="empty">Chưa có học liệu hoặc dữ liệu tiến độ.</p>}</section></> : <p className="empty">Chưa có dữ liệu tiến độ.</p>}</section>}
           {tab === 'Kế hoạch cá nhân' && <LearningDashboard
             course={course} profile={agentProfile} plan={agentPlan} busy={busy}
             hasMaterials={publications.length > 0}

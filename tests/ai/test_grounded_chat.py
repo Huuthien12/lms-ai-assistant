@@ -42,7 +42,8 @@ async def test_normal_response_preserves_result_and_request_metadata(mock_orches
     assert response.answer == "Python is a programming language. [Nguồn 1]"
     assert response.course_id == "c1"
     assert response.kb_name == "python_kb"
-    assert response.ai == {"provider": "mock", "model": "mock-model", "fallback_used": True}
+    assert response.ai == {"provider": "mock", "model": "mock-model", "fallback_used": True,
+                           "provider_calls": 1, "latency_ms": 15.0}
     mock_orchestrator.generate.assert_awaited_once()
 
 
@@ -99,7 +100,8 @@ async def test_empty_context_returns_safe_response_without_provider(mock_orchest
     assert response.course_id == "MATH101"
     assert response.kb_name == "math_kb"
     assert response.sources == []
-    assert response.ai == {"provider": "safe-fallback", "model": "local-safe", "fallback_used": True}
+    assert response.ai == {"provider": "safe-fallback", "model": "local-safe", "fallback_used": True,
+                           "provider_calls": 0, "latency_ms": 0.0}
     mock_orchestrator.generate.assert_not_awaited()
 
 
@@ -113,7 +115,8 @@ async def test_provider_error_content_is_not_public(mock_orchestrator):
     result = await GroundedChatService(mock_orchestrator).chat(request)
     assert result.status == "error" and result.answer == ""
     assert result.sources == []
-    assert result.ai == {"provider": "ollama", "model": "qwen2.5:3b", "fallback_used": True}
+    assert result.ai == {"provider": "ollama", "model": "qwen2.5:3b", "fallback_used": True,
+                         "provider_calls": 1, "latency_ms": 0}
     assert "SECRET" not in str(result)
 
 

@@ -38,12 +38,16 @@ class FallbackAIProvider(LLMProvider):
                 prompt=prompt, system_prompt=system_prompt, **kwargs)
             primary = safe_result(primary)
         except Exception:
-            return provider_error(self.primary_provider)
+            primary = provider_error(self.primary_provider)
+            primary.metadata["provider_calls"] = 1
+            return primary
         if primary.status == "success" or not self._is_retryable_error(primary.error_code):
+            primary.metadata["provider_calls"] = 1
             return primary
         try:
             fallback = safe_result(await self.fallback_provider.generate(
                 prompt=prompt, system_prompt=system_prompt, **kwargs))
         except Exception:
             fallback = provider_error(self.fallback_provider)
+        fallback.metadata["provider_calls"] = 2
         return replace(fallback, fallback_used=True)

@@ -1,0 +1,443 @@
+﻿Tác vụ,Lớp đo,Lượt hoặc thứ tự mẫu,ms,Ghi chú hoặc HTTP
+PDF,UI,A1.doc,681,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,A1.1,905,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A1.1,22992,Bấm đến khi hiển thị xong
+Tutor B,routing,A1.1,20969,
+Tutor C,DOM reveal,A1.2,314,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A1.2,29930,Bấm đến khi hiển thị xong
+Tutor C,routing,A1.2,28610,
+Tutor A,DOM reveal,A1.3,297,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A1.3,751,Bấm đến khi hiển thị xong
+Tutor A,routing,A1.3,171,
+PDF,UI,A1.cite3,547,"Đến URL blob, không gồm vẽ trang"
+Tutor A,DOM reveal,A1.4,199,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A1.4,1626,"Bấm đến khi hiển thị xong • Có can thiệp cuộn, thời gian gồm thao tác và đợi quan sát"
+Tutor A,routing,A1.4,203,
+PDF,UI,A1.cite4,547,"Đến URL blob, không gồm vẽ trang"
+Tutor A,DOM reveal,A1.5,286,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A1.5,768,Bấm đến khi hiển thị xong
+Tutor A,routing,A1.5,203,
+PDF,UI,A1.cite5,601,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,A1.6,897,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A1.6,8932,"Bấm đến khi hiển thị xong • Có can thiệp cuộn, thời gian gồm thao tác và đợi quan sát"
+Tutor B,routing,A1.6,7719,
+Tutor A,DOM reveal,A1.7,318,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A1.7,711,Bấm đến khi hiển thị xong
+Tutor A,routing,A1.7,140,
+Bộ thẻ,UI,A1,338,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,A1,1858,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A1,1879,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A1,1373,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A1,1872,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A1,1850,Đến khi nút đánh giá ẩn
+PDF,UI,A2.doc,647,"Đến URL blob, không gồm vẽ trang"
+Tutor C,DOM reveal,A2.1,327,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A2.1,20367,Bấm đến khi hiển thị xong
+Tutor C,routing,A2.1,19734,
+Tutor B,DOM reveal,A2.2,77,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A2.2,7925,Bấm đến khi hiển thị xong
+Tutor B,routing,A2.2,7562,
+Tutor C,DOM reveal,A2.3,85,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A2.3,15562,Bấm đến khi hiển thị xong
+Tutor C,routing,A2.3,15203,
+PDF,UI,A2.cite3,544,"Đến URL blob, không gồm vẽ trang"
+Tutor C,DOM reveal,A2.4,333,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A2.4,14383,Bấm đến khi hiển thị xong
+Tutor C,routing,A2.4,13735,
+Tutor B,DOM reveal,A2.5,902,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A2.5,8989,Bấm đến khi hiển thị xong
+Tutor B,routing,A2.5,7750,
+Tạo Quiz,UI,A2,856,Tới nút Nộp bài
+PDF,UI,A2.doc,1643,"Đến URL blob, không gồm vẽ trang"
+Bộ thẻ,UI,A2,359,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,A2,1901,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A2,1881,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A2,1907,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A2,1896,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A2,1888,Đến khi nút đánh giá ẩn
+Tutor C,DOM reveal,A2.6,353,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A2.6,21318,Bấm đến khi hiển thị xong
+Tutor C,routing,A2.6,20640,
+PDF,UI,A3.doc,648,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,A3.1,900,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A3.1,9033,Bấm đến khi hiển thị xong
+Tutor B,routing,A3.1,7829,
+Tutor C,DOM reveal,A3.2,341,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A3.2,17678,Bấm đến khi hiển thị xong
+Tutor C,routing,A3.2,17000,
+Tutor B,DOM reveal,A3.3,915,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,A3.3,8953,"Bấm đến khi hiển thị xong • Có can thiệp cuộn, thời gian gồm thao tác và đợi quan sát"
+Tutor B,routing,A3.3,7734,
+Tutor A,DOM reveal,A3.4,220,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A3.4,607,Bấm đến khi hiển thị xong
+Tutor A,routing,A3.4,172,
+PDF,UI,A3.cite4,555,"Đến URL blob, không gồm vẽ trang"
+Tutor A,DOM reveal,A3.5,263,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,A3.5,642,Bấm đến khi hiển thị xong
+Tutor A,routing,A3.5,156,
+Tutor C,DOM reveal,A3.6,339,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,A3.6,8313,Bấm đến khi hiển thị xong
+Tutor C,routing,A3.6,7641,
+Tạo Quiz,UI,A3,846,Tới nút Nộp bài
+Bộ thẻ,UI,A3,330,Có cửa sổ ổn định tối thiểu 280 ms
+Bộ thẻ,UI,A3,324,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,A3,1860,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A3,1859,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A3,1886,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A3,1364,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,A3,1360,Đến khi nút đánh giá ẩn
+PDF,UI,B1.doc,605,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,B1.1,899,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B1.1,9036,Bấm đến khi hiển thị xong
+Tutor B,routing,B1.1,7828,
+PDF,UI,B1.cite1,510,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,B1.2,900,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B1.2,8795,Bấm đến khi hiển thị xong
+Tutor B,routing,B1.2,7625,
+Tutor C,DOM reveal,B1.3,298,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,B1.3,25577,Bấm đến khi hiển thị xong
+Tutor C,routing,B1.3,25016,
+Tutor A,DOM reveal,B1.4,292,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B1.4,744,Bấm đến khi hiển thị xong
+Tutor A,routing,B1.4,172,
+PDF,UI,B1.cite4,495,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,B1.5,902,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B1.5,9092,Bấm đến khi hiển thị xong
+Tutor B,routing,B1.5,7922,
+Tạo Quiz,UI,B1,7437,Tới nút Nộp bài
+Bộ thẻ,UI,B1,330,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,B1,1357,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B1,1354,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B1,1375,Đến khi nút đánh giá ẩn
+Bộ thẻ,UI,B1,324,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,B1,1377,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B1,1350,Đến khi nút đánh giá ẩn
+PDF,UI,B2.doc,555,"Đến URL blob, không gồm vẽ trang"
+Tutor A,DOM reveal,B2.1,243,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B2.1,719,Bấm đến khi hiển thị xong
+Tutor A,routing,B2.1,172,
+PDF,UI,B2.cite1,524,"Đến URL blob, không gồm vẽ trang"
+Tutor C,DOM reveal,B2.2,304,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,B2.2,13976,Bấm đến khi hiển thị xong
+Tutor C,routing,B2.2,13407,
+Tutor B,DOM reveal,B2.3,899,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B2.3,8843,Bấm đến khi hiển thị xong
+Tutor B,routing,B2.3,7640,
+Tutor A,DOM reveal,B2.4,199,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B2.4,696,Bấm đến khi hiển thị xong
+Tutor A,routing,B2.4,187,
+PDF,UI,B2.cite4,498,"Đến URL blob, không gồm vẽ trang"
+Tutor C,DOM reveal,B2.5,307,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,B2.5,20684,Bấm đến khi hiển thị xong
+Tutor C,routing,B2.5,20094,
+Tạo Quiz,UI,B2,7441,Tới nút Nộp bài
+Bộ thẻ,UI,B2,342,Có cửa sổ ổn định tối thiểu 280 ms
+Bộ thẻ,UI,B2,328,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,B2,1373,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B2,1344,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B2,1353,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B2,1368,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B2,1360,Đến khi nút đánh giá ẩn
+PDF,UI,B3.doc,597,"Đến URL blob, không gồm vẽ trang"
+Tutor A,DOM reveal,B3.1,255,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B3.1,717,Bấm đến khi hiển thị xong
+Tutor A,routing,B3.1,188,
+PDF,UI,B3.cite1,545,"Đến URL blob, không gồm vẽ trang"
+Tutor B,DOM reveal,B3.2,904,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B3.2,9039,Bấm đến khi hiển thị xong
+Tutor B,routing,B3.2,7843,
+Tutor A,DOM reveal,B3.3,220,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B3.3,737,Bấm đến khi hiển thị xong
+Tutor A,routing,B3.3,203,
+Tutor A,DOM reveal,B3.4,217,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor A,UI,B3.4,675,Bấm đến khi hiển thị xong
+Tutor A,routing,B3.4,187,
+Tutor B,DOM reveal,B3.5,914,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor B,UI,B3.5,8779,Bấm đến khi hiển thị xong
+Tutor B,routing,B3.5,7547,
+Tutor C,DOM reveal,B3.6,334,Từ mẫu đầu có nút hiện toàn bộ đến khi nút biến mất
+Tutor C,UI,B3.6,16173,Bấm đến khi hiển thị xong
+Tutor C,routing,B3.6,15531,
+Tạo Quiz,UI,B3,6942,Tới nút Nộp bài
+Bộ thẻ,UI,B3,344,Có cửa sổ ổn định tối thiểu 280 ms
+Bộ thẻ,UI,B3,331,Có cửa sổ ổn định tối thiểu 280 ms
+Ôn thẻ,UI,B3,1378,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B3,1872,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B3,1344,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B3,1359,Đến khi nút đánh giá ẩn
+Ôn thẻ,UI,B3,1360,Đến khi nút đánh giá ẩn
+Đọc kế hoạch,Next.js,1,280,200
+Hồ sơ Agent,Next.js,1,499,200
+Đọc kế hoạch,Next.js,2,255,200
+Hồ sơ Agent,Next.js,2,330,200
+Đọc kế hoạch,Next.js,3,249,200
+Hồ sơ Agent,Next.js,3,440,200
+Tutor chung,Next.js,1,22000,200
+Tutor chung,Next.js,2,29500,200
+Tutor chung,Next.js,3,360,200
+Tutor chung,Next.js,4,413,200
+Tutor chung,Next.js,5,397,200
+Tutor chung,Next.js,6,7900,200
+Tạo Quiz,Next.js,1,396,200
+Tutor chung,Next.js,7,348,200
+Mở lượt,Next.js,1,173,200
+Nộp Quiz,Next.js,1,251,200
+Đánh giá lại kế hoạch,Next.js,1,350,200
+Hồ sơ Agent,Next.js,4,284,200
+Đọc kế hoạch,Next.js,4,196,200
+Hồ sơ Agent,Next.js,5,326,200
+Xem giải thích,Next.js,1,10700,200
+Bộ thẻ,Next.js,1,225,200
+Ôn thẻ,Next.js,1,229,200
+Đánh giá lại kế hoạch,Next.js,2,302,200
+Hồ sơ Agent,Next.js,6,323,200
+Đọc kế hoạch,Next.js,5,193,200
+Hồ sơ Agent,Next.js,7,310,200
+Ôn thẻ,Next.js,2,219,200
+Đánh giá lại kế hoạch,Next.js,3,313,200
+Hồ sơ Agent,Next.js,8,317,200
+Đọc kế hoạch,Next.js,6,197,200
+Hồ sơ Agent,Next.js,9,271,200
+Ôn thẻ,Next.js,3,205,200
+Đánh giá lại kế hoạch,Next.js,4,317,200
+Hồ sơ Agent,Next.js,10,306,200
+Đọc kế hoạch,Next.js,7,163,200
+Hồ sơ Agent,Next.js,11,283,200
+Ôn thẻ,Next.js,4,201,200
+Đánh giá lại kế hoạch,Next.js,5,458,200
+Hồ sơ Agent,Next.js,12,359,200
+Đọc kế hoạch,Next.js,8,215,200
+Hồ sơ Agent,Next.js,13,321,200
+Ôn thẻ,Next.js,5,186,200
+Đánh giá lại kế hoạch,Next.js,6,338,200
+Hồ sơ Agent,Next.js,14,303,200
+Đọc kế hoạch,Next.js,9,178,200
+Hồ sơ Agent,Next.js,15,304,200
+Đọc kế hoạch,Next.js,10,252,200
+Hồ sơ Agent,Next.js,16,434,200
+Tutor chung,Next.js,8,19900,200
+Tutor chung,Next.js,9,7700,200
+Tutor chung,Next.js,10,15400,200
+Tutor chung,Next.js,11,13900,200
+Tutor chung,Next.js,12,8000,200
+Tạo Quiz,Next.js,2,333,200
+Mở lượt,Next.js,2,196,200
+Nộp Quiz,Next.js,2,259,200
+Đánh giá lại kế hoạch,Next.js,7,323,200
+Hồ sơ Agent,Next.js,17,292,200
+Đọc kế hoạch,Next.js,11,225,200
+Hồ sơ Agent,Next.js,18,370,200
+Xem giải thích,Next.js,2,14000,200
+Đọc kế hoạch,Next.js,12,328,200
+Hồ sơ Agent,Next.js,19,618,200
+Bộ thẻ,Next.js,2,304,200
+Ôn thẻ,Next.js,6,204,200
+Đánh giá lại kế hoạch,Next.js,8,341,200
+Hồ sơ Agent,Next.js,20,324,200
+Đọc kế hoạch,Next.js,13,171,200
+Hồ sơ Agent,Next.js,21,313,200
+Ôn thẻ,Next.js,7,183,200
+Đánh giá lại kế hoạch,Next.js,9,319,200
+Hồ sơ Agent,Next.js,22,331,200
+Đọc kế hoạch,Next.js,14,184,200
+Hồ sơ Agent,Next.js,23,335,200
+Ôn thẻ,Next.js,8,182,200
+Đánh giá lại kế hoạch,Next.js,10,335,200
+Hồ sơ Agent,Next.js,24,313,200
+Đọc kế hoạch,Next.js,15,186,200
+Hồ sơ Agent,Next.js,25,339,200
+Ôn thẻ,Next.js,9,205,200
+Đánh giá lại kế hoạch,Next.js,11,298,200
+Hồ sơ Agent,Next.js,26,346,200
+Đọc kế hoạch,Next.js,16,232,200
+Hồ sơ Agent,Next.js,27,427,200
+Ôn thẻ,Next.js,10,226,200
+Đánh giá lại kế hoạch,Next.js,12,365,200
+Hồ sơ Agent,Next.js,28,331,200
+Đọc kế hoạch,Next.js,17,171,200
+Hồ sơ Agent,Next.js,29,330,200
+Tutor chung,Next.js,13,20800,200
+Đọc kế hoạch,Next.js,18,209,200
+Hồ sơ Agent,Next.js,30,345,200
+Tutor chung,Next.js,14,8000,200
+Tutor chung,Next.js,15,17200,200
+Tutor chung,Next.js,16,7900,200
+Tutor chung,Next.js,17,336,200
+Tutor chung,Next.js,18,331,200
+Tutor chung,Next.js,19,7800,200
+Tạo Quiz,Next.js,3,387,200
+Mở lượt,Next.js,3,196,200
+Nộp Quiz,Next.js,3,227,200
+Đánh giá lại kế hoạch,Next.js,13,335,200
+Hồ sơ Agent,Next.js,31,306,200
+Đọc kế hoạch,Next.js,19,222,200
+Hồ sơ Agent,Next.js,32,311,200
+Xem giải thích,Next.js,3,6400,200
+Bộ thẻ,Next.js,3,211,200
+Bộ thẻ,Next.js,4,188,200
+Ôn thẻ,Next.js,11,242,200
+Đánh giá lại kế hoạch,Next.js,14,328,200
+Hồ sơ Agent,Next.js,33,287,200
+Đọc kế hoạch,Next.js,20,185,200
+Hồ sơ Agent,Next.js,34,295,200
+Ôn thẻ,Next.js,12,193,200
+Đánh giá lại kế hoạch,Next.js,15,354,200
+Hồ sơ Agent,Next.js,35,283,200
+Đọc kế hoạch,Next.js,21,165,200
+Hồ sơ Agent,Next.js,36,329,200
+Ôn thẻ,Next.js,13,186,200
+Đánh giá lại kế hoạch,Next.js,16,440,200
+Hồ sơ Agent,Next.js,37,383,200
+Đọc kế hoạch,Next.js,22,195,200
+Hồ sơ Agent,Next.js,38,336,200
+Ôn thẻ,Next.js,14,172,200
+Đánh giá lại kế hoạch,Next.js,17,310,200
+Hồ sơ Agent,Next.js,39,316,200
+Đọc kế hoạch,Next.js,23,180,200
+Hồ sơ Agent,Next.js,40,307,200
+Ôn thẻ,Next.js,15,171,200
+Đánh giá lại kế hoạch,Next.js,18,322,200
+Hồ sơ Agent,Next.js,41,287,200
+Đọc kế hoạch,Next.js,24,156,200
+Hồ sơ Agent,Next.js,42,276,200
+Đọc kế hoạch,Next.js,25,212,200
+Hồ sơ Agent,Next.js,43,367,200
+Đọc kế hoạch,Next.js,26,213,200
+Hồ sơ Agent,Next.js,44,282,200
+Tutor chung,Next.js,20,8100,200
+Tutor chung,Next.js,21,7800,200
+Tutor chung,Next.js,22,25200,200
+Tutor chung,Next.js,23,373,200
+Tutor chung,Next.js,24,8100,200
+Tạo Quiz,Next.js,4,7100,200
+Mở lượt,Next.js,4,186,200
+Nộp Quiz,Next.js,4,280,200
+Đánh giá lại kế hoạch,Next.js,19,267,200
+Hồ sơ Agent,Next.js,45,258,200
+Đọc kế hoạch,Next.js,27,211,200
+Hồ sơ Agent,Next.js,46,223,200
+Xem giải thích,Next.js,4,350,200
+Bộ thẻ,Next.js,5,193,200
+Ôn thẻ,Next.js,16,194,200
+Đánh giá lại kế hoạch,Next.js,20,245,200
+Hồ sơ Agent,Next.js,47,232,200
+Đọc kế hoạch,Next.js,28,169,200
+Hồ sơ Agent,Next.js,48,263,200
+Ôn thẻ,Next.js,17,194,200
+Hồ sơ Agent,Next.js,49,244,200
+Đọc kế hoạch,Next.js,29,204,200
+Hồ sơ Agent,Next.js,50,275,200
+Ôn thẻ,Next.js,18,198,200
+Hồ sơ Agent,Next.js,51,255,200
+Đọc kế hoạch,Next.js,30,178,200
+Hồ sơ Agent,Next.js,52,257,200
+Bộ thẻ,Next.js,6,222,200
+Ôn thẻ,Next.js,19,228,200
+Hồ sơ Agent,Next.js,53,234,200
+Đọc kế hoạch,Next.js,31,175,200
+Hồ sơ Agent,Next.js,54,233,200
+Ôn thẻ,Next.js,20,240,200
+Hồ sơ Agent,Next.js,55,227,200
+Đọc kế hoạch,Next.js,32,203,200
+Hồ sơ Agent,Next.js,56,249,200
+Đọc kế hoạch,Next.js,33,240,200
+Hồ sơ Agent,Next.js,57,321,200
+Tutor chung,Next.js,25,393,200
+Tutor chung,Next.js,26,13600,200
+Tutor chung,Next.js,27,7900,200
+Tutor chung,Next.js,28,410,200
+Tutor chung,Next.js,29,20300,200
+Tạo Quiz,Next.js,5,7000,200
+Mở lượt,Next.js,5,199,200
+Nộp Quiz,Next.js,5,263,200
+Hồ sơ Agent,Next.js,58,244,200
+Đọc kế hoạch,Next.js,34,176,200
+Hồ sơ Agent,Next.js,59,252,200
+Xem giải thích,Next.js,5,400,200
+Tạo kế hoạch,Next.js,1,1767,200
+Đọc kế hoạch,Next.js,35,185,200
+Hồ sơ Agent,Next.js,60,263,200
+Bộ thẻ,Next.js,7,176,200
+Bộ thẻ,Next.js,8,198,200
+Ôn thẻ,Next.js,21,219,200
+Đánh giá lại kế hoạch,Next.js,21,276,200
+Hồ sơ Agent,Next.js,61,291,200
+Đọc kế hoạch,Next.js,36,188,200
+Hồ sơ Agent,Next.js,62,238,200
+Ôn thẻ,Next.js,22,226,200
+Đánh giá lại kế hoạch,Next.js,22,242,200
+Hồ sơ Agent,Next.js,63,253,200
+Đọc kế hoạch,Next.js,37,165,200
+Hồ sơ Agent,Next.js,64,269,200
+Ôn thẻ,Next.js,23,198,200
+Đánh giá lại kế hoạch,Next.js,23,296,200
+Hồ sơ Agent,Next.js,65,252,200
+Đọc kế hoạch,Next.js,38,228,200
+Hồ sơ Agent,Next.js,66,256,200
+Ôn thẻ,Next.js,24,224,200
+Đánh giá lại kế hoạch,Next.js,24,290,200
+Hồ sơ Agent,Next.js,67,243,200
+Đọc kế hoạch,Next.js,39,186,200
+Hồ sơ Agent,Next.js,68,262,200
+Ôn thẻ,Next.js,25,201,200
+Đánh giá lại kế hoạch,Next.js,25,268,200
+Hồ sơ Agent,Next.js,69,275,200
+Đọc kế hoạch,Next.js,40,191,200
+Hồ sơ Agent,Next.js,70,244,200
+Đọc kế hoạch,Next.js,41,234,200
+Hồ sơ Agent,Next.js,71,336,200
+Tutor chung,Next.js,30,367,200
+Tutor chung,Next.js,31,8000,200
+Tutor chung,Next.js,32,420,200
+Tutor chung,Next.js,33,363,200
+Tutor chung,Next.js,34,7800,200
+Tutor chung,Next.js,35,15700,200
+Tạo Quiz,Next.js,6,6800,200
+Mở lượt,Next.js,6,227,200
+Nộp Quiz,Next.js,6,269,200
+Đánh giá lại kế hoạch,Next.js,26,274,200
+Hồ sơ Agent,Next.js,72,246,200
+Đọc kế hoạch,Next.js,42,212,200
+Hồ sơ Agent,Next.js,73,252,200
+Xem giải thích,Next.js,6,347,200
+Bộ thẻ,Next.js,9,201,200
+Bộ thẻ,Next.js,10,246,200
+Ôn thẻ,Next.js,26,197,200
+Đánh giá lại kế hoạch,Next.js,27,274,200
+Hồ sơ Agent,Next.js,74,239,200
+Đọc kế hoạch,Next.js,43,191,200
+Hồ sơ Agent,Next.js,75,230,200
+Ôn thẻ,Next.js,27,215,200
+Đánh giá lại kế hoạch,Next.js,28,294,200
+Hồ sơ Agent,Next.js,76,286,200
+Đọc kế hoạch,Next.js,44,203,200
+Hồ sơ Agent,Next.js,77,308,200
+Ôn thẻ,Next.js,28,194,200
+Đánh giá lại kế hoạch,Next.js,29,291,200
+Hồ sơ Agent,Next.js,78,282,200
+Đọc kế hoạch,Next.js,45,207,200
+Hồ sơ Agent,Next.js,79,277,200
+Ôn thẻ,Next.js,29,247,200
+Đánh giá lại kế hoạch,Next.js,30,295,200
+Hồ sơ Agent,Next.js,80,272,200
+Đọc kế hoạch,Next.js,46,173,200
+Hồ sơ Agent,Next.js,81,256,200
+Ôn thẻ,Next.js,30,209,200
+Đánh giá lại kế hoạch,Next.js,31,272,200
+Hồ sơ Agent,Next.js,82,288,200
+Đọc kế hoạch,Next.js,47,210,200
+Hồ sơ Agent,Next.js,83,237,200
+Đọc kế hoạch,Next.js,48,261,200
+Hồ sơ Agent,Next.js,84,400,200
+Đọc kế hoạch,Next.js,49,227,200
+Hồ sơ Agent,Next.js,85,277,200
+Đọc kế hoạch,Next.js,50,214,200
+Hồ sơ Agent,Next.js,86,308,200
+Đọc kế hoạch,Next.js,51,232,200
+Hồ sơ Agent,Next.js,87,394,200
+Đọc kế hoạch,Next.js,52,679,200
+Hồ sơ Agent,Next.js,88,1289,200
+Đọc kế hoạch,Next.js,53,322,200
+Hồ sơ Agent,Next.js,89,357,200
+Đọc kế hoạch,Next.js,54,390,200
+Hồ sơ Agent,Next.js,90,520,200

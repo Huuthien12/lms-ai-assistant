@@ -291,6 +291,34 @@ def test_single_reliable_wrong_answer_prioritizes_exact_approved_page_without_we
     assert publications.checked  # exact page, version and fingerprint were revalidated
 
 
+@pytest.mark.parametrize("key,page",[("INT1339-B03-r1",11),("INT1339-C05-r1",12)])
+def test_material_links_require_complete_reviewed_binding(key,page):
+    approved=REVIEWED_ITEMS[key]
+    pub=ApprovedPagePublications()
+    pub.document_id=approved["active_document_id"]
+    expected=(approved["active_source_id"],pub.document_id,approved["active_source_version"],
+              approved["active_source_content_hash"],page)
+    pub.reviewed_page_binding_is_active=lambda scope,binding: binding==expected and pub.active
+    service=PersonalizedLearningService(lambda:None,FakeArtifacts(),pub)
+    scope=SimpleNamespace(owner_ref="student-a",course_key="INT1339")
+    topic=approved["topic_id"]
+    source=dict(zip(("source_id","document_id","version","content_hash","page"),expected),
+                provenance_status="verified")
+    profile=reviewed_wrong_profile()
+    profile["under_assessed_topics"]=[{"topic":approved["topic_label"],"topic_id":topic}]
+    profile["wrong_answers"]=[dict(profile["wrong_answers"][0],topic_id=topic,
+                                   question_id=key,sources=[source])]
+    profile["recent_activity"]=[]
+    tasks=service.plan_tasks(scope,profile)
+    assert [t["task_type"] for t in tasks]==["review_material","tutor_review"]
+    assert all(t["source_materials"][0]["pages"]==page for t in tasks)
+    legacy={"tasks":[dict(t,source_materials=[]) for t in tasks]}
+    assert all(t["source_materials"][0]["pages"]==page for t in service.visible_plan(scope,legacy)["tasks"])
+    pub.active=False
+    assert not any(t["source_materials"] for t in service.visible_plan(scope,legacy)["tasks"])
+    assert not any(t["task_type"]=="review_material" for t in service.plan_tasks(scope,profile))
+
+
 def test_cold_start_chapter_materials_use_introductory_numeric_order():
     publications=FakePublications()
     publications.documents=lambda _scope:[

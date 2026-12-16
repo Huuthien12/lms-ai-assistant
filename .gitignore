@@ -100,3 +100,18 @@ out/
 .turbo/
 *.tsbuildinfo
 *.pdf
+
+# Local graduation demo backups and private evaluation captures
+/DeepTuTorBackUp/
+/deeptutor-venv-backup/
+/ui-backup-*/
+/.playwright-cli/
+/.acceptance-logs/
+/docs/final-evaluation/BASELINE_SNAPSHOT.json
+/docs/final-evaluation/evidence/
+/docs/final-quality-enhancement/auth-*.json
+/docs/final-*/sql-*.json
+/docs/final-content-expansion/git-*.txt
+/docs/final-content-expansion/hashes-*.json
+*.mdf
+*.ldf

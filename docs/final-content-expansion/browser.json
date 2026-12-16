@@ -1,0 +1,128 @@
+[
+  {
+    "who": "A",
+    "opened": "Chuong 1.pdf",
+    "page": 11,
+    "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+  },
+  {
+    "who": "A",
+    "opened": "Chuong 1.pdf",
+    "page": 11,
+    "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+  },
+  {
+    "who": "A",
+    "topic": "Tạm dừng",
+    "quiz": "DT-INT1339-01-018",
+    "card": "DT-FC-INT1339-01-021",
+    "label": "Chưa nhớ",
+    "mastery": null
+  },
+  {
+    "who": "A",
+    "opened": "Chuong 2.pdf",
+    "page": 1,
+    "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+  },
+  {
+    "who": "A",
+    "opened": "Chuong 2.pdf",
+    "page": 1,
+    "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+  },
+  {
+    "who": "A",
+    "topic": "Kiểm tra chuỗi",
+    "quiz": "DT-INT1339-02-017",
+    "card": "DT-FC-INT1339-02-022",
+    "label": "Khó nhớ",
+    "mastery": null
+  },
+  {
+    "who": "A",
+    "opened": "Chuong 3.pdf",
+    "page": 3,
+    "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+  },
+  {
+    "who": "A",
+    "opened": "Chuong 3.pdf",
+    "page": 3,
+    "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+  },
+  {
+    "who": "A",
+    "topic": "Chuỗi điều kiện",
+    "quiz": "DT-INT1339-03-016",
+    "card": "DT-FC-INT1339-03-022",
+    "label": "Nhớ tốt",
+    "mastery": null
+  },
+  {
+    "who": "B",
+    "opened": "S02_Web_Application_Architectures.pdf",
+    "page": 28,
+    "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+  },
+  {
+    "who": "B",
+    "opened": "S02_Web_Application_Architectures.pdf",
+    "page": 28,
+    "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+  },
+  {
+    "who": "B",
+    "topic": "Các lớp Clean Architecture",
+    "quiz": "DT-INT2001-04-017",
+    "card": "DT-FC-INT2001-04-022",
+    "label": "Rất dễ",
+    "mastery": null
+  },
+  {
+    "who": "B",
+    "opened": "S03_Restful_API_and_API_Design.pdf",
+    "page": 9,
+    "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+  },
+  {
+    "who": "B",
+    "opened": "S03_Restful_API_and_API_Design.pdf",
+    "page": 9,
+    "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+  },
+  {
+    "who": "B",
+    "topic": "Mã phản hồi",
+    "quiz": "DT-INT2001-05-016",
+    "card": "DT-FC-INT2001-05-021",
+    "label": "Chưa nhớ",
+    "mastery": null
+  },
+  {
+    "who": "B",
+    "opened": "S04_ASPNET10_Minimal_WebAPI.pdf",
+    "page": 7,
+    "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+  },
+  {
+    "who": "B",
+    "opened": "S04_ASPNET10_Minimal_WebAPI.pdf",
+    "page": 7,
+    "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+  },
+  {
+    "who": "B",
+    "topic": "Ánh xạ HTTP",
+    "quiz": "DT-INT2001-06-016",
+    "card": "DT-FC-INT2001-06-022",
+    "label": "Khó nhớ",
+    "mastery": null
+  },
+  {
+    "attempts": 6,
+    "answers": 6,
+    "reviews": 6,
+    "models": 0
+  }
+]

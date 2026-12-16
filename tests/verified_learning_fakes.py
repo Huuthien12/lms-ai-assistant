@@ -21,7 +21,14 @@ class LearningCursor(MemoryCursor):
                 for attempt in [s["attempts"].get(attempt_id,{})]
                 for definition in [s["definitions"].get(attempt.get("quiz_id"),())]
                 if attempt.get("course_id")==course and attempt.get("student_id")==student
-                and len(definition)>1 and definition[1] in topics]
+                and attempt["status"]=="SUBMITTED" and len(definition)>1 and (not topics or definition[1] in topics)]
+        elif statement.startswith("SELECT a.payload_json,r.rating,r.reviewed_at"):
+            self.result=[]
+            for (kind,card),(owner,course,payload) in s["bindings"].items():
+                if kind=="flashcard" and (owner,course)==values:
+                    latest=max((r for r in s["reviews"].values() if r[:2]==(owner,card)),
+                               key=lambda r:r[3],default=(None,)*4)
+                    self.result.append(Row((payload,latest[2],latest[3])))
         elif statement.startswith("SELECT a.attempt_id,d.topic,d.questions_json,x.question_id"):
             rows=[]
             for attempt_id,attempt in s["attempts"].items():
@@ -101,7 +108,7 @@ class LearningCursor(MemoryCursor):
                 self.result=matches[-1] if matches else None
             elif statement.startswith("SELECT TOP"):
                 kind,owner,course=values
-                self.result=[Row((identifier,row[2])) for (k,identifier),row in s["bindings"].items() if k==kind and row[:2]==(owner,course)]
+                self.result=[Row((identifier,row[2])) for (k,identifier),row in reversed(s["bindings"].items()) if k==kind and row[:2]==(owner,course)]
             elif statement.startswith("DELETE"):
                 owner,course=values
                 s["bindings"]={key:row for key,row in s["bindings"].items() if not (key[0]=="chat" and row[:2]==(owner,course))}

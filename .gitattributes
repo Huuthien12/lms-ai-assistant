@@ -1,0 +1,2 @@
+# The flashcard manifest verifies the SHA-256 of the exact authoring bytes.
+/DeepTutor_Flashcard_Bank_v1/flashcard_bank.json text eol=lf

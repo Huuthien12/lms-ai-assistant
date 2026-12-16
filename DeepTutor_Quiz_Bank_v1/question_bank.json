@@ -155,19 +155,19 @@
         },
         {
           "id": "B",
-          "text": "Vòng for và while"
+          "text": "Chỉ cần lời gọi tới chính hàm với cùng dữ liệu"
         },
         {
           "id": "C",
-          "text": "Đầu vào và in kết quả"
+          "text": "Chỉ cần trường hợp dừng, không gọi lại hàm"
         },
         {
           "id": "D",
-          "text": "Biến toàn cục và cục bộ"
+          "text": "Lời gọi lại và một vòng lặp bắt buộc"
         }
       ],
       "correct_option_id": "A",
-      "explanation": "Trường hợp dừng không tự gọi; bước đệ quy sử dụng chính khái niệm đó.",
+      "explanation": "Trường hợp dừng cho kết quả trực tiếp. Bước đệ quy phải đưa bài toán về gần điểm dừng, không bắt buộc dùng vòng lặp.",
       "source": {
         "filename": "5.pdf",
         "pdf_page": 8,
@@ -1267,7 +1267,7 @@
       "difficulty": "intermediate",
       "topic": "While",
       "type": "single_choice",
-      "question": "i=1; s=0; while i<=4: s+=i; i+=1. s cuối cùng là gì?",
+      "question": "Cho i = 1, s = 0. Khi i <= 4, mỗi lượt cộng i vào s rồi tăng i thêm 1. Giá trị cuối của s là bao nhiêu?",
       "options": [
         {
           "id": "A",
@@ -1287,7 +1287,7 @@
         }
       ],
       "correct_option_id": "C",
-      "explanation": "Cộng 1,2,3,4.",
+      "explanation": "Điều kiện <= giữ cả lượt i = 4. Tổng là 1 + 2 + 3 + 4 = 10. Nếu bỏ lượt cuối sẽ chỉ được 6.",
       "source": {
         "filename": "Chuong 3.pdf",
         "pdf_page": 9,
@@ -2041,7 +2041,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Controller"
+          "text": "Aggregate"
         },
         {
           "id": "B",
@@ -2053,11 +2053,11 @@
         },
         {
           "id": "D",
-          "text": "Cache hit"
+          "text": "Entity"
         }
       ],
       "correct_option_id": "C",
-      "explanation": "Bounded Context xác định ranh giới ngữ nghĩa.",
+      "explanation": "Bounded Context giới hạn nghĩa của thuật ngữ trong một mô hình. Entity và Value Object mô tả đối tượng bên trong ranh giới đó.",
       "source": {
         "filename": "S02_Web_Application_Architectures.pdf",
         "pdf_page": 26,
@@ -2461,23 +2461,23 @@
       "options": [
         {
           "id": "A",
-          "text": "Có, mã phản hồi phải giống nhau"
+          "text": "Có, hai mã phải giống nhau"
         },
         {
           "id": "B",
-          "text": "Không, trạng thái cuối vẫn là tài nguyên đã bị xóa"
+          "text": "Không, cả hai lần đều để tài nguyên ở trạng thái không còn tồn tại"
         },
         {
           "id": "C",
-          "text": "Không, vì DELETE là GET"
+          "text": "Không, vì 404 cũng là mã thành công như 204"
         },
         {
           "id": "D",
-          "text": "Có, DELETE phải safe"
+          "text": "Có, yêu cầu lũy đẳng không được thay đổi trạng thái lần đầu"
         }
       ],
       "correct_option_id": "B",
-      "explanation": "Idempotency nói về hiệu ứng dự kiến lên trạng thái, không đòi response giống nhau.",
+      "explanation": "Tính lũy đẳng xét hiệu ứng dự kiến của các yêu cầu giống nhau. Nó không đòi hỏi phản hồi giống nhau và khác tính an toàn.",
       "source": {
         "filename": "S03_Restful_API_and_API_Design.pdf",
         "pdf_page": 10,
@@ -2496,23 +2496,23 @@
       "options": [
         {
           "id": "A",
-          "text": "Cursor-based pagination"
+          "text": "Phân trang theo con trỏ (cursor)"
         },
         {
           "id": "B",
-          "text": "Tăng size vô hạn"
+          "text": "Tăng offset thêm đúng một trang sau mỗi lần đọc"
         },
         {
           "id": "C",
-          "text": "Dùng POST cho mọi lần đọc"
+          "text": "Giữ nguyên offset và chỉ tăng kích thước trang"
         },
         {
           "id": "D",
-          "text": "Bỏ phân trang"
+          "text": "Sắp xếp theo thời điểm rồi dùng số trang cố định"
         }
       ],
       "correct_option_id": "A",
-      "explanation": "Cursor trỏ vị trí thay vì chỉ dùng độ lệch.",
+      "explanation": "Con trỏ tiếp tục sau mốc đã đọc. Chèn một bản ghi trước mốc có thể làm lệch offset dù vẫn giữ thứ tự sắp xếp.",
       "source": {
         "filename": "S03_Restful_API_and_API_Design.pdf",
         "pdf_page": 13,
@@ -3091,11 +3091,11 @@
       "options": [
         {
           "id": "A",
-          "text": "DisableValidation()"
+          "text": "Chỉ khai báo HasApiVersion(1.0) trên tập hỗ trợ cả hai phiên bản"
         },
         {
           "id": "B",
-          "text": "AddScoped()"
+          "text": "Chỉ gắn WithApiVersionSet cho nhóm có cả v1 và v2"
         },
         {
           "id": "C",
@@ -3107,7 +3107,7 @@
         }
       ],
       "correct_option_id": "D",
-      "explanation": "MapToApiVersion liên kết endpoint với phiên bản đã cấu hình.",
+      "explanation": "Tập phiên bản mô tả các phiên bản được hỗ trợ. MapToApiVersion chọn phiên bản cho endpoint, còn WithTags chỉ nhóm theo nhãn.",
       "source": {
         "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
         "pdf_page": 15,
@@ -3126,26 +3126,2161 @@
       "options": [
         {
           "id": "A",
-          "text": "builder.Services.AddScoped<IRepo, Repo>() trước Build()"
+          "text": "Đăng ký builder.Services.AddScoped<IRepo, Repo>() trước Build()"
         },
         {
           "id": "B",
-          "text": "Gọi MapOpenApi()"
+          "text": "Chỉ thêm [FromServices] trước IRepo repo"
         },
         {
           "id": "C",
-          "text": "Thêm WithTags(\"Repo\")"
+          "text": "Chỉ đăng ký AddScoped<Repo>() rồi vẫn yêu cầu IRepo"
         },
         {
           "id": "D",
-          "text": "Đổi MapGet thành MapPost"
+          "text": "Gọi builder.Services.AddScoped<IRepo, Repo>() sau Build()"
         }
       ],
       "correct_option_id": "A",
-      "explanation": "Đăng ký interface và hiện thực trước khi xây dựng ứng dụng.",
+      "explanation": "Cần ánh xạ IRepo tới Repo trước khi xây ứng dụng. Chỉ định nguồn tham số hoặc chỉ đăng ký lớp cụ thể không tạo ánh xạ cho interface.",
       "source": {
         "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
         "pdf_page": 9,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-016",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "List append",
+      "type": "single_choice",
+      "question": "Sau khi chạy `a = [1]` rồi `a.append([2, 3])`, danh sách a có giá trị nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "id": "B",
+          "text": "[[2, 3], 1]"
+        },
+        {
+          "id": "C",
+          "text": "[1, [2, 3]]"
+        },
+        {
+          "id": "D",
+          "text": "[1, 3]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "append thêm một đối số vào cuối danh sách. Đối số là cả [2, 3] nên a có hai phần tử. [1, 2, 3] là kết quả nếu dùng extend.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 7,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-016",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Docstring",
+      "type": "single_choice",
+      "question": "Muốn người đọc biết mục đích của hàm mà không cần chạy thử, nên viết gì ở đầu thân hàm?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chuỗi mô tả công việc của hàm"
+        },
+        {
+          "id": "B",
+          "text": "Lệnh in lời hướng dẫn"
+        },
+        {
+          "id": "C",
+          "text": "Đối số mặc định chứa hướng dẫn"
+        },
+        {
+          "id": "D",
+          "text": "Lệnh trả chuỗi hướng dẫn"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Docstring mô tả hàm. In hoặc trả chuỗi làm thay đổi hành vi khi gọi, còn giá trị mặc định cung cấp dữ liệu cho tham số.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 4,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-017",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Logarit",
+      "type": "single_choice",
+      "question": "Sau import math, biểu thức nào tính logarit tự nhiên của số dương x?",
+      "options": [
+        {
+          "id": "A",
+          "text": "math.radians(x)"
+        },
+        {
+          "id": "B",
+          "text": "math.log(x)"
+        },
+        {
+          "id": "C",
+          "text": "math.log10(x)"
+        },
+        {
+          "id": "D",
+          "text": "math.sqrt(x)"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "log với một đối số dùng cơ số e. log10 dùng cơ số 10, sqrt lấy căn và radians đổi đơn vị góc.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 9,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-018",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Tạm dừng",
+      "type": "single_choice",
+      "question": "Muốn chương trình chờ hai giây giữa hai lần hiển thị sau import time, đặt lệnh nào ở giữa?",
+      "options": [
+        {
+          "id": "A",
+          "text": "time.sleep(2)"
+        },
+        {
+          "id": "B",
+          "text": "time.sleep(0.002)"
+        },
+        {
+          "id": "C",
+          "text": "time.sleep(2000)"
+        },
+        {
+          "id": "D",
+          "text": "time.sleep(1/2)"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "sleep nhận số giây. Các khoảng còn lại là 2000 giây, hai phần nghìn giây và nửa giây.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 11,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-019",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Đổi đơn vị góc",
+      "type": "single_choice",
+      "question": "Hàm nhận radian nhưng người dùng nhập 90 độ. Nên truyền giá trị nào sau import math?",
+      "options": [
+        {
+          "id": "A",
+          "text": "math.degrees(90)"
+        },
+        {
+          "id": "B",
+          "text": "90"
+        },
+        {
+          "id": "C",
+          "text": "math.radians(90)"
+        },
+        {
+          "id": "D",
+          "text": "math.radians(math.degrees(90))"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "radians đổi độ sang radian. degrees đổi ngược lại, còn hai phép đổi ngược chiều liên tiếp giữ nguyên giá trị số ban đầu.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 9,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-020",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Ngăn xếp hàm",
+      "type": "single_choice",
+      "question": "A gọi B, B gọi C. Sau khi C trả về bình thường, lệnh tiếp theo thuộc hàm nào nếu mỗi hàm còn việc phải làm?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hàm gọi A"
+        },
+        {
+          "id": "B",
+          "text": "Hàm A"
+        },
+        {
+          "id": "C",
+          "text": "Hàm C"
+        },
+        {
+          "id": "D",
+          "text": "Hàm B"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "B đang chờ trực tiếp kết quả của C nên tiếp tục trước A. C đã xong và nơi gọi A còn phải chờ A.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 4,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-021",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Đối số mặc định",
+      "type": "single_choice",
+      "question": "Với def phi(gia, them=5): return gia+them, lời gọi nào thiếu đối số bắt buộc?",
+      "options": [
+        {
+          "id": "A",
+          "text": "phi(5)"
+        },
+        {
+          "id": "B",
+          "text": "phi()"
+        },
+        {
+          "id": "C",
+          "text": "phi(0)"
+        },
+        {
+          "id": "D",
+          "text": "phi(5,0)"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Chỉ them có mặc định. Ba lời gọi có đối số đầu đều cấp gia, kể cả khi giá trị là 0.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 6,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-022",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Căn bậc hai",
+      "type": "single_choice",
+      "question": "Sau import math, math.sqrt(3*3 + 4*4) trả về giá trị nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "7.0"
+        },
+        {
+          "id": "B",
+          "text": "5.0"
+        },
+        {
+          "id": "C",
+          "text": "25.0"
+        },
+        {
+          "id": "D",
+          "text": "-5.0"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Tổng bình phương là 25, căn không âm là 5. Không cộng hai căn riêng và không lấy nghiệm âm.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 9,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-023",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Biến toàn cục",
+      "type": "single_choice",
+      "question": "Ban đầu g=4. Trong hàm tang có hai lệnh liên tiếp global g và g=g+2. Gọi tang() hai lần thì g bên ngoài bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "global khiến cả hai lần gán cùng cập nhật biến ngoài, từ 4 lên 6 rồi 8. Hai là mức tăng mỗi lần.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 5,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-024",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Giá trị trả về",
+      "type": "single_choice",
+      "question": "Hàm tinh(a,b,k) theo bài tập trả 0 nếu k không thuộc bốn phép toán. Với dấu cộng được xử lý đúng, tinh(9,3,'?') + tinh(1,1,'+') bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Lời gọi thứ nhất trả 0, lời gọi thứ hai trả 2, tổng là 2. Không dừng ở 0 và cũng không tự thay ? bằng phép chia hoặc cộng.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 12,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-01-025",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Hàm làm đối số",
+      "type": "single_choice",
+      "question": "def lap(f,x): return f(f(x)). Muốn lap(f,x) bằng 4*x+3 với mọi số nguyên x, chọn f nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "lambda t: 4*t+3"
+        },
+        {
+          "id": "B",
+          "text": "lambda t: t*2"
+        },
+        {
+          "id": "C",
+          "text": "lambda t: 2*t+1"
+        },
+        {
+          "id": "D",
+          "text": "lambda t: 2*t+3"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Áp dụng hai lần cho 2*(2*x+1)+1. Hệ số 4 ban đầu thành 16, còn cộng 3 hoặc không cộng ở mỗi lượt cho hằng số 9 hoặc 0.",
+      "source": {
+        "filename": "5.pdf",
+        "pdf_page": 7,
+        "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-017",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Kiểm tra chuỗi",
+      "type": "single_choice",
+      "question": "Muốn biết tên tệp s có kết thúc bằng '.pdf' hay không, dùng biểu thức nào trực tiếp trả về giá trị logic đúng yêu cầu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "s.endswith('.pdf')"
+        },
+        {
+          "id": "B",
+          "text": "s.count('.pdf')"
+        },
+        {
+          "id": "C",
+          "text": "s.find('.pdf')"
+        },
+        {
+          "id": "D",
+          "text": "s.startswith('.pdf')"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "endswith kiểm tra hậu tố. startswith xét đầu chuỗi, find cho vị trí và count cho số lần xuất hiện.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 1,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-018",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Chỉ số list",
+      "type": "single_choice",
+      "question": "Với a=[8,6,4,2], biểu thức nào đọc phần tử thứ ba từ trái sang khi dùng chỉ số không âm?",
+      "options": [
+        {
+          "id": "A",
+          "text": "a[3]"
+        },
+        {
+          "id": "B",
+          "text": "a[4]"
+        },
+        {
+          "id": "C",
+          "text": "a[2]"
+        },
+        {
+          "id": "D",
+          "text": "a[1]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Chỉ số bắt đầu từ 0 nên phần tử thứ ba có chỉ số 2. Các chỉ số 3 và 1 chỉ phần tử thứ tư và thứ hai, còn 4 vượt giới hạn.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 5,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-019",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Tra cứu từ điển",
+      "type": "single_choice",
+      "question": "Với diem={'An':8,'Bình':9}, biểu thức nào trả về riêng điểm của Bình?",
+      "options": [
+        {
+          "id": "A",
+          "text": "diem.keys()"
+        },
+        {
+          "id": "B",
+          "text": "diem[9]"
+        },
+        {
+          "id": "C",
+          "text": "diem['Bình']"
+        },
+        {
+          "id": "D",
+          "text": "diem.values()"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Tra theo tên là khóa. 9 là giá trị, còn values và keys cung cấp toàn bộ giá trị hoặc khóa.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 14,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-020",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Đảo thứ tự",
+      "type": "single_choice",
+      "question": "a=[3,1,2]. Sau a.reverse(), a là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[1,2,3]"
+        },
+        {
+          "id": "B",
+          "text": "[2,1,3]"
+        },
+        {
+          "id": "C",
+          "text": "[3,1,2]"
+        },
+        {
+          "id": "D",
+          "text": "[3,2,1]"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "reverse đổi hướng duyệt của dãy gốc bằng cách đảo tại chỗ. Hai dãy có thứ tự tăng hoặc giảm đòi hỏi sắp xếp, dãy gốc cũng thay đổi.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 8,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-021",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Bước cắt chuỗi",
+      "type": "single_choice",
+      "question": "Với s='ABCDE', muốn lấy 'ACE' bằng cách cắt từ đầu chuỗi, chọn biểu thức nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "s[0:5:2]"
+        },
+        {
+          "id": "B",
+          "text": "s[0:5:3]"
+        },
+        {
+          "id": "C",
+          "text": "s[1:5:2]"
+        },
+        {
+          "id": "D",
+          "text": "s[0:4:2]"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Cần vị trí 0, 2, 4. Bắt đầu ở 1 cho BD, dừng ở 4 mất E và bước 3 cho AD.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 2,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-022",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Tra cứu từ điển",
+      "type": "single_choice",
+      "question": "d={'x':2}. Sau d['x']=5 và d['y']=2, d có nội dung gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "{'x':2,'y':2}"
+        },
+        {
+          "id": "B",
+          "text": "{'x':5}"
+        },
+        {
+          "id": "C",
+          "text": "{'x':5,'y':2}"
+        },
+        {
+          "id": "D",
+          "text": "{'x':[2,5],'y':2}"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Gán khóa cũ thay giá trị, không tự gom thành list. Gán khóa mới thêm một cặp nên vẫn có cả x và y.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 15,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-023",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Phép toán tập hợp",
+      "type": "single_choice",
+      "question": "A={1,2,3}, B={2,4}. Phép nào cho đúng các phần tử thuộc B nhưng không thuộc A?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A.difference(B)"
+        },
+        {
+          "id": "B",
+          "text": "A.intersection(B)"
+        },
+        {
+          "id": "C",
+          "text": "A.union(B)"
+        },
+        {
+          "id": "D",
+          "text": "B.difference(A)"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Hiệu lấy phần riêng của tập đứng trước nên được {4}. Đảo chiều cho {1,3}, giao cho {2} và hợp giữ cả bốn phần tử.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 16,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-024",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Khóa sắp xếp",
+      "type": "single_choice",
+      "question": "cars=[{'year':2022},{'year':2018},{'year':2020}]. Cần xếp năm mới nhất trước. Lệnh nào đúng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "cars.reverse()"
+        },
+        {
+          "id": "B",
+          "text": "cars.sort(key=lambda c:c['year']%10,reverse=True)"
+        },
+        {
+          "id": "C",
+          "text": "cars.sort(key=lambda c:c['year'])"
+        },
+        {
+          "id": "D",
+          "text": "cars.sort(key=lambda c:c['year'],reverse=True)"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Dùng cả năm làm khóa và xếp giảm. Xếp tăng hoặc chỉ xếp giảm theo chữ số cuối đều đưa 2018 lên đầu, đảo danh sách gốc lại đưa 2020 lên đầu.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 9,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-02-025",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Hàng ma trận",
+      "type": "single_choice",
+      "question": "Mỗi lượt của vòng lặp ngoài tạo mới row=[0,0] rồi đưa row vào a ban đầu rỗng. Sau ba lượt và a[1][0]=7, cột đầu của a là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[0,0,0]"
+        },
+        {
+          "id": "B",
+          "text": "[7,7,7]"
+        },
+        {
+          "id": "C",
+          "text": "[0,7,0]"
+        },
+        {
+          "id": "D",
+          "text": "[7,0,0]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Mỗi lượt tạo một hàng riêng. Chỉ hàng chỉ số 1 đổi ở cột 0, không phải hàng đầu, cả ba hàng hay không hàng nào.",
+      "source": {
+        "filename": "Chuong 2.pdf",
+        "pdf_page": 10,
+        "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-016",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Chuỗi điều kiện",
+      "type": "single_choice",
+      "question": "Trong chuỗi if/elif/else, khối else được chọn khi nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Riêng điều kiện if sai là đủ"
+        },
+        {
+          "id": "B",
+          "text": "Sau mỗi nhánh đúng"
+        },
+        {
+          "id": "C",
+          "text": "Điều kiện elif cuối đúng"
+        },
+        {
+          "id": "D",
+          "text": "Mọi điều kiện trước đều sai"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Chỉ khi không nhánh nào trước đó được chọn mới tới else. if sai vẫn có thể dẫn tới elif đúng và nhánh đúng kết thúc việc chọn.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 3,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-017",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "So sánh",
+      "type": "single_choice",
+      "question": "Với x là số nguyên, biểu thức nào kiểm tra x khác 0?",
+      "options": [
+        {
+          "id": "A",
+          "text": "x < 0"
+        },
+        {
+          "id": "B",
+          "text": "x == 0"
+        },
+        {
+          "id": "C",
+          "text": "x != 0"
+        },
+        {
+          "id": "D",
+          "text": "x > 0"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "!= chấp nhận cả số âm và dương. Dấu == chỉ nhận 0, mỗi bất đẳng thức còn lại bỏ mất một phía.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 2,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-018",
+      "course_code": "INT1339",
+      "difficulty": "basic",
+      "topic": "Chọn vòng lặp",
+      "type": "single_choice",
+      "question": "Muốn duyệt lần lượt từng phần tử của dãy ds mà không tự quản lý chỉ số, dùng tiêu đề nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "while ds:"
+        },
+        {
+          "id": "B",
+          "text": "while x in ds:"
+        },
+        {
+          "id": "C",
+          "text": "for x in range(len(ds)):"
+        },
+        {
+          "id": "D",
+          "text": "for x in ds:"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "for in trên ds lấy từng giá trị. range ở đây cho chỉ số, hai điều kiện while không tự lấy phần tử kế tiếp.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 9,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-019",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Lệnh pass",
+      "type": "single_choice",
+      "question": "x=1. Nếu x>0 thì thực hiện pass, ngược lại gán x=5. Sau cả khối rẽ nhánh có x+=2. Kết quả là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Điều kiện đúng nên pass không đổi x và bỏ qua else. Lệnh sau khối vẫn cộng 2.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 4,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-020",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Biểu thức điều kiện",
+      "type": "single_choice",
+      "question": "Cần chọn số nhỏ hơn trong hai số thực hữu hạn khác nhau a,b. Biểu thức nào luôn đúng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "b if a<b else a"
+        },
+        {
+          "id": "B",
+          "text": "b if a<0 else a"
+        },
+        {
+          "id": "C",
+          "text": "a if a<b else b"
+        },
+        {
+          "id": "D",
+          "text": "a if a>0 else b"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Chọn a khi a nhỏ hơn, ngược lại chọn b. Đảo hai nhánh sẽ lấy số lớn hơn. Chỉ xét dấu của a không cho biết thứ tự giữa a và b.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 5,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-021",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Kiểm tra biên",
+      "type": "single_choice",
+      "question": "Chương trình chỉ nhận n trong [1,100]. Nếu lần lượt có các giá trị 101, 0, 100, 8 thì giá trị nào được nhận đầu tiên?",
+      "options": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "101"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "101 vượt trần, 0 dưới sàn. 100 nằm ngay biên hợp lệ nên chương trình không cần đọc 8.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 8,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-022",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Bước nhảy range",
+      "type": "single_choice",
+      "question": "Vì sao list(range(2,8,-1)) rỗng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "8 bị loại nên 2 cũng bị loại"
+        },
+        {
+          "id": "B",
+          "text": "Python không cho phép bước âm"
+        },
+        {
+          "id": "C",
+          "text": "Hai cận đều dương nên phải dùng bước chẵn"
+        },
+        {
+          "id": "D",
+          "text": "Bước âm nhưng điểm đầu nhỏ hơn điểm dừng"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Muốn đi xuống, giá trị đầu phải lớn hơn cận dừng. Bước âm hợp lệ, tính chẵn lẻ và việc loại điểm dừng không quyết định hướng.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 10,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-023",
+      "course_code": "INT1339",
+      "difficulty": "intermediate",
+      "topic": "Chuỗi điều kiện",
+      "type": "single_choice",
+      "question": "Với x=12, nếu x>0 thì gán y=1, elif x>10 thì gán y=2, else gán y=3. Sau chuỗi này y là bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Nhánh đầu đúng nên nhánh chặt hơn phía sau không được xét. else cũng bị bỏ qua và không có lệnh sao chép x.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 3,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-024",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Hoàn tất vòng for",
+      "type": "single_choice",
+      "question": "Tìm số âm bằng cách duyệt for và break ngay khi gặp số âm. Nếu danh sách rỗng, lệnh in trong else của for chạy mấy lần?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không lần nào"
+        },
+        {
+          "id": "B",
+          "text": "Một lần"
+        },
+        {
+          "id": "C",
+          "text": "Phát sinh lỗi do không có phần tử"
+        },
+        {
+          "id": "D",
+          "text": "Hai lần"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Không có lượt nào nhưng vòng for vẫn kết thúc không qua break. Khối else chạy một lần sau vòng, không cần truy cập phần tử.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 14,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-025",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Vòng lặp lồng",
+      "type": "single_choice",
+      "question": "Với i chạy range(4), mỗi lần j chạy range(i), thân vòng trong được thực hiện tổng cộng bao nhiêu lần?",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Số lượt là 0+1+2+3. Bốn chỉ đếm vòng ngoài, mười tính cả j=i, còn mười sáu giả định cận trong cố định.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 15,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT1339-03-026",
+      "course_code": "INT1339",
+      "difficulty": "advanced",
+      "topic": "Thoát vòng lặp",
+      "type": "single_choice",
+      "question": "Trong vòng for duyệt [3,5,2,4], mỗi lượt kiểm tra nếu x chẵn thì break, nếu không thì cộng x vào s ban đầu bằng 0. Cuối cùng s bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Đã cộng 3 và 5 thì gặp 2 và thoát trước phép cộng. Không cộng 2 hay 4, cũng không dừng sau 3.",
+      "source": {
+        "filename": "Chuong 3.pdf",
+        "pdf_page": 11,
+        "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-016",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Chiến lược cache",
+      "type": "single_choice",
+      "question": "Chiến lược nào trong bài ghi đồng thời vào cache và cơ sở dữ liệu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Write-through"
+        },
+        {
+          "id": "B",
+          "text": "Cache-aside khi đọc trượt"
+        },
+        {
+          "id": "C",
+          "text": "Chỉ ghi DB và đợi lần đọc sau"
+        },
+        {
+          "id": "D",
+          "text": "Cache-aside khi đọc trúng"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Write-through cập nhật cả hai nơi khi ghi. Hit và miss mô tả đường đọc, còn chỉ ghi DB trì hoãn việc cập nhật cache.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 24,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-017",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Các lớp Clean Architecture",
+      "type": "single_choice",
+      "question": "Theo sơ đồ bốn lớp, Controller chuyển dữ liệu đầu vào cho Use Case thuộc lớp nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Application"
+        },
+        {
+          "id": "B",
+          "text": "Domain"
+        },
+        {
+          "id": "C",
+          "text": "Interface Adapters"
+        },
+        {
+          "id": "D",
+          "text": "Infrastructure & UI"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Adapter chuyển đổi dữ liệu. Domain chứa quy tắc, Application điều phối ca sử dụng và lớp ngoài cùng chứa công nghệ cụ thể.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 28,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-018",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Aggregate",
+      "type": "single_choice",
+      "question": "Trong DDD, tên gọi nào chỉ một nhóm Entity và Value Object được quản lý như một đơn vị?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Entity"
+        },
+        {
+          "id": "B",
+          "text": "Value Object"
+        },
+        {
+          "id": "C",
+          "text": "Bounded Context"
+        },
+        {
+          "id": "D",
+          "text": "Aggregate"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Aggregate gom các đối tượng. Context xác định phạm vi ý nghĩa, còn Entity và Value Object là các thành phần có thể nằm trong nhóm.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 25,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-019",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Giới hạn Client-Server",
+      "type": "single_choice",
+      "question": "Chỉ biết hệ thống dùng Client-Server. Kết luận nào về server có thể rút ra từ mô hình này?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Server phải triển khai nhiều dịch vụ"
+        },
+        {
+          "id": "B",
+          "text": "Server bắt buộc có hai mô hình đọc và ghi"
+        },
+        {
+          "id": "C",
+          "text": "Server phải chia thành ba lớp"
+        },
+        {
+          "id": "D",
+          "text": "Server có thể phục vụ nhiều client"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Nhiều client có thể dùng chung server. Phân lớp, chia dịch vụ và CQRS là những lựa chọn tổ chức bên trong mà sơ đồ hai phía không quyết định.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 7,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-020",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Kiểm thử MVP",
+      "type": "single_choice",
+      "question": "Muốn kiểm thử View riêng trong MVP theo cách nêu ở bài, thay thành phần nào bằng đối tượng giả tương tác trực tiếp với View?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Repository"
+        },
+        {
+          "id": "B",
+          "text": "Model phía sau Presenter"
+        },
+        {
+          "id": "C",
+          "text": "Presenter"
+        },
+        {
+          "id": "D",
+          "text": "Cơ sở dữ liệu"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "View làm việc qua Presenter nên có thể mô phỏng Presenter. Thay các thành phần phía sau vẫn để logic điều phối thật tham gia.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 18,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-021",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Ràng buộc MVVM",
+      "type": "single_choice",
+      "question": "Trong MVVM, giá trị của ViewModel đã đổi đúng nhưng giao diện không cập nhật. Nên kiểm tra trước mối nối nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Binding giữa View và ViewModel"
+        },
+        {
+          "id": "B",
+          "text": "Liên kết Presenter với View thụ động"
+        },
+        {
+          "id": "C",
+          "text": "Đồng bộ hai DB của CQRS"
+        },
+        {
+          "id": "D",
+          "text": "Truy vấn của Repository"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Binding chịu trách nhiệm đồng bộ và có thể khó gỡ lỗi. Dữ liệu đã tới ViewModel nên chưa có căn cứ sửa kho dữ liệu, còn Presenter thuộc MVP.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 20,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-022",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Mở rộng nguyên khối",
+      "type": "single_choice",
+      "question": "Chỉ phần xuất báo cáo bị quá tải trong ứng dụng nguyên khối. Hạn chế nào liên quan trực tiếp đến việc tăng tài nguyên?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Khó dùng chung Model giữa các View"
+        },
+        {
+          "id": "B",
+          "text": "Phải đồng bộ hai kho đọc và ghi"
+        },
+        {
+          "id": "C",
+          "text": "Phải chuyển mọi yêu cầu qua ESB"
+        },
+        {
+          "id": "D",
+          "text": "Khó tăng riêng năng lực của phần báo cáo"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Đơn vị triển khai chung gây khó khi chỉ muốn mở rộng một phần. MVC, hai kho dữ liệu và ESB không phải yêu cầu của nguyên khối.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 11,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-023",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Kết dính và phụ thuộc",
+      "type": "single_choice",
+      "question": "Nhóm đã gom các quy tắc tính phí vào cùng mô-đun nhưng mô-đun vẫn biết chi tiết nội bộ nhiều hệ thống khác. Nhận xét nào sát nhất?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đã giảm phụ thuộc chỉ nhờ gom mã"
+        },
+        {
+          "id": "B",
+          "text": "Cả hai mục tiêu tự đạt khi dùng chung một mô-đun"
+        },
+        {
+          "id": "C",
+          "text": "Đã cải thiện kết dính nhưng còn phụ thuộc chặt"
+        },
+        {
+          "id": "D",
+          "text": "Kết dính giảm vì quy tắc cùng loại ở gần nhau"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Gom logic liên quan cải thiện cohesion. Biết chi tiết bên ngoài vẫn tạo coupling nên không thể suy ra cả hai từ vị trí mã.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 5,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-024",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Tách đọc ghi",
+      "type": "single_choice",
+      "question": "Một truy vấn xem đơn hàng đồng thời đánh dấu đơn đã đọc. Muốn giữ đúng nguyên tắc Query của CQRS mà vẫn lưu dấu đã đọc, nên làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chuyển cờ sang bảng khác rồi ghi từ Query"
+        },
+        {
+          "id": "B",
+          "text": "Giữ cập nhật trong Query vì không đổi giá tiền"
+        },
+        {
+          "id": "C",
+          "text": "Đổi tên Query thành GetOrder và giữ xử lý"
+        },
+        {
+          "id": "D",
+          "text": "Tách cập nhật thành Command, giữ Query chỉ đọc"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Ghi cờ vẫn đổi trạng thái dù bảng, tên hàm hay giá tiền thế nào. Command đảm nhiệm thay đổi, Query chỉ đọc.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 33,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-04-025",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Kỷ luật phân lớp",
+      "type": "single_choice",
+      "question": "Quy ước dự án yêu cầu giao diện qua nghiệp vụ rồi mới tới dữ liệu. Màn hình mới gọi thẳng lớp dữ liệu để bỏ qua kiểm tra giá. Sửa thế nào để khôi phục đúng luồng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cho lớp dữ liệu gọi ngược màn hình để hỏi giá"
+        },
+        {
+          "id": "B",
+          "text": "Chép kiểm tra giá lên màn hình rồi vẫn gọi thẳng"
+        },
+        {
+          "id": "C",
+          "text": "Giữ đường tắt nhưng đặt tên hàm là Validate"
+        },
+        {
+          "id": "D",
+          "text": "Chuyển yêu cầu qua nghiệp vụ để kiểm tra giá trước khi lưu"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Phải khôi phục đường đi qua lớp nghiệp vụ. Chép luật hoặc đổi tên vẫn gọi tắt, còn gọi ngược làm tầng dữ liệu phụ thuộc giao diện.",
+      "source": {
+        "filename": "S02_Web_Application_Architectures.pdf",
+        "pdf_page": 9,
+        "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-016",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Mã phản hồi",
+      "type": "single_choice",
+      "question": "Mã nào diễn đạt thành công và không có nội dung phản hồi theo bảng HTTP?",
+      "options": [
+        {
+          "id": "A",
+          "text": "204"
+        },
+        {
+          "id": "B",
+          "text": "201"
+        },
+        {
+          "id": "C",
+          "text": "304"
+        },
+        {
+          "id": "D",
+          "text": "404"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "204 là No Content. 201 nhấn mạnh tạo mới, 304 báo chưa thay đổi và 404 báo không tìm thấy.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 9,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-017",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Ràng buộc REST",
+      "type": "single_choice",
+      "question": "Ràng buộc nào yêu cầu phản hồi cho biết có thể lưu đệm hay không?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Uniform Interface"
+        },
+        {
+          "id": "B",
+          "text": "Layered System"
+        },
+        {
+          "id": "C",
+          "text": "Cacheable"
+        },
+        {
+          "id": "D",
+          "text": "Stateless"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Cacheable nói về tái sử dụng phản hồi. Ba ràng buộc kia lần lượt liên quan phiên, tầng trung gian và giao diện chung.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 4,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-018",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Mức Richardson",
+      "type": "single_choice",
+      "question": "Trong mô hình Richardson, thay đổi chính từ mức 0 lên mức 1 là gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chuẩn hóa đầy đủ HTTP verb và status"
+        },
+        {
+          "id": "B",
+          "text": "Gom thao tác về một endpoint RPC"
+        },
+        {
+          "id": "C",
+          "text": "Thêm liên kết hành động vào phản hồi"
+        },
+        {
+          "id": "D",
+          "text": "Phân tách URI theo tài nguyên"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Mức 1 phân biệt tài nguyên. Verb và status là bước lên mức 2, hypermedia là mức 3 và endpoint RPC chung mô tả mức 0.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 5,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-019",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Định dạng HTTP",
+      "type": "single_choice",
+      "question": "Client gửi Accept: application/json. Khi đọc phản hồi, cần nhìn trường nào để biết kiểu dữ liệu server khai báo cho phần thân?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Content-Type trong yêu cầu"
+        },
+        {
+          "id": "B",
+          "text": "Content-Type của phản hồi"
+        },
+        {
+          "id": "C",
+          "text": "X-Api-Version trong yêu cầu"
+        },
+        {
+          "id": "D",
+          "text": "Accept trong yêu cầu"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Content-Type mô tả nội dung của thông điệp chứa nó. Accept chỉ nêu mong muốn, header phiên bản không cho biết kiểu dữ liệu.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 11,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-020",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Vị trí phiên bản",
+      "type": "single_choice",
+      "question": "Cách nào đặt phiên bản 2 trong phần đường dẫn theo mẫu của slide?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/api/v2/todos"
+        },
+        {
+          "id": "B",
+          "text": "/todos kèm X-Api-Version: 2"
+        },
+        {
+          "id": "C",
+          "text": "/todos?v=2"
+        },
+        {
+          "id": "D",
+          "text": "/todos?version=2"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "v2 là đoạn đường dẫn. Hai cách sau dấu hỏi dùng query, còn X-Api-Version là header.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 14,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-021",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "An toàn HTTP",
+      "type": "single_choice",
+      "question": "Dựa vào bảng trong bài, nhận định nào về PUT là đúng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không thay đổi tài nguyên nên luôn an toàn"
+        },
+        {
+          "id": "B",
+          "text": "Mỗi lần lặp đều phải tạo tài nguyên mới"
+        },
+        {
+          "id": "C",
+          "text": "Có thể thay đổi tài nguyên nhưng lặp cùng yêu cầu có cùng tác động dự kiến"
+        },
+        {
+          "id": "D",
+          "text": "Tính lũy đẳng luôn tùy cách cài đặt giống PATCH trong bảng"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "PUT thay thế trạng thái nên không safe nhưng idempotent. Không có yêu cầu tạo mới mỗi lần và dòng phụ thuộc hiện thực trong bảng là PATCH.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 10,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-022",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Chi tiết lỗi",
+      "type": "single_choice",
+      "question": "Ví dụ Invalid ID dùng TypedResults.Problem với statusCode 400. Cặp trường nào trong nội dung lỗi biểu thị tiêu đề và mã HTTP tương ứng?",
+      "options": [
+        {
+          "id": "A",
+          "text": "detail và status"
+        },
+        {
+          "id": "B",
+          "text": "title và statusCode"
+        },
+        {
+          "id": "C",
+          "text": "type và detail"
+        },
+        {
+          "id": "D",
+          "text": "title và status"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "ProblemDetails dùng title và status. statusCode là tên tham số trong lời gọi, type chỉ loại và detail mô tả chi tiết.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 15,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-023",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Thông tin phân trang",
+      "type": "single_choice",
+      "question": "Với page=2, size=20 và total=87 theo mẫu, total diễn đạt gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Số trang còn lại"
+        },
+        {
+          "id": "B",
+          "text": "Vị trí bắt đầu của trang hiện tại"
+        },
+        {
+          "id": "C",
+          "text": "Số mục của cả tập kết quả"
+        },
+        {
+          "id": "D",
+          "text": "Số phần tử trên trang thứ hai"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "total đếm toàn bộ mục phù hợp. size giới hạn số mục mỗi trang, page chỉ trang hiện tại và 87 không phải số trang hay độ lệch.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 13,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-024",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Kết hợp bộ lọc",
+      "type": "single_choice",
+      "question": "Muốn tìm từ hoc trong các todo đã xong, giữ endpoint chung và tên tham số của bài. Chọn yêu cầu nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "GET /todos?search=done&status=hoc"
+        },
+        {
+          "id": "B",
+          "text": "GET /todos?status=done?search=hoc"
+        },
+        {
+          "id": "C",
+          "text": "GET /todos/done/search/hoc"
+        },
+        {
+          "id": "D",
+          "text": "GET /todos?status=done&search=hoc"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Dùng hai cặp tên và giá trị nối bằng &. Đảo tham số sai nghĩa, thêm đoạn đường dẫn đổi endpoint và dấu hỏi thứ hai không tách cặp query.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 12,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-05-025",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Quy ước URI",
+      "type": "single_choice",
+      "question": "Thiết kế URI cho một tài nguyên có ID 42 trong bộ sưu tập user profiles. Cách nào đồng thời đúng quy ước đặt từ ghép, định danh và định dạng trong bài?",
+      "options": [
+        {
+          "id": "A",
+          "text": "/userProfiles/42"
+        },
+        {
+          "id": "B",
+          "text": "/user-profiles/42.json"
+        },
+        {
+          "id": "C",
+          "text": "/user-profiles?id=42"
+        },
+        {
+          "id": "D",
+          "text": "/user-profiles/42"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Dùng chữ thường có gạch nối, đặt ID trên đường dẫn và bỏ đuôi tệp. Ba lựa chọn khác vi phạm lần lượt từng quy ước.",
+      "source": {
+        "filename": "S03_Restful_API_and_API_Design.pdf",
+        "pdf_page": 7,
+        "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-016",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Ánh xạ HTTP",
+      "type": "single_choice",
+      "question": "Trong ví dụ CRUD, phương thức nào gắn handler Update với yêu cầu PUT?",
+      "options": [
+        {
+          "id": "A",
+          "text": "MapGet"
+        },
+        {
+          "id": "B",
+          "text": "MapPut"
+        },
+        {
+          "id": "C",
+          "text": "MapDelete"
+        },
+        {
+          "id": "D",
+          "text": "MapPost"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "MapPut tiếp nhận PUT. Các phương thức còn lại gắn lần lượt với POST, GET và DELETE, bất kể tên handler.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 7,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-017",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Nguồn tham số",
+      "type": "single_choice",
+      "question": "Muốn chỉ định rõ tham số được đọc từ phần thân JSON của yêu cầu, dùng attribute nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "[FromRoute]"
+        },
+        {
+          "id": "B",
+          "text": "[FromQuery]"
+        },
+        {
+          "id": "C",
+          "text": "[FromBody]"
+        },
+        {
+          "id": "D",
+          "text": "[FromServices]"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Body chứa dữ liệu JSON gửi lên. Route lấy trên đường dẫn, Query lấy sau dấu hỏi và Services dùng container DI.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 8,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-018",
+      "course_code": "INT2001",
+      "difficulty": "basic",
+      "topic": "Định dạng OpenAPI",
+      "type": "single_choice",
+      "question": "Ngoài JSON, định dạng tài liệu nào được minh họa bằng đường dẫn thứ hai của MapOpenApi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "HTML"
+        },
+        {
+          "id": "B",
+          "text": "YAML"
+        },
+        {
+          "id": "C",
+          "text": "XML"
+        },
+        {
+          "id": "D",
+          "text": "CSV"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Đường dẫn thứ hai kết thúc bằng .yaml. HTML thường dùng cho giao diện, XML và CSV không xuất hiện trong ví dụ ánh xạ tài liệu.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 13,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-019",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Thứ tự khởi tạo",
+      "type": "single_choice",
+      "question": "Sau WebApplication.CreateBuilder(args), cần làm gì để có biến app trước khi gọi app.MapGet trong ví dụ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "var app = builder.Build();"
+        },
+        {
+          "id": "B",
+          "text": "var app = builder.Logging;"
+        },
+        {
+          "id": "C",
+          "text": "var app = builder.Configuration;"
+        },
+        {
+          "id": "D",
+          "text": "var app = builder.Services;"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Build tạo WebApplication. Ba thuộc tính kia dùng để cấu hình dịch vụ, cấu hình ứng dụng và ghi log, không phải ứng dụng nhận route.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 6,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-020",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Phản hồi có kiểu",
+      "type": "single_choice",
+      "question": "repo.Find(id) đã tìm được todo t. Theo mẫu của bài, biểu thức nào trả thành công 200 kèm chính dữ liệu đó?",
+      "options": [
+        {
+          "id": "A",
+          "text": "TypedResults.Ok(t)"
+        },
+        {
+          "id": "B",
+          "text": "TypedResults.Created(\"/todos/1\", t)"
+        },
+        {
+          "id": "C",
+          "text": "TypedResults.NotFound()"
+        },
+        {
+          "id": "D",
+          "text": "TypedResults.BadRequest(t)"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Ok trả 200 cùng t. NotFound báo thiếu, BadRequest báo yêu cầu lỗi và Created diễn đạt tạo mới.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 11,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-021",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Chọn dịch vụ",
+      "type": "single_choice",
+      "question": "Có nhiều hiện thực của cùng một interface và cần phân biệt chúng bằng khóa. Bài giới thiệu cơ chế nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đổi tất cả sang AddSingleton"
+        },
+        {
+          "id": "B",
+          "text": "Đổi tất cả sang AddTransient"
+        },
+        {
+          "id": "C",
+          "text": "Đổi tất cả sang AddScoped"
+        },
+        {
+          "id": "D",
+          "text": "Keyed Services"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "Keyed Services phân biệt theo khóa. Ba cách đăng ký vòng đời tự chúng không cung cấp khóa lựa chọn.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 9,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-022",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Luồng sự kiện",
+      "type": "single_choice",
+      "question": "SSE trong bài có đáp ứng trực tiếp yêu cầu cả hai phía cùng đẩy sự kiện qua chính luồng SSE không?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không, vì luồng chỉ đi từ client tới server"
+        },
+        {
+          "id": "B",
+          "text": "Có, nếu trả nhiều phần tử bất đồng bộ"
+        },
+        {
+          "id": "C",
+          "text": "Có, nếu đổi kiểu phần tử sang chuỗi"
+        },
+        {
+          "id": "D",
+          "text": "Không, luồng này đi từ server tới client"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "SSE truyền một chiều từ server. Đổi kiểu hay số phần tử không tạo kênh ngược, còn chiều client tới server đã bị đảo.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 17,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-023",
+      "course_code": "INT2001",
+      "difficulty": "intermediate",
+      "topic": "Chuỗi filter",
+      "type": "single_choice",
+      "question": "Trong filter có var r = await next(ctx); return r; muốn ghi log sau khi phần xử lý phía sau thành công và trả nguyên kết quả, đặt lệnh log ở đâu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sau return r trong cùng khối"
+        },
+        {
+          "id": "B",
+          "text": "Giữa await next(ctx) đã hoàn tất và return r"
+        },
+        {
+          "id": "C",
+          "text": "Thay lời gọi next(ctx) bằng lệnh log"
+        },
+        {
+          "id": "D",
+          "text": "Ngay trước khi gọi next(ctx)"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "await chờ phần tiếp theo xong. Ghi trước là quá sớm, sau return không chạy, còn bỏ next sẽ chặn luồng xử lý.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 16,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-024",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Tiền tố nhóm",
+      "type": "single_choice",
+      "question": "Đã có var todos = app.MapGroup(\"/todos\");. Cách nào tạo đúng GET /todos/{id} và kế thừa cấu hình nhóm, với GetOne là handler hợp lệ?",
+      "options": [
+        {
+          "id": "A",
+          "text": "todos.MapGet(\"/{id}\", GetOne);"
+        },
+        {
+          "id": "B",
+          "text": "app.MapGet(\"/{id}\", GetOne);"
+        },
+        {
+          "id": "C",
+          "text": "todos.MapGet(\"/todos/{id}\", GetOne);"
+        },
+        {
+          "id": "D",
+          "text": "app.MapGet(\"/todos/{id}\", GetOne);"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Nhóm đã cung cấp /todos. Lặp tiền tố tạo đường dẫn kép, còn gọi trực tiếp trên app không kế thừa cấu hình nhóm kể cả khi URI trùng.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 12,
+        "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
+      },
+      "review_status": "pending_instructor_review",
+      "assessment_eligible": false
+    },
+    {
+      "id": "DT-INT2001-06-025",
+      "course_code": "INT2001",
+      "difficulty": "advanced",
+      "topic": "Ràng buộc dữ liệu",
+      "type": "single_choice",
+      "question": "Product có [Required] trên Name và [Range(1,1000)] trên Qty. Khi bật validation, bộ nào thỏa cả hai quy tắc?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Name=\"A\", Qty=1000"
+        },
+        {
+          "id": "B",
+          "text": "Name=\"B\", Qty=-1"
+        },
+        {
+          "id": "C",
+          "text": "Name=\"\", Qty=1"
+        },
+        {
+          "id": "D",
+          "text": "Name=\"A\", Qty=1001"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "1000 nằm trong khoảng cho phép và A là tên hợp lệ. Tên rỗng vi phạm Required, 1001 và -1 nằm ngoài hai biên.",
+      "source": {
+        "filename": "S04_ASPNET10_Minimal_WebAPI.pdf",
+        "pdf_page": 10,
         "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee"
       },
       "review_status": "pending_instructor_review",

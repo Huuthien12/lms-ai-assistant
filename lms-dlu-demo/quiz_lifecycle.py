@@ -145,16 +145,17 @@ class QuizRepository:
 
     def attempted_question_ids(self, course_id, student_id, topic_labels):
         """Return distinct answered item IDs so a later review can prefer unseen items."""
-        placeholders=",".join("?" for _ in topic_labels)
-        if not placeholders:
+        placeholders=",".join("?" for _ in (topic_labels or ()))
+        if topic_labels is not None and not placeholders:
             return set()
         with self.connect() as conn:
             rows=conn.cursor().execute(
                 "SELECT DISTINCT a.question_id FROM dbo.QuizAnswers a "
                 "JOIN dbo.QuizAttempts t ON t.attempt_id=a.attempt_id "
                 "JOIN dbo.QuizDefinitions d ON d.quiz_id=t.quiz_id "
-                f"WHERE t.course_id=? AND t.student_id=? AND d.topic IN ({placeholders})",
-                course_id,student_id,*topic_labels).fetchall()
+                "WHERE t.course_id=? AND t.student_id=? AND t.status='SUBMITTED' "
+                + (f"AND d.topic IN ({placeholders})" if placeholders else ""),
+                course_id,student_id,*(topic_labels or ())).fetchall()
         return {row[0] for row in rows if isinstance(row[0],str)}
 
     def quiz_for_student(self, quiz_id: str, scope: LearningScope) -> dict[str, Any]:

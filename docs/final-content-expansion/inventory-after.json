@@ -1,0 +1,2102 @@
+[
+  {
+    "pdf": "Chuong 1.pdf",
+    "course": "INT1339",
+    "document_id": "moodle:802c9fc977a8335465ee:course:2:resource:1",
+    "version": "7327f3122bf14783b27edfb84a51c838",
+    "sha256": "ca8c653f984996165c0e2991e68877b9a3ece8f2dc7054ca8f1e01a28597546f",
+    "reviewed": 5,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT1339-01-001",
+        "topic": "Functions",
+        "page": 2,
+        "text": "Hai nhóm hàm được phân loại theo nguồn định nghĩa là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-006",
+        "topic": "Functions",
+        "page": 6,
+        "text": "Với def f(a,b=10): return a+b, f(3) bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-INT1339-01-011",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Hàm f(n) trả 0 nếu n==0, ngược lại trả n+f(n+1). Với n nguyên dương, sửa gì để tính tổng 1..n?"
+      },
+      {
+        "id": "DT-INT1339-01-002",
+        "topic": "Functions",
+        "page": 3,
+        "text": "Từ khóa khai báo hàm Python là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-007",
+        "topic": "Functions",
+        "page": 7,
+        "text": "Giá trị của (lambda x,y: x*y)(4,3) là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-012",
+        "topic": "Functions",
+        "page": 5,
+        "text": "g=5; trong hàm f có g=2 rồi return g+1. Sau khi gọi f(), g bên ngoài là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-003",
+        "topic": "Functions",
+        "page": 4,
+        "text": "Ngăn xếp lời gọi hàm hoạt động theo nguyên tắc nào?"
+      },
+      {
+        "id": "DT-INT1339-01-008",
+        "topic": "Recursion",
+        "page": 9,
+        "text": "Với f(1)=1 và f(n)=n*f(n-1), f(4) bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-INT1339-01-013",
+        "topic": "Functions",
+        "page": 6,
+        "text": "def f(a,b=100): return a if a>b else b. Cặp kết quả f(120), f(10,20) là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-004",
+        "topic": "Functions",
+        "page": 5,
+        "text": "Biến được gán trong hàm thông thường có phạm vi nào?"
+      },
+      {
+        "id": "DT-INT1339-01-009",
+        "topic": "Built-in functions",
+        "page": 10,
+        "text": "random.randrange(10,20) có thể trả về giá trị nào?"
+      },
+      {
+        "id": "DT-INT1339-01-014",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Hàm tổng đệ quy có bước n+f(n-1) nhưng f(0)=1. Với n>=0, sai lệch là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-005",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Hai thành phần chính của định nghĩa đệ quy là gì?"
+      },
+      {
+        "id": "DT-INT1339-01-010",
+        "topic": "Built-in functions",
+        "page": 10,
+        "text": "round(11/3,2) cho kết quả nào?"
+      },
+      {
+        "id": "DT-INT1339-01-015",
+        "topic": "Functions",
+        "page": 7,
+        "text": "Hàm apply(f,x,y) trả f(x,y). Muốn tính bình phương của hiệu x và y, truyền hàm nào?"
+      },
+      {
+        "id": "DT-INT1339-01-016",
+        "topic": "Docstring",
+        "page": 4,
+        "text": "Muốn người đọc biết mục đích của hàm mà không cần chạy thử, nên viết gì ở đầu thân hàm?"
+      },
+      {
+        "id": "DT-INT1339-01-019",
+        "topic": "Đổi đơn vị góc",
+        "page": 9,
+        "text": "Hàm nhận radian nhưng người dùng nhập 90 độ. Nên truyền giá trị nào sau import math?"
+      },
+      {
+        "id": "DT-INT1339-01-024",
+        "topic": "Giá trị trả về",
+        "page": 12,
+        "text": "Hàm tinh(a,b,k) theo bài tập trả 0 nếu k không thuộc bốn phép toán. Với dấu cộng được xử lý đúng, tinh(9,3,'?') + tinh(1,1,'+') bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-INT1339-01-017",
+        "topic": "Logarit",
+        "page": 9,
+        "text": "Sau import math, biểu thức nào tính logarit tự nhiên của số dương x?"
+      },
+      {
+        "id": "DT-INT1339-01-020",
+        "topic": "Ngăn xếp hàm",
+        "page": 4,
+        "text": "A gọi B, B gọi C. Sau khi C trả về bình thường, lệnh tiếp theo thuộc hàm nào nếu mỗi hàm còn việc phải làm?"
+      },
+      {
+        "id": "DT-INT1339-01-025",
+        "topic": "Hàm làm đối số",
+        "page": 7,
+        "text": "def lap(f,x): return f(f(x)). Muốn lap(f,x) bằng 4*x+3 với mọi số nguyên x, chọn f nào?"
+      },
+      {
+        "id": "DT-INT1339-01-018",
+        "topic": "Tạm dừng",
+        "page": 11,
+        "text": "Muốn chương trình chờ hai giây giữa hai lần hiển thị sau import time, đặt lệnh nào ở giữa?"
+      },
+      {
+        "id": "DT-INT1339-01-021",
+        "topic": "Đối số mặc định",
+        "page": 6,
+        "text": "Với def phi(gia, them=5): return gia+them, lời gọi nào thiếu đối số bắt buộc?"
+      },
+      {
+        "id": "DT-INT1339-01-022",
+        "topic": "Căn bậc hai",
+        "page": 9,
+        "text": "Sau import math, math.sqrt(3*3 + 4*4) trả về giá trị nào?"
+      },
+      {
+        "id": "DT-INT1339-01-023",
+        "topic": "Biến toàn cục",
+        "page": 5,
+        "text": "Ban đầu g=4. Trong hàm tang có hai lệnh liên tiếp global g và g=g+2. Gọi tang() hai lần thì g bên ngoài bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-001",
+        "topic": "Functions",
+        "page": 2,
+        "text": "Hàm trong Python là gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-002",
+        "topic": "Functions",
+        "page": 2,
+        "text": "Hai loại hàm được giới thiệu trong bài là gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-003",
+        "topic": "Functions",
+        "page": 3,
+        "text": "Từ khóa nào mở đầu khai báo hàm?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-004",
+        "topic": "Functions",
+        "page": 3,
+        "text": "Hàm có bắt buộc nhận tham số không?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-005",
+        "topic": "Functions",
+        "page": 4,
+        "text": "LIFO trong quá trình gọi hàm nghĩa là gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-006",
+        "topic": "Functions",
+        "page": 4,
+        "text": "Docstring của hàm đặt ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-007",
+        "topic": "Global variables",
+        "page": 5,
+        "text": "Biến local có phạm vi sử dụng ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-008",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Hai thành phần của định nghĩa đệ quy là gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-009",
+        "topic": "Default parameters",
+        "page": 6,
+        "text": "Với `def Max2Num(a,b=100): return max(a,b)`, gọi `Max2Num(10)` được gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-010",
+        "topic": "Default parameters",
+        "page": 6,
+        "text": "Khi gọi `Max2Num(10,20)`, tham số b mặc định 100 có được dùng không?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-011",
+        "topic": "Lambda",
+        "page": 7,
+        "text": "`(lambda x,y: x*y)(3,2)` trả về gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-012",
+        "topic": "Built-in functions",
+        "page": 10,
+        "text": "`round(11/3,2)` cho kết quả gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-013",
+        "topic": "Built-in functions",
+        "page": 10,
+        "text": "`random.randrange(10,20)` có thể trả về 20 không?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-014",
+        "topic": "Built-in functions",
+        "page": 9,
+        "text": "`math.sqrt(81)` trả về giá trị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-015",
+        "topic": "Functions",
+        "page": 3,
+        "text": "Muốn sử dụng kết quả tính toán của hàm ở nơi gọi, nên dùng lệnh nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-016",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Theo định nghĩa giai thừa trong bài, hãy khai triển 4! đến trường hợp dừng."
+      },
+      {
+        "id": "DT-FC-INT1339-01-017",
+        "topic": "Recursion",
+        "page": 8,
+        "text": "Nếu hàm đệ quy giai thừa chỉ gọi lại chính nó mà không có trường hợp dừng thì sao?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-018",
+        "topic": "Lambda",
+        "page": 7,
+        "text": "Vì sao nên dùng `def` thay lambda khi cần nhiều câu lệnh?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-019",
+        "topic": "Functions",
+        "page": 2,
+        "text": "Trong ví dụ giải ax+b=0, vì sao phải kiểm tra a=0 trước khi tính -b/a?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-020",
+        "topic": "Functions",
+        "page": 12,
+        "text": "Theo bài thực hành phép toán, nếu k không thuộc +, -, *, / thì hàm trả gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-021",
+        "topic": "Tạm dừng",
+        "page": 11,
+        "text": "Đối số của time.sleep được tính bằng đơn vị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-022",
+        "topic": "Gọi hàm",
+        "page": 3,
+        "text": "Nếu hàm chao không nhận tham số, viết gì để thực thi nó?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-023",
+        "topic": "Logarit",
+        "page": 9,
+        "text": "Sau import math, math.log10(1000) có giá trị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-024",
+        "topic": "Docstring",
+        "page": 5,
+        "text": "Khi viết docstring, nên mô tả điều gì để người gọi hiểu ý nghĩa tham số?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-025",
+        "topic": "Đổi đơn vị góc",
+        "page": 9,
+        "text": "Muốn hiển thị góc r đang tính bằng radian dưới dạng độ, dùng biểu thức nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-026",
+        "topic": "Khoảng ngẫu nhiên",
+        "page": 10,
+        "text": "Sau import random, chọn ngẫu nhiên số nguyên từ 1 đến 6 kể cả 6 bằng cách nào với randrange?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-027",
+        "topic": "Làm tròn số",
+        "page": 10,
+        "text": "round(12.368,1) giữ lại kết quả nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-028",
+        "topic": "Biến toàn cục",
+        "page": 5,
+        "text": "Muốn phép gán trong hàm cập nhật biến dem ở cấp mô-đun, cần khai báo gì trong hàm trước khi dùng dem?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-029",
+        "topic": "Ngăn xếp hàm",
+        "page": 4,
+        "text": "A gọi B rồi mới gọi C, B không gọi C. Khi C bắt đầu, B còn nằm trên ngăn xếp không?"
+      },
+      {
+        "id": "DT-FC-INT1339-01-030",
+        "topic": "Đối số mặc định",
+        "page": 6,
+        "text": "def cong(x,y=1): return x+y. Sau cong(2,9), gọi cong(2) thu được gì?"
+      }
+    ]
+  },
+  {
+    "pdf": "Chuong 2.pdf",
+    "course": "INT1339",
+    "document_id": "moodle:802c9fc977a8335465ee:course:2:resource:16",
+    "version": "564929be45ab462fbcfadb8b522ad3bb",
+    "sha256": "3242e55e071e9291e0a76a3650c699e65f3ce0f8dbbb9bdb19433c75a9703e8e",
+    "reviewed": 7,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT1339-02-001",
+        "topic": "String",
+        "page": 1,
+        "text": "Phương thức nào chuyển chuỗi thành chữ hoa?"
+      },
+      {
+        "id": "DT-INT1339-02-006",
+        "topic": "String",
+        "page": 3,
+        "text": "Giá trị của 'Python'[1:4] là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-011",
+        "topic": "String",
+        "page": 3,
+        "text": "Giá trị của 'abcdef'[1:6:2].upper() là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-002",
+        "topic": "List",
+        "page": 7,
+        "text": "Phương thức nào thêm một phần tử vào cuối list?"
+      },
+      {
+        "id": "DT-INT1339-02-007",
+        "topic": "List",
+        "page": 6,
+        "text": "a=[1,2,3]; a.insert(1,9). a trở thành gì?"
+      },
+      {
+        "id": "DT-INT1339-02-012",
+        "topic": "List",
+        "page": 12,
+        "text": "a=[1,2]; b=a; c=a[:]; b[0]=9. Cặp a,c là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-003",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "Cú pháp nào tạo tuple hai phần tử?"
+      },
+      {
+        "id": "DT-INT1339-02-008",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "sorted((3,1,2)) trả về gì?"
+      },
+      {
+        "id": "DT-INT1339-02-013",
+        "topic": "List",
+        "page": 10,
+        "text": "a=[[0]*2]*3; a[0][1]=7. Kết quả nào đúng?"
+      },
+      {
+        "id": "DT-INT1339-02-004",
+        "topic": "Dictionary",
+        "page": 14,
+        "text": "Dictionary truy xuất giá trị chủ yếu bằng gì?"
+      },
+      {
+        "id": "DT-INT1339-02-009",
+        "topic": "Dictionary",
+        "page": 15,
+        "text": "d={'a':1}; d['b']=2; del d['a']. d còn gì?"
+      },
+      {
+        "id": "DT-INT1339-02-014",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "t=(4,(8,9),2). Giá trị t[1][0] + t[2] là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-005",
+        "topic": "Set",
+        "page": 16,
+        "text": "Đặc điểm nào của set phù hợp để loại phần tử trùng?"
+      },
+      {
+        "id": "DT-INT1339-02-010",
+        "topic": "Set",
+        "page": 16,
+        "text": "{1,2,3}.intersection({2,4}) bằng tập nào?"
+      },
+      {
+        "id": "DT-INT1339-02-015",
+        "topic": "Set",
+        "page": 16,
+        "text": "A={1,2,3}; B={2,3,4}. (A.union(B)).difference(A.intersection(B)) là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-017",
+        "topic": "Kiểm tra chuỗi",
+        "page": 1,
+        "text": "Muốn biết tên tệp s có kết thúc bằng '.pdf' hay không, dùng biểu thức nào trực tiếp trả về giá trị logic đúng yêu cầu?"
+      },
+      {
+        "id": "DT-INT1339-02-016",
+        "topic": "List append",
+        "page": 7,
+        "text": "Sau khi chạy `a = [1]` rồi `a.append([2, 3])`, danh sách a có giá trị nào?"
+      },
+      {
+        "id": "DT-INT1339-02-024",
+        "topic": "Khóa sắp xếp",
+        "page": 9,
+        "text": "cars=[{'year':2022},{'year':2018},{'year':2020}]. Cần xếp năm mới nhất trước. Lệnh nào đúng?"
+      },
+      {
+        "id": "DT-INT1339-02-018",
+        "topic": "Chỉ số list",
+        "page": 5,
+        "text": "Với a=[8,6,4,2], biểu thức nào đọc phần tử thứ ba từ trái sang khi dùng chỉ số không âm?"
+      },
+      {
+        "id": "DT-INT1339-02-020",
+        "topic": "Đảo thứ tự",
+        "page": 8,
+        "text": "a=[3,1,2]. Sau a.reverse(), a là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-025",
+        "topic": "Hàng ma trận",
+        "page": 10,
+        "text": "Mỗi lượt của vòng lặp ngoài tạo mới row=[0,0] rồi đưa row vào a ban đầu rỗng. Sau ba lượt và a[1][0]=7, cột đầu của a là gì?"
+      },
+      {
+        "id": "DT-INT1339-02-019",
+        "topic": "Tra cứu từ điển",
+        "page": 14,
+        "text": "Với diem={'An':8,'Bình':9}, biểu thức nào trả về riêng điểm của Bình?"
+      },
+      {
+        "id": "DT-INT1339-02-021",
+        "topic": "Bước cắt chuỗi",
+        "page": 2,
+        "text": "Với s='ABCDE', muốn lấy 'ACE' bằng cách cắt từ đầu chuỗi, chọn biểu thức nào?"
+      },
+      {
+        "id": "DT-INT1339-02-022",
+        "topic": "Tra cứu từ điển",
+        "page": 15,
+        "text": "d={'x':2}. Sau d['x']=5 và d['y']=2, d có nội dung gì?"
+      },
+      {
+        "id": "DT-INT1339-02-023",
+        "topic": "Phép toán tập hợp",
+        "page": 16,
+        "text": "A={1,2,3}, B={2,4}. Phép nào cho đúng các phần tử thuộc B nhưng không thuộc A?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-001",
+        "topic": "String",
+        "page": 1,
+        "text": "Phương thức nào chuyển chuỗi thành chữ hoa?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-002",
+        "topic": "String",
+        "page": 1,
+        "text": "Phương thức nào loại khoảng trắng ở hai đầu chuỗi?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-003",
+        "topic": "List",
+        "page": 4,
+        "text": "Khai báo list rỗng như thế nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-004",
+        "topic": "List",
+        "page": 7,
+        "text": "`append()` thêm phần tử vào đâu?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-005",
+        "topic": "List",
+        "page": 6,
+        "text": "`insert(i,x)` thực hiện thao tác gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-006",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "Toán tử nào nối hai tuple trong ví dụ bài giảng?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-007",
+        "topic": "Dictionary",
+        "page": 14,
+        "text": "Dùng phương thức nào lấy các khóa của dictionary?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-008",
+        "topic": "Set",
+        "page": 16,
+        "text": "Set có giữ nhiều bản sao của cùng một giá trị không?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-009",
+        "topic": "String",
+        "page": 1,
+        "text": "`'  Python  '.strip().lower()` trả về gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-010",
+        "topic": "List",
+        "page": 4,
+        "text": "`len([5,-3,12])` bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-011",
+        "topic": "List",
+        "page": 8,
+        "text": "`a=[3,1,2]; a.sort(reverse=True)` làm a thành gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-012",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "`(10,20,30,40)[1:3]` trả về gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-013",
+        "topic": "Dictionary",
+        "page": 14,
+        "text": "Với `d={'k1':100}`, biểu thức `'k1' in d` cho gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-014",
+        "topic": "Dictionary",
+        "page": 15,
+        "text": "Với `d={'a':1}`, dùng câu lệnh nào xóa khóa a?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-015",
+        "topic": "Set",
+        "page": 16,
+        "text": "`set([1,2,3,1])` chứa những giá trị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-016",
+        "topic": "List",
+        "page": 9,
+        "text": "Muốn sắp xếp danh sách tên xe theo độ dài tên, truyền gì cho `sort`?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-017",
+        "topic": "List",
+        "page": 10,
+        "text": "Khi tạo ma trận bằng `[[0]*3]*2`, vì sao sửa một ô có thể ảnh hưởng cả hai hàng?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-018",
+        "topic": "Tuple",
+        "page": 13,
+        "text": "`sorted((3,1,2))` trả về tuple hay list?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-019",
+        "topic": "Set",
+        "page": 16,
+        "text": "Với A={1,20,15}, B={20,8,10}, A.difference(B) chứa gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-020",
+        "topic": "Set",
+        "page": 16,
+        "text": "Với A={1,20,15}, ` {1,15}.issubset(A)` đúng không? Vì sao?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-021",
+        "topic": "List",
+        "page": 7,
+        "text": "Nếu đối số của `append` là một list thì độ dài list ngoài tăng bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-022",
+        "topic": "Kiểm tra chuỗi",
+        "page": 1,
+        "text": "Dùng phương thức nào để kiểm tra mã s bắt đầu bằng 'SV'?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-023",
+        "topic": "Tra cứu từ điển",
+        "page": 14,
+        "text": "Muốn duyệt các điểm thay vì tên trong từ điển diem ánh xạ tên sang điểm, dùng gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-024",
+        "topic": "Chỉ số list",
+        "page": 5,
+        "text": "Với a=[4,8,6], lệnh nào thay phần tử đầu bằng 9 mà vẫn giữ độ dài?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-025",
+        "topic": "Đảo thứ tự",
+        "page": 8,
+        "text": "Đảo cùng một list hai lần liên tiếp bằng reverse() thì thứ tự ra sao?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-026",
+        "topic": "Bước cắt chuỗi",
+        "page": 2,
+        "text": "Trong s[1:7:3], nếu s đủ dài thì những chỉ số nào được lấy?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-027",
+        "topic": "Nối tuple",
+        "page": 13,
+        "text": "Nối (1,2) với (2,3) bằng + có làm mất số 2 lặp lại không?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-028",
+        "topic": "Khóa sắp xếp",
+        "page": 9,
+        "text": "Khi sort gọi hàm khóa cho từng từ điển mô tả xe, hàm phải trả gì để xếp theo năm?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-029",
+        "topic": "Hàng ma trận",
+        "page": 10,
+        "text": "Tại sao trong cách tạo ma trận bằng hai vòng lặp, danh sách hàng rỗng được tạo trong vòng ngoài nhưng trước vòng trong?"
+      },
+      {
+        "id": "DT-FC-INT1339-02-030",
+        "topic": "Phép toán tập hợp",
+        "page": 16,
+        "text": "Khi nào A.intersection(B) bằng chính A?"
+      }
+    ]
+  },
+  {
+    "pdf": "Chuong 3.pdf",
+    "course": "INT1339",
+    "document_id": "moodle:802c9fc977a8335465ee:course:2:resource:17",
+    "version": "26e917b60016467daa141f62af20cf76",
+    "sha256": "b8e6bee59f8a078ee221b8a992c223e961841c894e3386219c94198ce1dd96ce",
+    "reviewed": 5,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT1339-03-001",
+        "topic": "Conditionals",
+        "page": 1,
+        "text": "Python xác định khối lệnh bằng gì?"
+      },
+      {
+        "id": "DT-INT1339-03-006",
+        "topic": "Conditionals",
+        "page": 5,
+        "text": "Theo thang điểm trang 5, điểm 7.0 thuộc loại nào?"
+      },
+      {
+        "id": "DT-INT1339-03-012",
+        "topic": "Loop else",
+        "page": 14,
+        "text": "for i in range(3) gặp break khi i==1; sau vòng có else in OK. Điều gì xảy ra?"
+      },
+      {
+        "id": "DT-INT1339-03-002",
+        "topic": "Conditionals",
+        "page": 2,
+        "text": "Toán tử kiểm tra bằng nhau là gì?"
+      },
+      {
+        "id": "DT-INT1339-03-007",
+        "topic": "While",
+        "page": 9,
+        "text": "Cho i = 1, s = 0. Khi i <= 4, mỗi lượt cộng i vào s rồi tăng i thêm 1. Giá trị cuối của s là bao nhiêu?"
+      },
+      {
+        "id": "DT-INT1339-03-013",
+        "topic": "Nested loops",
+        "page": 15,
+        "text": "Với i,j đều chạy range(4), có bao nhiêu cặp thỏa i==j?"
+      },
+      {
+        "id": "DT-INT1339-03-003",
+        "topic": "While",
+        "page": 7,
+        "text": "Nếu điều kiện while sai ngay từ đầu, thân vòng lặp chạy mấy lần?"
+      },
+      {
+        "id": "DT-INT1339-03-008",
+        "topic": "For",
+        "page": 9,
+        "text": "range(8,1,-2) sinh dãy nào?"
+      },
+      {
+        "id": "DT-INT1339-03-014",
+        "topic": "While",
+        "page": 8,
+        "text": "Điều kiện nào tiếp tục yêu cầu nhập lại khi n nằm ngoài [1,100]?"
+      },
+      {
+        "id": "DT-INT1339-03-004",
+        "topic": "For",
+        "page": 9,
+        "text": "range(4) sinh những giá trị nào?"
+      },
+      {
+        "id": "DT-INT1339-03-009",
+        "topic": "Loop control",
+        "page": 11,
+        "text": "Tổng các i trong range(1,7) nếu bỏ qua i chia hết cho 3 là gì?"
+      },
+      {
+        "id": "DT-INT1339-03-015",
+        "topic": "Conditionals",
+        "page": 4,
+        "text": "Để coi hai số thực a,b bằng nhau trong sai số tuyệt đối 0.000001, chọn điều kiện nào?"
+      },
+      {
+        "id": "DT-INT1339-03-005",
+        "topic": "Loop control",
+        "page": 11,
+        "text": "continue có tác dụng gì?"
+      },
+      {
+        "id": "DT-INT1339-03-010",
+        "topic": "Loop else",
+        "page": 12,
+        "text": "while kết thúc do break thì khối else của nó thế nào?"
+      },
+      {
+        "id": "DT-INT1339-03-024",
+        "topic": "Hoàn tất vòng for",
+        "page": 14,
+        "text": "Tìm số âm bằng cách duyệt for và break ngay khi gặp số âm. Nếu danh sách rỗng, lệnh in trong else của for chạy mấy lần?"
+      },
+      {
+        "id": "DT-INT1339-03-016",
+        "topic": "Chuỗi điều kiện",
+        "page": 3,
+        "text": "Trong chuỗi if/elif/else, khối else được chọn khi nào?"
+      },
+      {
+        "id": "DT-INT1339-03-019",
+        "topic": "Lệnh pass",
+        "page": 4,
+        "text": "x=1. Nếu x>0 thì thực hiện pass, ngược lại gán x=5. Sau cả khối rẽ nhánh có x+=2. Kết quả là gì?"
+      },
+      {
+        "id": "DT-INT1339-03-025",
+        "topic": "Vòng lặp lồng",
+        "page": 15,
+        "text": "Với i chạy range(4), mỗi lần j chạy range(i), thân vòng trong được thực hiện tổng cộng bao nhiêu lần?"
+      },
+      {
+        "id": "DT-INT1339-03-017",
+        "topic": "So sánh",
+        "page": 2,
+        "text": "Với x là số nguyên, biểu thức nào kiểm tra x khác 0?"
+      },
+      {
+        "id": "DT-INT1339-03-020",
+        "topic": "Biểu thức điều kiện",
+        "page": 5,
+        "text": "Cần chọn số nhỏ hơn trong hai số thực hữu hạn khác nhau a,b. Biểu thức nào luôn đúng?"
+      },
+      {
+        "id": "DT-INT1339-03-026",
+        "topic": "Thoát vòng lặp",
+        "page": 11,
+        "text": "Trong vòng for duyệt [3,5,2,4], mỗi lượt kiểm tra nếu x chẵn thì break, nếu không thì cộng x vào s ban đầu bằng 0. Cuối cùng s bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-INT1339-03-018",
+        "topic": "Chọn vòng lặp",
+        "page": 9,
+        "text": "Muốn duyệt lần lượt từng phần tử của dãy ds mà không tự quản lý chỉ số, dùng tiêu đề nào?"
+      },
+      {
+        "id": "DT-INT1339-03-021",
+        "topic": "Kiểm tra biên",
+        "page": 8,
+        "text": "Chương trình chỉ nhận n trong [1,100]. Nếu lần lượt có các giá trị 101, 0, 100, 8 thì giá trị nào được nhận đầu tiên?"
+      },
+      {
+        "id": "DT-INT1339-03-022",
+        "topic": "Bước nhảy range",
+        "page": 10,
+        "text": "Vì sao list(range(2,8,-1)) rỗng?"
+      },
+      {
+        "id": "DT-INT1339-03-023",
+        "topic": "Chuỗi điều kiện",
+        "page": 3,
+        "text": "Với x=12, nếu x>0 thì gán y=1, elif x>10 thì gán y=2, else gán y=3. Sau chuỗi này y là bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-001",
+        "topic": "Indentation",
+        "page": 1,
+        "text": "Python xác định khối lệnh bằng cách nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-002",
+        "topic": "Boolean expressions",
+        "page": 2,
+        "text": "Biểu thức Boolean trả về hai giá trị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-003",
+        "topic": "Conditional statements",
+        "page": 3,
+        "text": "Từ khóa nào kiểm tra điều kiện tiếp theo sau if?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-004",
+        "topic": "Conditional statements",
+        "page": 4,
+        "text": "`pass` có tác dụng gì trong một khối chưa có xử lý?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-005",
+        "topic": "while",
+        "page": 7,
+        "text": "Nếu điều kiện while sai ngay từ đầu, thân vòng lặp chạy bao nhiêu lần?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-006",
+        "topic": "for",
+        "page": 9,
+        "text": "`range(10)` bắt đầu và kết thúc ở giá trị nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-007",
+        "topic": "break",
+        "page": 11,
+        "text": "`break` có tác dụng gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-008",
+        "topic": "continue",
+        "page": 11,
+        "text": "`continue` có tác dụng gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-009",
+        "topic": "Conditional statements",
+        "page": 5,
+        "text": "`a=10; b=100; c=b if a<b else a`. c bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-010",
+        "topic": "Conditional statements",
+        "page": 5,
+        "text": "Theo thang điểm trong bài, điểm 7.0 thuộc loại nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-011",
+        "topic": "while",
+        "page": 9,
+        "text": "Tổng 1 đến 5 trong ví dụ while bằng bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-012",
+        "topic": "for",
+        "page": 9,
+        "text": "`list(range(10,0,-2))` trả về gì?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-013",
+        "topic": "for",
+        "page": 10,
+        "text": "Muốn duyệt các số chẵn dương nhỏ hơn n, dùng range nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-014",
+        "topic": "while/else",
+        "page": 12,
+        "text": "Khi while kết thúc bình thường do điều kiện sai, khối else có chạy không?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-015",
+        "topic": "for/else",
+        "page": 14,
+        "text": "Nếu gặp break trong vòng for, khối else của vòng lặp có chạy không?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-016",
+        "topic": "Boolean expressions",
+        "page": 4,
+        "text": "Vì sao ví dụ so sánh số thực dùng `math.fabs(a-b)<0.000001`?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-017",
+        "topic": "continue",
+        "page": 11,
+        "text": "Tổng các số lẻ từ 1 đến 11 bỏ số chia hết cho 3 là bao nhiêu?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-018",
+        "topic": "while/else",
+        "page": 12,
+        "text": "Trong ví dụ nhập số dương, nếu gặp số âm và break thì có in trung bình không?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-019",
+        "topic": "Nested loops",
+        "page": 15,
+        "text": "Trong ma trận đơn vị, điều kiện nào xác định ô cần in 1?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-020",
+        "topic": "Nested loops",
+        "page": 15,
+        "text": "Hai vòng `for i in range(4)` và `for j in range(4)` lồng nhau xử lý bao nhiêu ô?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-021",
+        "topic": "So sánh",
+        "page": 2,
+        "text": "Dấu so sánh nào diễn đạt “ít nhất” trong điều kiện điểm ít nhất 5?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-022",
+        "topic": "Chuỗi điều kiện",
+        "page": 3,
+        "text": "Trong một chuỗi if/elif/else, tối đa bao nhiêu nhánh được thực thi mỗi lần đi qua?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-023",
+        "topic": "Chọn vòng lặp",
+        "page": 7,
+        "text": "Khi chưa biết số lần lặp và chỉ có điều kiện tiếp tục, nên nghĩ tới cấu trúc nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-024",
+        "topic": "Lệnh pass",
+        "page": 4,
+        "text": "Trong một vòng lặp, pass có bỏ qua các lệnh phía sau trong cùng lượt như continue không?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-025",
+        "topic": "Bước nhảy range",
+        "page": 10,
+        "text": "Muốn đếm từ 5 xuống đến cả 0 bằng bước -1, cần đặt cận dừng nào?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-026",
+        "topic": "Kiểm tra biên",
+        "page": 8,
+        "text": "Vì sao không dùng n<1 and n>100 để phát hiện số nguyên ngoài [1,100]?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-027",
+        "topic": "Biểu thức điều kiện",
+        "page": 5,
+        "text": "Trong x if ok else y, khi ok sai thì biểu thức nào được tính để lấy kết quả?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-028",
+        "topic": "Hoàn tất vòng for",
+        "page": 14,
+        "text": "Khi tìm kiếm và chỉ break lúc tìm thấy, đặt thông báo “không tìm thấy” ở đâu để tránh báo quá sớm?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-029",
+        "topic": "Vòng lặp lồng",
+        "page": 15,
+        "text": "Khi in ma trận từng hàng, đặt lệnh xuống dòng ở đâu để mỗi hàng chỉ xuống dòng một lần?"
+      },
+      {
+        "id": "DT-FC-INT1339-03-030",
+        "topic": "Cập nhật biến lặp",
+        "page": 9,
+        "text": "i=1, n=3. Trong while i<=n chỉ có s+=i với s là số nguyên. Vì sao vòng lặp không tự dừng?"
+      }
+    ]
+  },
+  {
+    "pdf": "S02_Web_Application_Architectures.pdf",
+    "course": "INT2001",
+    "document_id": "moodle:802c9fc977a8335465ee:course:3:resource:14",
+    "version": "400a795816c846e69c289e36a94a42aa",
+    "sha256": "d6bd51374895756b75dc469acd68bbb92315f4bd517db6159eb9c9c92ce5cc59",
+    "reviewed": 0,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT2001-04-001",
+        "topic": "Architecture principles",
+        "page": 5,
+        "text": "Low Coupling hướng tới điều gì?"
+      },
+      {
+        "id": "DT-INT2001-04-006",
+        "topic": "Monolithic",
+        "page": 11,
+        "text": "Đội nhỏ cần MVP triển khai một đơn vị, chọn mô hình nào phù hợp nhất?"
+      },
+      {
+        "id": "DT-INT2001-04-011",
+        "topic": "Clean Architecture",
+        "page": 32,
+        "text": "Application cần lưu Order nhưng không phụ thuộc EF Core. Thiết kế nào phù hợp?"
+      },
+      {
+        "id": "DT-INT2001-04-002",
+        "topic": "Layered",
+        "page": 8,
+        "text": "Lớp nào cô lập chi tiết đọc ghi dữ liệu?"
+      },
+      {
+        "id": "DT-INT2001-04-007",
+        "topic": "MVP",
+        "page": 17,
+        "text": "Muốn View thụ động và kiểm thử logic điều phối không cần UI thật, chọn gì?"
+      },
+      {
+        "id": "DT-INT2001-04-012",
+        "topic": "CQRS",
+        "page": 34,
+        "text": "Hệ thống CRUD nhỏ, tải thấp, không có yêu cầu đọc ghi khác biệt. Quyết định nào hợp lý?"
+      },
+      {
+        "id": "DT-INT2001-04-003",
+        "topic": "MVC",
+        "page": 12,
+        "text": "Controller có vai trò nào?"
+      },
+      {
+        "id": "DT-INT2001-04-008",
+        "topic": "MVVM",
+        "page": 19,
+        "text": "UI nhiều trạng thái cần đồng bộ dữ liệu qua binding, chọn gì?"
+      },
+      {
+        "id": "DT-INT2001-04-013",
+        "topic": "Caching",
+        "page": 24,
+        "text": "Sau khi DB đổi, cache-aside vẫn trả giá trị cũ. Rủi ro chính là gì?"
+      },
+      {
+        "id": "DT-INT2001-04-004",
+        "topic": "DDD",
+        "page": 25,
+        "text": "Entity khác Value Object ở đặc điểm nào?"
+      },
+      {
+        "id": "DT-INT2001-04-009",
+        "topic": "Caching",
+        "page": 24,
+        "text": "Cache-aside khi cache hit nên làm gì?"
+      },
+      {
+        "id": "DT-INT2001-04-014",
+        "topic": "DDD",
+        "page": 26,
+        "text": "Hai miền nghiệp vụ dùng từ Customer với ý nghĩa khác nhau. Khái niệm nào giúp giữ mô hình nhất quán trong từng miền?"
+      },
+      {
+        "id": "DT-INT2001-04-005",
+        "topic": "CQRS",
+        "page": 33,
+        "text": "CQRS tách hai loại thao tác nào?"
+      },
+      {
+        "id": "DT-INT2001-04-010",
+        "topic": "SOA",
+        "page": 23,
+        "text": "Doanh nghiệp cần tích hợp nhiều hệ thống legacy qua tầng trung gian chung, mô hình nào phù hợp?"
+      },
+      {
+        "id": "DT-INT2001-04-015",
+        "topic": "CQRS",
+        "page": 33,
+        "text": "Tải đọc lớn hơn ghi nhiều lần, nhưng chưa muốn vận hành hai DB. Có thể áp dụng CQRS thế nào?"
+      },
+      {
+        "id": "DT-INT2001-04-016",
+        "topic": "Chiến lược cache",
+        "page": 24,
+        "text": "Chiến lược nào trong bài ghi đồng thời vào cache và cơ sở dữ liệu?"
+      },
+      {
+        "id": "DT-INT2001-04-019",
+        "topic": "Giới hạn Client-Server",
+        "page": 7,
+        "text": "Chỉ biết hệ thống dùng Client-Server. Kết luận nào về server có thể rút ra từ mô hình này?"
+      },
+      {
+        "id": "DT-INT2001-04-024",
+        "topic": "Tách đọc ghi",
+        "page": 33,
+        "text": "Một truy vấn xem đơn hàng đồng thời đánh dấu đơn đã đọc. Muốn giữ đúng nguyên tắc Query của CQRS mà vẫn lưu dấu đã đọc, nên làm gì?"
+      },
+      {
+        "id": "DT-INT2001-04-017",
+        "topic": "Các lớp Clean Architecture",
+        "page": 28,
+        "text": "Theo sơ đồ bốn lớp, Controller chuyển dữ liệu đầu vào cho Use Case thuộc lớp nào?"
+      },
+      {
+        "id": "DT-INT2001-04-020",
+        "topic": "Kiểm thử MVP",
+        "page": 18,
+        "text": "Muốn kiểm thử View riêng trong MVP theo cách nêu ở bài, thay thành phần nào bằng đối tượng giả tương tác trực tiếp với View?"
+      },
+      {
+        "id": "DT-INT2001-04-025",
+        "topic": "Kỷ luật phân lớp",
+        "page": 9,
+        "text": "Quy ước dự án yêu cầu giao diện qua nghiệp vụ rồi mới tới dữ liệu. Màn hình mới gọi thẳng lớp dữ liệu để bỏ qua kiểm tra giá. Sửa thế nào để khôi phục đúng luồng?"
+      },
+      {
+        "id": "DT-INT2001-04-018",
+        "topic": "Aggregate",
+        "page": 25,
+        "text": "Trong DDD, tên gọi nào chỉ một nhóm Entity và Value Object được quản lý như một đơn vị?"
+      },
+      {
+        "id": "DT-INT2001-04-021",
+        "topic": "Ràng buộc MVVM",
+        "page": 20,
+        "text": "Trong MVVM, giá trị của ViewModel đã đổi đúng nhưng giao diện không cập nhật. Nên kiểm tra trước mối nối nào?"
+      },
+      {
+        "id": "DT-INT2001-04-022",
+        "topic": "Mở rộng nguyên khối",
+        "page": 11,
+        "text": "Chỉ phần xuất báo cáo bị quá tải trong ứng dụng nguyên khối. Hạn chế nào liên quan trực tiếp đến việc tăng tài nguyên?"
+      },
+      {
+        "id": "DT-INT2001-04-023",
+        "topic": "Kết dính và phụ thuộc",
+        "page": 5,
+        "text": "Nhóm đã gom các quy tắc tính phí vào cùng mô-đun nhưng mô-đun vẫn biết chi tiết nội bộ nhiều hệ thống khác. Nhận xét nào sát nhất?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-001",
+        "topic": "Software architecture",
+        "page": 4,
+        "text": "Kiến trúc phần mềm mô tả điều gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-002",
+        "topic": "Architecture principles",
+        "page": 5,
+        "text": "SoC là nguyên lý gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-003",
+        "topic": "Architecture principles",
+        "page": 5,
+        "text": "SRP yêu cầu một thành phần có bao nhiêu lý do thay đổi?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-004",
+        "topic": "Client-Server",
+        "page": 6,
+        "text": "Client có trách nhiệm chính gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-005",
+        "topic": "Layered Architecture",
+        "page": 8,
+        "text": "Data Access Layer chịu trách nhiệm gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-006",
+        "topic": "Monolithic",
+        "page": 10,
+        "text": "Monolithic được triển khai như thế nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-007",
+        "topic": "MVC",
+        "page": 12,
+        "text": "View trong MVC có nhiệm vụ gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-008",
+        "topic": "DDD",
+        "page": 25,
+        "text": "Bounded Context là gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-009",
+        "topic": "Architecture principles",
+        "page": 5,
+        "text": "High Cohesion khác Low Coupling như thế nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-010",
+        "topic": "MVP",
+        "page": 17,
+        "text": "Trong MVP, thành phần nào điều phối giữa View và Model?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-011",
+        "topic": "MVVM",
+        "page": 19,
+        "text": "MVVM dùng cơ chế nào đồng bộ View và ViewModel?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-012",
+        "topic": "SOA",
+        "page": 22,
+        "text": "ESB trong mô hình SOA có vai trò gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-013",
+        "topic": "Caching",
+        "page": 24,
+        "text": "Cache-aside xử lý cache miss theo hướng nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-014",
+        "topic": "DDD",
+        "page": 25,
+        "text": "Entity khác Value Object ở đặc điểm nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-015",
+        "topic": "Clean Architecture",
+        "page": 28,
+        "text": "Application layer có trách nhiệm gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-016",
+        "topic": "Clean Architecture",
+        "page": 29,
+        "text": "Vì sao Domain không nên tham chiếu Infrastructure?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-017",
+        "topic": "Clean Architecture",
+        "page": 32,
+        "text": "Trong ví dụ ASP.NET, IRepository nên khai báo ở đâu và EF Core hiện thực ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-018",
+        "topic": "Clean Architecture",
+        "page": 31,
+        "text": "Khi nào chi phí thêm lớp của Clean Architecture có thể đáng chấp nhận?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-019",
+        "topic": "CQRS",
+        "page": 33,
+        "text": "CQRS có bắt buộc tách hai database không?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-020",
+        "topic": "CQRS",
+        "page": 34,
+        "text": "Vì sao không nên mặc định áp dụng CQRS cho CRUD đơn giản?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-021",
+        "topic": "Giới hạn Client-Server",
+        "page": 7,
+        "text": "Ngoài thời gian xử lý của server, yếu tố nào giữa hai phía có thể làm phản hồi chậm?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-022",
+        "topic": "Các lớp Clean Architecture",
+        "page": 28,
+        "text": "Quy tắc nghiệp vụ thuần nằm ở đâu trong sơ đồ Clean Architecture?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-023",
+        "topic": "Giới hạn MVC",
+        "page": 13,
+        "text": "Trong MVC, mỗi View có nhất thiết cần một Model riêng không?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-024",
+        "topic": "Chiến lược cache",
+        "page": 24,
+        "text": "Vì sao tăng tỷ lệ cache hit có thể giảm tải cơ sở dữ liệu?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-025",
+        "topic": "Mở rộng nguyên khối",
+        "page": 11,
+        "text": "Việc chạy mọi phần trong một tiến trình giúp loại kiểm thử nào đơn giản hơn theo bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-026",
+        "topic": "Kiểm thử MVP",
+        "page": 18,
+        "text": "Chi phí viết mã nào tăng khi phải nối thủ công nhiều View với Presenter?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-027",
+        "topic": "Tích hợp SOA",
+        "page": 23,
+        "text": "Nhiều dịch vụ cùng truyền qua một ESB có thể gặp vấn đề hiệu năng nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-028",
+        "topic": "Aggregate",
+        "page": 26,
+        "text": "Một Entity trong Aggregate đổi thuộc tính nhưng giữ nguyên ID. Có cần coi nó là Entity mới không?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-029",
+        "topic": "Tách đọc ghi",
+        "page": 34,
+        "text": "Nếu tách mô hình đọc và ghi, cần xử lý gì để phía đọc phản ánh thay đổi vừa ghi?"
+      },
+      {
+        "id": "DT-FC-INT2001-04-030",
+        "topic": "Chi phí kiến trúc",
+        "page": 31,
+        "text": "Vì sao có thể kiểm thử ca sử dụng mà không cần cơ sở dữ liệu thật trong Clean Architecture?"
+      }
+    ]
+  },
+  {
+    "pdf": "S03_Restful_API_and_API_Design.pdf",
+    "course": "INT2001",
+    "document_id": "moodle:802c9fc977a8335465ee:course:3:resource:18",
+    "version": "2966010d822445089229c03474e3e09a",
+    "sha256": "180e638db5c5d77d56f7dd69b08a99b52e357a3e14b242f3f2e7b19187851ea2",
+    "reviewed": 0,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT2001-05-001",
+        "topic": "REST",
+        "page": 3,
+        "text": "REST là gì?"
+      },
+      {
+        "id": "DT-INT2001-05-006",
+        "topic": "URI",
+        "page": 6,
+        "text": "URI và method nào phù hợp để tạo todo mới?"
+      },
+      {
+        "id": "DT-INT2001-05-011",
+        "topic": "HTTP",
+        "page": 10,
+        "text": "DELETE lần đầu trả 204, lần sau trả 404 vì tài nguyên đã mất. Điều này có tự chứng minh DELETE không idempotent không?"
+      },
+      {
+        "id": "DT-INT2001-05-002",
+        "topic": "REST",
+        "page": 4,
+        "text": "Stateless yêu cầu gì?"
+      },
+      {
+        "id": "DT-INT2001-05-007",
+        "topic": "HTTP",
+        "page": 10,
+        "text": "Method nào không safe nhưng idempotent theo bảng bài giảng?"
+      },
+      {
+        "id": "DT-INT2001-05-012",
+        "topic": "Pagination",
+        "page": 13,
+        "text": "Danh sách thay đổi liên tục khi người dùng chuyển trang. Theo bài giảng, cách nào ổn định hơn offset?"
+      },
+      {
+        "id": "DT-INT2001-05-003",
+        "topic": "HTTP",
+        "page": 8,
+        "text": "Method nào dùng cập nhật một phần tài nguyên?"
+      },
+      {
+        "id": "DT-INT2001-05-008",
+        "topic": "HTTP",
+        "page": 11,
+        "text": "Client muốn JSON nên gửi header nào?"
+      },
+      {
+        "id": "DT-INT2001-05-013",
+        "topic": "REST maturity",
+        "page": 16,
+        "text": "API có URI tài nguyên và đúng verb/status nhưng client phải tự đoán URI hành động tiếp. Thiếu gì để đạt Level 3?"
+      },
+      {
+        "id": "DT-INT2001-05-004",
+        "topic": "HTTP",
+        "page": 9,
+        "text": "Mã nào biểu thị tạo tài nguyên thành công?"
+      },
+      {
+        "id": "DT-INT2001-05-009",
+        "topic": "Pagination",
+        "page": 13,
+        "text": "Muốn lấy trang 2 gồm 20 mục, URI nào đúng theo ví dụ?"
+      },
+      {
+        "id": "DT-INT2001-05-014",
+        "topic": "URI",
+        "page": 7,
+        "text": "Muốn đọc đơn hàng của user 42, lọc trạng thái done, URI nào phù hợp?"
+      },
+      {
+        "id": "DT-INT2001-05-005",
+        "topic": "REST maturity",
+        "page": 5,
+        "text": "Richardson Level 3 bổ sung gì?"
+      },
+      {
+        "id": "DT-INT2001-05-010",
+        "topic": "Error handling",
+        "page": 15,
+        "text": "Muốn client nhận lỗi có cấu trúc nhất quán, chọn gì?"
+      },
+      {
+        "id": "DT-INT2001-05-015",
+        "topic": "Versioning",
+        "page": 14,
+        "text": "Muốn URI không đổi nhưng client chỉ rõ phiên bản qua header, chọn gì?"
+      },
+      {
+        "id": "DT-INT2001-05-016",
+        "topic": "Mã phản hồi",
+        "page": 9,
+        "text": "Mã nào diễn đạt thành công và không có nội dung phản hồi theo bảng HTTP?"
+      },
+      {
+        "id": "DT-INT2001-05-019",
+        "topic": "Định dạng HTTP",
+        "page": 11,
+        "text": "Client gửi Accept: application/json. Khi đọc phản hồi, cần nhìn trường nào để biết kiểu dữ liệu server khai báo cho phần thân?"
+      },
+      {
+        "id": "DT-INT2001-05-024",
+        "topic": "Kết hợp bộ lọc",
+        "page": 12,
+        "text": "Muốn tìm từ hoc trong các todo đã xong, giữ endpoint chung và tên tham số của bài. Chọn yêu cầu nào?"
+      },
+      {
+        "id": "DT-INT2001-05-017",
+        "topic": "Ràng buộc REST",
+        "page": 4,
+        "text": "Ràng buộc nào yêu cầu phản hồi cho biết có thể lưu đệm hay không?"
+      },
+      {
+        "id": "DT-INT2001-05-020",
+        "topic": "Vị trí phiên bản",
+        "page": 14,
+        "text": "Cách nào đặt phiên bản 2 trong phần đường dẫn theo mẫu của slide?"
+      },
+      {
+        "id": "DT-INT2001-05-025",
+        "topic": "Quy ước URI",
+        "page": 7,
+        "text": "Thiết kế URI cho một tài nguyên có ID 42 trong bộ sưu tập user profiles. Cách nào đồng thời đúng quy ước đặt từ ghép, định danh và định dạng trong bài?"
+      },
+      {
+        "id": "DT-INT2001-05-018",
+        "topic": "Mức Richardson",
+        "page": 5,
+        "text": "Trong mô hình Richardson, thay đổi chính từ mức 0 lên mức 1 là gì?"
+      },
+      {
+        "id": "DT-INT2001-05-021",
+        "topic": "An toàn HTTP",
+        "page": 10,
+        "text": "Dựa vào bảng trong bài, nhận định nào về PUT là đúng?"
+      },
+      {
+        "id": "DT-INT2001-05-022",
+        "topic": "Chi tiết lỗi",
+        "page": 15,
+        "text": "Ví dụ Invalid ID dùng TypedResults.Problem với statusCode 400. Cặp trường nào trong nội dung lỗi biểu thị tiêu đề và mã HTTP tương ứng?"
+      },
+      {
+        "id": "DT-INT2001-05-023",
+        "topic": "Thông tin phân trang",
+        "page": 13,
+        "text": "Với page=2, size=20 và total=87 theo mẫu, total diễn đạt gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-001",
+        "topic": "REST",
+        "page": 3,
+        "text": "REST là giao thức hay kiểu kiến trúc?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-002",
+        "topic": "REST constraints",
+        "page": 4,
+        "text": "Stateless yêu cầu gì về trạng thái phiên client?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-003",
+        "topic": "REST constraints",
+        "page": 4,
+        "text": "Ràng buộc Code on Demand có bắt buộc không?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-004",
+        "topic": "Resource design",
+        "page": 6,
+        "text": "URI tài nguyên nên đặt bằng danh từ hay động từ?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-005",
+        "topic": "HTTP methods",
+        "page": 8,
+        "text": "HTTP method nào dùng để tạo tài nguyên mới theo bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-006",
+        "topic": "HTTP status codes",
+        "page": 9,
+        "text": "HTTP 404 biểu thị gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-007",
+        "topic": "Content negotiation",
+        "page": 11,
+        "text": "Header nào khai báo định dạng phản hồi client mong muốn?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-008",
+        "topic": "HATEOAS",
+        "page": 16,
+        "text": "HATEOAS thuộc mức nào của Richardson Maturity Model?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-009",
+        "topic": "Richardson Maturity Model",
+        "page": 5,
+        "text": "API có URI tài nguyên và dùng đúng HTTP verb/status nhưng chưa có hypermedia ở mức nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-010",
+        "topic": "Resource design",
+        "page": 7,
+        "text": "URI nào biểu diễn danh sách bình luận của todo 42?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-011",
+        "topic": "HTTP methods",
+        "page": 8,
+        "text": "PUT và PATCH khác nhau về phạm vi cập nhật ra sao?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-012",
+        "topic": "Idempotency",
+        "page": 10,
+        "text": "DELETE có idempotent không, theo bảng trong bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-013",
+        "topic": "Filtering",
+        "page": 12,
+        "text": "Lọc todo có status done bằng URI nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-014",
+        "topic": "Pagination",
+        "page": 13,
+        "text": "Vì sao cần giới hạn size tối đa khi phân trang?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-015",
+        "topic": "Error handling",
+        "page": 15,
+        "text": "ProblemDetails chuẩn hóa những trường lỗi nào được bài nêu?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-016",
+        "topic": "Idempotency",
+        "page": 10,
+        "text": "Vì sao không thể kết luận mọi PATCH đều idempotent?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-017",
+        "topic": "Pagination",
+        "page": 13,
+        "text": "Khi dữ liệu thường xuyên thay đổi, bài gợi ý kiểu phân trang nào ổn định hơn?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-018",
+        "topic": "API versioning",
+        "page": 14,
+        "text": "Muốn giữ URI không đổi khi chọn phiên bản, dùng cách nào trong bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-019",
+        "topic": "HATEOAS",
+        "page": 16,
+        "text": "Vì sao liên kết complete trong response giúp client ít phụ thuộc URI cố định?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-020",
+        "topic": "REST vs RPC",
+        "page": 17,
+        "text": "Vì sao `/getAllTodos` kém phù hợp với thiết kế REST trong bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-021",
+        "topic": "Mã phản hồi",
+        "page": 9,
+        "text": "503 trong bảng thuộc nhóm lỗi phía nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-022",
+        "topic": "Ràng buộc REST",
+        "page": 4,
+        "text": "Ràng buộc nào cho phép client không cần biết nó đang gọi qua trung gian?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-023",
+        "topic": "Mức Richardson",
+        "page": 5,
+        "text": "Một API gom mọi thao tác RPC vào đúng một endpoint HTTP tương ứng mức nào trong bài?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-024",
+        "topic": "Định dạng HTTP",
+        "page": 11,
+        "text": "Nhận Content-Type: application/json có nghĩa phần thân được khai báo ở dạng nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-025",
+        "topic": "Vị trí phiên bản",
+        "page": 14,
+        "text": "Trong /todos?v=1, phiên bản được truyền ở phần nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-026",
+        "topic": "Kết hợp bộ lọc",
+        "page": 12,
+        "text": "Vì sao nên để tham số lọc là tùy chọn?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-027",
+        "topic": "Chi tiết lỗi",
+        "page": 15,
+        "text": "Trong ví dụ .NET, lời gọi nào đăng ký dịch vụ ProblemDetails?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-028",
+        "topic": "An toàn HTTP",
+        "page": 10,
+        "text": "Từ việc một phương thức có tính lũy đẳng có thể suy ra phương thức đó safe không?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-029",
+        "topic": "Thông tin phân trang",
+        "page": 13,
+        "text": "Có 87 mục, mỗi trang tối đa 20 và các trang trước đều đầy. Trang cuối có bao nhiêu mục?"
+      },
+      {
+        "id": "DT-FC-INT2001-05-030",
+        "topic": "Quy ước URI",
+        "page": 7,
+        "text": "Khi thêm tiêu chí sắp xếp vào danh sách tài nguyên, nên đặt tiêu chí ở đâu để giữ nguyên đường dẫn?"
+      }
+    ]
+  },
+  {
+    "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+    "course": "INT2001",
+    "document_id": "moodle:802c9fc977a8335465ee:course:3:resource:19",
+    "version": "c0198e88fa2047ccae9384a9e7909397",
+    "sha256": "0927060d83a47655a872c28eb1155e94faa1b6e71d8881b86a8d5f31ca2b0eee",
+    "reviewed": 0,
+    "questions": {
+      "basic": 8,
+      "intermediate": 10,
+      "advanced": 7
+    },
+    "cards": {
+      "basic": 11,
+      "intermediate": 11,
+      "advanced": 8
+    },
+    "items": [
+      {
+        "id": "DT-INT2001-06-001",
+        "topic": "Minimal API",
+        "page": 3,
+        "text": "Minimal API khai báo endpoint trực tiếp trên đối tượng nào?"
+      },
+      {
+        "id": "DT-INT2001-06-006",
+        "topic": "Routing",
+        "page": 7,
+        "text": "Route /todos/{id:int} phù hợp đường dẫn nào?"
+      },
+      {
+        "id": "DT-INT2001-06-011",
+        "topic": "Route groups",
+        "page": 12,
+        "text": "Nhiều endpoint /todos cần cùng chính sách xác thực. Cách tổ chức nào giảm lặp cấu hình?"
+      },
+      {
+        "id": "DT-INT2001-06-002",
+        "topic": "Routing",
+        "page": 6,
+        "text": "Phương thức nào đăng ký endpoint GET?"
+      },
+      {
+        "id": "DT-INT2001-06-007",
+        "topic": "Binding",
+        "page": 8,
+        "text": "Muốn q lấy rõ ràng từ query string, dùng attribute nào?"
+      },
+      {
+        "id": "DT-INT2001-06-012",
+        "topic": "Validation",
+        "page": 10,
+        "text": "Product có [Range(1,1000)] int Qty, validation đã bật. Request Qty=0 nên nhận gì?"
+      },
+      {
+        "id": "DT-INT2001-06-003",
+        "topic": "DI",
+        "page": 9,
+        "text": "Service được đăng ký ở đâu trong ví dụ?"
+      },
+      {
+        "id": "DT-INT2001-06-008",
+        "topic": "TypedResults",
+        "page": 11,
+        "text": "Không tìm thấy todo theo id, kết quả nào phù hợp?"
+      },
+      {
+        "id": "DT-INT2001-06-013",
+        "topic": "Endpoint filters",
+        "page": 16,
+        "text": "Muốn đo thời gian handler và giữ handler gọn, filter nên làm gì?"
+      },
+      {
+        "id": "DT-INT2001-06-004",
+        "topic": "Validation",
+        "page": 10,
+        "text": "Phương thức bật validation tích hợp .NET 10 là gì?"
+      },
+      {
+        "id": "DT-INT2001-06-009",
+        "topic": "OpenAPI",
+        "page": 13,
+        "text": "Cặp phương thức nào đăng ký và công bố tài liệu OpenAPI?"
+      },
+      {
+        "id": "DT-INT2001-06-014",
+        "topic": "Versioning",
+        "page": 15,
+        "text": "Cùng nhóm route có v1 và v2, endpoint chỉ phục vụ v1 cần gắn gì?"
+      },
+      {
+        "id": "DT-INT2001-06-005",
+        "topic": "Route groups",
+        "page": 12,
+        "text": "MapGroup dùng để làm gì?"
+      },
+      {
+        "id": "DT-INT2001-06-010",
+        "topic": "SSE",
+        "page": 17,
+        "text": "Theo dõi tiến trình một chiều từ server đến trình duyệt phù hợp công nghệ nào?"
+      },
+      {
+        "id": "DT-INT2001-06-015",
+        "topic": "DI",
+        "page": 9,
+        "text": "Handler cần IRepo nhưng chưa đăng ký hiện thực. Theo mẫu bài giảng, sửa ở đâu?"
+      },
+      {
+        "id": "DT-INT2001-06-016",
+        "topic": "Ánh xạ HTTP",
+        "page": 7,
+        "text": "Trong ví dụ CRUD, phương thức nào gắn handler Update với yêu cầu PUT?"
+      },
+      {
+        "id": "DT-INT2001-06-019",
+        "topic": "Thứ tự khởi tạo",
+        "page": 6,
+        "text": "Sau WebApplication.CreateBuilder(args), cần làm gì để có biến app trước khi gọi app.MapGet trong ví dụ?"
+      },
+      {
+        "id": "DT-INT2001-06-024",
+        "topic": "Tiền tố nhóm",
+        "page": 12,
+        "text": "Đã có var todos = app.MapGroup(\"/todos\");. Cách nào tạo đúng GET /todos/{id} và kế thừa cấu hình nhóm, với GetOne là handler hợp lệ?"
+      },
+      {
+        "id": "DT-INT2001-06-017",
+        "topic": "Nguồn tham số",
+        "page": 8,
+        "text": "Muốn chỉ định rõ tham số được đọc từ phần thân JSON của yêu cầu, dùng attribute nào?"
+      },
+      {
+        "id": "DT-INT2001-06-020",
+        "topic": "Phản hồi có kiểu",
+        "page": 11,
+        "text": "repo.Find(id) đã tìm được todo t. Theo mẫu của bài, biểu thức nào trả thành công 200 kèm chính dữ liệu đó?"
+      },
+      {
+        "id": "DT-INT2001-06-025",
+        "topic": "Ràng buộc dữ liệu",
+        "page": 10,
+        "text": "Product có [Required] trên Name và [Range(1,1000)] trên Qty. Khi bật validation, bộ nào thỏa cả hai quy tắc?"
+      },
+      {
+        "id": "DT-INT2001-06-018",
+        "topic": "Định dạng OpenAPI",
+        "page": 13,
+        "text": "Ngoài JSON, định dạng tài liệu nào được minh họa bằng đường dẫn thứ hai của MapOpenApi?"
+      },
+      {
+        "id": "DT-INT2001-06-021",
+        "topic": "Chọn dịch vụ",
+        "page": 9,
+        "text": "Có nhiều hiện thực của cùng một interface và cần phân biệt chúng bằng khóa. Bài giới thiệu cơ chế nào?"
+      },
+      {
+        "id": "DT-INT2001-06-022",
+        "topic": "Luồng sự kiện",
+        "page": 17,
+        "text": "SSE trong bài có đáp ứng trực tiếp yêu cầu cả hai phía cùng đẩy sự kiện qua chính luồng SSE không?"
+      },
+      {
+        "id": "DT-INT2001-06-023",
+        "topic": "Chuỗi filter",
+        "page": 16,
+        "text": "Trong filter có var r = await next(ctx); return r; muốn ghi log sau khi phần xử lý phía sau thành công và trả nguyên kết quả, đặt lệnh log ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-001",
+        "topic": "Minimal API",
+        "page": 3,
+        "text": "Minimal API khai báo endpoint ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-002",
+        "topic": "Application startup",
+        "page": 6,
+        "text": "`WebApplication.CreateBuilder(args)` dùng làm gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-003",
+        "topic": "Application startup",
+        "page": 6,
+        "text": "`app.Run()` có nhiệm vụ gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-004",
+        "topic": "Routing",
+        "page": 7,
+        "text": "Phương thức nào khai báo endpoint HTTP GET?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-005",
+        "topic": "Parameter binding",
+        "page": 8,
+        "text": "Attribute nào chỉ định lấy tham số từ query string?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-006",
+        "topic": "Dependency injection",
+        "page": 9,
+        "text": "Service được đăng ký ở đâu trước khi build ứng dụng?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-007",
+        "topic": "Validation",
+        "page": 10,
+        "text": "Phương thức nào bật validation tích hợp trong .NET 10?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-008",
+        "topic": "OpenAPI",
+        "page": 13,
+        "text": "Hai lời gọi nào đăng ký và ánh xạ tài liệu OpenAPI?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-009",
+        "topic": "Routing",
+        "page": 7,
+        "text": "Route `/todos/{id:int}` ràng buộc id như thế nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-010",
+        "topic": "Parameter binding",
+        "page": 8,
+        "text": "Handler nhận `IRepo repo` đã đăng ký DI bằng cách nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-011",
+        "topic": "Validation",
+        "page": 10,
+        "text": "Với `[Range(1,1000)]`, Qty=0 có hợp lệ không?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-012",
+        "topic": "TypedResults",
+        "page": 11,
+        "text": "Khi không tìm thấy tài nguyên, dùng TypedResults nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-013",
+        "topic": "Route groups",
+        "page": 12,
+        "text": "`MapGroup('/todos')` giúp tổ chức endpoint thế nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-014",
+        "topic": "OpenAPI",
+        "page": 14,
+        "text": "Swagger UI hoặc Scalar có tác dụng gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-015",
+        "topic": "API versioning",
+        "page": 15,
+        "text": "`MapToApiVersion(1.0)` dùng làm gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-016",
+        "topic": "Route groups",
+        "page": 12,
+        "text": "Muốn áp dụng yêu cầu xác thực cho cả nhóm endpoint, dùng cách nào trong ví dụ?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-017",
+        "topic": "Endpoint filters",
+        "page": 16,
+        "text": "Muốn đo thời gian xử lý riêng một endpoint, nên đặt logic ở đâu?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-018",
+        "topic": "Validation",
+        "page": 10,
+        "text": "Nếu một endpoint cần tự xử lý validation, bài giới thiệu cách tắt validation riêng nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-019",
+        "topic": "SSE",
+        "page": 17,
+        "text": "Khi chỉ cần server đẩy tiến trình đến client, bài đề xuất công nghệ nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-020",
+        "topic": "Minimal API",
+        "page": 4,
+        "text": "Khi dự án lớn cần nhiều quy ước Controller/Action, bài gợi ý mô hình nào?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-021",
+        "topic": "API versioning",
+        "page": 15,
+        "text": "Chỉ đặt nhãn v1 bằng `WithTags` đã giới hạn phiên bản của endpoint chưa?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-022",
+        "topic": "Ánh xạ HTTP",
+        "page": 7,
+        "text": "Trong mẫu route, {*rest} dùng để làm gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-023",
+        "topic": "Nguồn tham số",
+        "page": 8,
+        "text": "Dùng attribute nào để chỉ rõ tham số đến từ đường dẫn đã khớp?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-024",
+        "topic": "Định dạng OpenAPI",
+        "page": 13,
+        "text": "Theo slide .NET 10, phiên bản đặc tả OpenAPI mặc định là gì?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-025",
+        "topic": "Phản hồi có kiểu",
+        "page": 11,
+        "text": "Vì sao kiểu kết quả cụ thể giúp sinh tài liệu API?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-026",
+        "topic": "Ràng buộc dữ liệu",
+        "page": 10,
+        "text": "Có thể đặt Required và Range trên tham số của record trong ví dụ Product không?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-027",
+        "topic": "Luồng sự kiện",
+        "page": 17,
+        "text": "Kiểu nào trong ví dụ nhịp tim biểu diễn dãy số nguyên được cung cấp bất đồng bộ cho SSE?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-028",
+        "topic": "Tiền tố nhóm",
+        "page": 12,
+        "text": "Muốn gắn nhãn Todos cho mọi endpoint trong nhóm mà không tự bật xác thực, gọi gì trên nhóm?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-029",
+        "topic": "Chuỗi filter",
+        "page": 16,
+        "text": "Khi nhiều endpoint trong cùng nhóm cần một filter ghi log, có thể gắn filter ở cấp nào để dùng chung?"
+      },
+      {
+        "id": "DT-FC-INT2001-06-030",
+        "topic": "Thiết kế API công khai",
+        "page": 18,
+        "text": "Theo danh sách thực hành tốt, nên lên kế hoạch phiên bản cho API công khai vào lúc nào?"
+      }
+    ]
+  }
+]

@@ -156,7 +156,8 @@ def test_empty_sources_use_grounded_chat_safe_response_without_provider():
 
     assert response.status_code == 200
     assert response.json()["sources"] == []
-    assert response.json()["ai"] == {"provider": "safe-fallback", "model": "local-safe", "fallback_used": True}
+    assert response.json()["ai"] == {"provider": "safe-fallback", "model": "local-safe",
+                                      "fallback_used": True, "provider_calls": 0, "latency_ms": 0.0}
     orchestrator.generate.assert_not_awaited()
 
 

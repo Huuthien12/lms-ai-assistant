@@ -147,6 +147,8 @@ class GroundedChatService:
                     "provider": safe_result.provider,
                     "model": safe_result.model,
                     "fallback_used": safe_result.fallback_used,
+                    "provider_calls": 0,
+                    "latency_ms": 0.0,
                 },
             )
 
@@ -158,8 +160,11 @@ class GroundedChatService:
             system_prompt=prepared.system_prompt,
             **kwargs
         )
-        logger.info("grounded_chat_generation provider=%s model=%s latency_ms=%.1f fallback=%s",
-                    result.provider, result.model, result.latency_ms, result.fallback_used)
+        provider_calls=result.metadata.get("provider_calls",1) if isinstance(result.metadata,dict) else 1
+        if type(provider_calls) is not int or provider_calls < 0:
+            provider_calls=1
+        logger.info("grounded_chat_generation provider=%s model=%s provider_calls=%s latency_ms=%.1f fallback=%s",
+                    result.provider, result.model, provider_calls, result.latency_ms, result.fallback_used)
         raw = result.content if result.status == "success" else ""
         prompt_data = json.loads(prepared.prompt)
         source_texts = [block["content"] for block in prompt_data["reference_data"]]
@@ -179,5 +184,7 @@ class GroundedChatService:
                 "provider": result.provider,
                 "model": result.model,
                 "fallback_used": result.fallback_used or evaluation["display_action"] == "fallback",
+                "provider_calls": provider_calls,
+                "latency_ms": result.latency_ms,
             },
         )

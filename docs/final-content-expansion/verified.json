@@ -1,0 +1,841 @@
+{
+  "changed": [
+    "DeepTutor_Quiz_Bank_v1/question_bank.json",
+    "DeepTutor_Flashcard_Bank_v1/flashcard_bank.json",
+    "lms-dlu-demo/curated_question_bank_v1.json",
+    "lms-dlu-demo/curated_flashcard_bank_v1.json",
+    "DeepTutor_Knowledge_Bank_v1/knowledge_bank.json",
+    "tests/test_curated_flashcard_bank.py",
+    "tests/test_curated_question_bank.py",
+    "tests/test_verified_learning_integration.py"
+  ],
+  "unchanged": 353,
+  "added": [
+    {
+      "id": "DT-FC-INT1339-01-021",
+      "topic": "Tạm dừng",
+      "page": 11,
+      "knowledge": "DT-KB-INT1339-01-018",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-01-022",
+      "topic": "Gọi hàm",
+      "page": 3,
+      "knowledge": "DT-KB-INT1339-01-012",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-01-023",
+      "topic": "Logarit",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-01-016",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-01-024",
+      "topic": "Docstring",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-01-004",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-01-025",
+      "topic": "Đổi đơn vị góc",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-01-017",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-01-026",
+      "topic": "Khoảng ngẫu nhiên",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-01-010",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-01-027",
+      "topic": "Làm tròn số",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-01-009",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-01-028",
+      "topic": "Biến toàn cục",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-01-005",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-01-029",
+      "topic": "Ngăn xếp hàm",
+      "page": 4,
+      "knowledge": "DT-KB-INT1339-01-003",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-01-030",
+      "topic": "Đối số mặc định",
+      "page": 6,
+      "knowledge": "DT-KB-INT1339-01-006",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-01-016",
+      "topic": "Docstring",
+      "page": 4,
+      "knowledge": "DT-KB-INT1339-01-004",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-01-017",
+      "topic": "Logarit",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-01-016",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-01-018",
+      "topic": "Tạm dừng",
+      "page": 11,
+      "knowledge": "DT-KB-INT1339-01-018",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-01-019",
+      "topic": "Đổi đơn vị góc",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-01-017",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-01-020",
+      "topic": "Ngăn xếp hàm",
+      "page": 4,
+      "knowledge": "DT-KB-INT1339-01-003",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-01-021",
+      "topic": "Đối số mặc định",
+      "page": 6,
+      "knowledge": "DT-KB-INT1339-01-006",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-01-022",
+      "topic": "Căn bậc hai",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-01-020",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-01-023",
+      "topic": "Biến toàn cục",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-01-005",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-01-024",
+      "topic": "Giá trị trả về",
+      "page": 12,
+      "knowledge": "DT-KB-INT1339-01-014",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-01-025",
+      "topic": "Hàm làm đối số",
+      "page": 7,
+      "knowledge": "DT-KB-INT1339-01-007",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-02-022",
+      "topic": "Kiểm tra chuỗi",
+      "page": 1,
+      "knowledge": "DT-KB-INT1339-02-001",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-02-023",
+      "topic": "Tra cứu từ điển",
+      "page": 14,
+      "knowledge": "DT-KB-INT1339-02-009",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-02-024",
+      "topic": "Chỉ số list",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-02-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-02-025",
+      "topic": "Đảo thứ tự",
+      "page": 8,
+      "knowledge": "DT-KB-INT1339-02-005",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-02-026",
+      "topic": "Bước cắt chuỗi",
+      "page": 2,
+      "knowledge": "DT-KB-INT1339-02-002",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-02-027",
+      "topic": "Nối tuple",
+      "page": 13,
+      "knowledge": "DT-KB-INT1339-02-008",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-02-028",
+      "topic": "Khóa sắp xếp",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-02-023",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-02-029",
+      "topic": "Hàng ma trận",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-02-007",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-02-030",
+      "topic": "Phép toán tập hợp",
+      "page": 16,
+      "knowledge": "DT-KB-INT1339-02-010",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-02-017",
+      "topic": "Kiểm tra chuỗi",
+      "page": 1,
+      "knowledge": "DT-KB-INT1339-02-001",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-02-018",
+      "topic": "Chỉ số list",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-02-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-02-019",
+      "topic": "Tra cứu từ điển",
+      "page": 14,
+      "knowledge": "DT-KB-INT1339-02-009",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-02-020",
+      "topic": "Đảo thứ tự",
+      "page": 8,
+      "knowledge": "DT-KB-INT1339-02-005",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-02-021",
+      "topic": "Bước cắt chuỗi",
+      "page": 2,
+      "knowledge": "DT-KB-INT1339-02-002",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-02-022",
+      "topic": "Tra cứu từ điển",
+      "page": 15,
+      "knowledge": "DT-KB-INT1339-02-009",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-02-023",
+      "topic": "Phép toán tập hợp",
+      "page": 16,
+      "knowledge": "DT-KB-INT1339-02-010",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-02-024",
+      "topic": "Khóa sắp xếp",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-02-023",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-02-025",
+      "topic": "Hàng ma trận",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-02-007",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-03-021",
+      "topic": "So sánh",
+      "page": 2,
+      "knowledge": "DT-KB-INT1339-03-002",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-03-022",
+      "topic": "Chuỗi điều kiện",
+      "page": 3,
+      "knowledge": "DT-KB-INT1339-03-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-03-023",
+      "topic": "Chọn vòng lặp",
+      "page": 7,
+      "knowledge": "DT-KB-INT1339-03-020",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT1339-03-024",
+      "topic": "Lệnh pass",
+      "page": 4,
+      "knowledge": "DT-KB-INT1339-03-004",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-03-025",
+      "topic": "Bước nhảy range",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-03-006",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-03-026",
+      "topic": "Kiểm tra biên",
+      "page": 8,
+      "knowledge": "DT-KB-INT1339-03-019",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-03-027",
+      "topic": "Biểu thức điều kiện",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-03-003",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT1339-03-028",
+      "topic": "Hoàn tất vòng for",
+      "page": 14,
+      "knowledge": "DT-KB-INT1339-03-010",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-03-029",
+      "topic": "Vòng lặp lồng",
+      "page": 15,
+      "knowledge": "DT-KB-INT1339-03-011",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT1339-03-030",
+      "topic": "Cập nhật biến lặp",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-03-005",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-03-016",
+      "topic": "Chuỗi điều kiện",
+      "page": 3,
+      "knowledge": "DT-KB-INT1339-03-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-03-017",
+      "topic": "So sánh",
+      "page": 2,
+      "knowledge": "DT-KB-INT1339-03-002",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-03-018",
+      "topic": "Chọn vòng lặp",
+      "page": 9,
+      "knowledge": "DT-KB-INT1339-03-020",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT1339-03-019",
+      "topic": "Lệnh pass",
+      "page": 4,
+      "knowledge": "DT-KB-INT1339-03-004",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-03-020",
+      "topic": "Biểu thức điều kiện",
+      "page": 5,
+      "knowledge": "DT-KB-INT1339-03-003",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-03-021",
+      "topic": "Kiểm tra biên",
+      "page": 8,
+      "knowledge": "DT-KB-INT1339-03-019",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-03-022",
+      "topic": "Bước nhảy range",
+      "page": 10,
+      "knowledge": "DT-KB-INT1339-03-006",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-03-023",
+      "topic": "Chuỗi điều kiện",
+      "page": 3,
+      "knowledge": "DT-KB-INT1339-03-003",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT1339-03-024",
+      "topic": "Hoàn tất vòng for",
+      "page": 14,
+      "knowledge": "DT-KB-INT1339-03-010",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-03-025",
+      "topic": "Vòng lặp lồng",
+      "page": 15,
+      "knowledge": "DT-KB-INT1339-03-011",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT1339-03-026",
+      "topic": "Thoát vòng lặp",
+      "page": 11,
+      "knowledge": "DT-KB-INT1339-03-007",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-04-021",
+      "topic": "Giới hạn Client-Server",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-04-024",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-04-022",
+      "topic": "Các lớp Clean Architecture",
+      "page": 28,
+      "knowledge": "DT-KB-INT2001-04-012",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-04-023",
+      "topic": "Giới hạn MVC",
+      "page": 13,
+      "knowledge": "DT-KB-INT2001-04-027",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-04-024",
+      "topic": "Chiến lược cache",
+      "page": 24,
+      "knowledge": "DT-KB-INT2001-04-010",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-04-025",
+      "topic": "Mở rộng nguyên khối",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-04-026",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-04-026",
+      "topic": "Kiểm thử MVP",
+      "page": 18,
+      "knowledge": "DT-KB-INT2001-04-028",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-04-027",
+      "topic": "Tích hợp SOA",
+      "page": 23,
+      "knowledge": "DT-KB-INT2001-04-030",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-04-028",
+      "topic": "Aggregate",
+      "page": 26,
+      "knowledge": "DT-KB-INT2001-04-031",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-04-029",
+      "topic": "Tách đọc ghi",
+      "page": 34,
+      "knowledge": "DT-KB-INT2001-04-013",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-04-030",
+      "topic": "Chi phí kiến trúc",
+      "page": 31,
+      "knowledge": "DT-KB-INT2001-04-021",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-04-016",
+      "topic": "Chiến lược cache",
+      "page": 24,
+      "knowledge": "DT-KB-INT2001-04-010",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-04-017",
+      "topic": "Các lớp Clean Architecture",
+      "page": 28,
+      "knowledge": "DT-KB-INT2001-04-012",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-04-018",
+      "topic": "Aggregate",
+      "page": 25,
+      "knowledge": "DT-KB-INT2001-04-031",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-04-019",
+      "topic": "Giới hạn Client-Server",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-04-024",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-04-020",
+      "topic": "Kiểm thử MVP",
+      "page": 18,
+      "knowledge": "DT-KB-INT2001-04-028",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-04-021",
+      "topic": "Ràng buộc MVVM",
+      "page": 20,
+      "knowledge": "DT-KB-INT2001-04-029",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-04-022",
+      "topic": "Mở rộng nguyên khối",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-04-026",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-04-023",
+      "topic": "Kết dính và phụ thuộc",
+      "page": 5,
+      "knowledge": "DT-KB-INT2001-04-018",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-04-024",
+      "topic": "Tách đọc ghi",
+      "page": 33,
+      "knowledge": "DT-KB-INT2001-04-013",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-04-025",
+      "topic": "Kỷ luật phân lớp",
+      "page": 9,
+      "knowledge": "DT-KB-INT2001-04-025",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-05-021",
+      "topic": "Mã phản hồi",
+      "page": 9,
+      "knowledge": "DT-KB-INT2001-05-006",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-05-022",
+      "topic": "Ràng buộc REST",
+      "page": 4,
+      "knowledge": "DT-KB-INT2001-05-002",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-05-023",
+      "topic": "Mức Richardson",
+      "page": 5,
+      "knowledge": "DT-KB-INT2001-05-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-05-024",
+      "topic": "Định dạng HTTP",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-05-008",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-05-025",
+      "topic": "Vị trí phiên bản",
+      "page": 14,
+      "knowledge": "DT-KB-INT2001-05-011",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-05-026",
+      "topic": "Kết hợp bộ lọc",
+      "page": 12,
+      "knowledge": "DT-KB-INT2001-05-009",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-05-027",
+      "topic": "Chi tiết lỗi",
+      "page": 15,
+      "knowledge": "DT-KB-INT2001-05-012",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-05-028",
+      "topic": "An toàn HTTP",
+      "page": 10,
+      "knowledge": "DT-KB-INT2001-05-007",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-05-029",
+      "topic": "Thông tin phân trang",
+      "page": 13,
+      "knowledge": "DT-KB-INT2001-05-010",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-05-030",
+      "topic": "Quy ước URI",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-05-004",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-05-016",
+      "topic": "Mã phản hồi",
+      "page": 9,
+      "knowledge": "DT-KB-INT2001-05-006",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-05-017",
+      "topic": "Ràng buộc REST",
+      "page": 4,
+      "knowledge": "DT-KB-INT2001-05-002",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-05-018",
+      "topic": "Mức Richardson",
+      "page": 5,
+      "knowledge": "DT-KB-INT2001-05-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-05-019",
+      "topic": "Định dạng HTTP",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-05-008",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-05-020",
+      "topic": "Vị trí phiên bản",
+      "page": 14,
+      "knowledge": "DT-KB-INT2001-05-011",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-05-021",
+      "topic": "An toàn HTTP",
+      "page": 10,
+      "knowledge": "DT-KB-INT2001-05-007",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-05-022",
+      "topic": "Chi tiết lỗi",
+      "page": 15,
+      "knowledge": "DT-KB-INT2001-05-012",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-05-023",
+      "topic": "Thông tin phân trang",
+      "page": 13,
+      "knowledge": "DT-KB-INT2001-05-010",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-05-024",
+      "topic": "Kết hợp bộ lọc",
+      "page": 12,
+      "knowledge": "DT-KB-INT2001-05-009",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-05-025",
+      "topic": "Quy ước URI",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-05-004",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-06-022",
+      "topic": "Ánh xạ HTTP",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-06-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-06-023",
+      "topic": "Nguồn tham số",
+      "page": 8,
+      "knowledge": "DT-KB-INT2001-06-004",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-06-024",
+      "topic": "Định dạng OpenAPI",
+      "page": 13,
+      "knowledge": "DT-KB-INT2001-06-009",
+      "level": "basic"
+    },
+    {
+      "id": "DT-FC-INT2001-06-025",
+      "topic": "Phản hồi có kiểu",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-06-007",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-06-026",
+      "topic": "Ràng buộc dữ liệu",
+      "page": 10,
+      "knowledge": "DT-KB-INT2001-06-006",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-06-027",
+      "topic": "Luồng sự kiện",
+      "page": 17,
+      "knowledge": "DT-KB-INT2001-06-012",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-FC-INT2001-06-028",
+      "topic": "Tiền tố nhóm",
+      "page": 12,
+      "knowledge": "DT-KB-INT2001-06-008",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-06-029",
+      "topic": "Chuỗi filter",
+      "page": 16,
+      "knowledge": "DT-KB-INT2001-06-011",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-FC-INT2001-06-030",
+      "topic": "Thiết kế API công khai",
+      "page": 18,
+      "knowledge": "DT-KB-INT2001-06-025",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-06-016",
+      "topic": "Ánh xạ HTTP",
+      "page": 7,
+      "knowledge": "DT-KB-INT2001-06-003",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-06-017",
+      "topic": "Nguồn tham số",
+      "page": 8,
+      "knowledge": "DT-KB-INT2001-06-004",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-06-018",
+      "topic": "Định dạng OpenAPI",
+      "page": 13,
+      "knowledge": "DT-KB-INT2001-06-009",
+      "level": "basic"
+    },
+    {
+      "id": "DT-INT2001-06-019",
+      "topic": "Thứ tự khởi tạo",
+      "page": 6,
+      "knowledge": "DT-KB-INT2001-06-002",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-06-020",
+      "topic": "Phản hồi có kiểu",
+      "page": 11,
+      "knowledge": "DT-KB-INT2001-06-007",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-06-021",
+      "topic": "Chọn dịch vụ",
+      "page": 9,
+      "knowledge": "DT-KB-INT2001-06-005",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-06-022",
+      "topic": "Luồng sự kiện",
+      "page": 17,
+      "knowledge": "DT-KB-INT2001-06-012",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-06-023",
+      "topic": "Chuỗi filter",
+      "page": 16,
+      "knowledge": "DT-KB-INT2001-06-011",
+      "level": "intermediate"
+    },
+    {
+      "id": "DT-INT2001-06-024",
+      "topic": "Tiền tố nhóm",
+      "page": 12,
+      "knowledge": "DT-KB-INT2001-06-008",
+      "level": "advanced"
+    },
+    {
+      "id": "DT-INT2001-06-025",
+      "topic": "Ràng buộc dữ liệu",
+      "page": 10,
+      "knowledge": "DT-KB-INT2001-06-006",
+      "level": "advanced"
+    }
+  ]
+}

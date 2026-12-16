@@ -20,10 +20,16 @@ def load_knowledge_bank(path: Path | None = None) -> dict[str, Any]:
     for item in entries:
         doc = docmap.get(item.get("document_id"))
         pages = (item.get("source") or {}).get("pdf_pages")
+        intents = item.get("supported_intents", ["explanation"])
+        keywords = item.get("keywords_vi", [])
+        aliases = item.get("question_aliases_vi", [])
         if (not doc or item.get("course_code") != doc.get("course_code")
                 or (item.get("source") or {}).get("sha256") != doc.get("sha256")
                 or not isinstance(pages, list) or not pages
-                or any(type(page) is not int or page < 1 or page > doc.get("page_count", 0) for page in pages)):
+                or any(type(page) is not int or page < 1 or page > doc.get("page_count", 0) for page in pages)
+                or not isinstance(intents, list) or not set(intents) <= {"explanation", "example", "comparison", "steps", "reason"}
+                or not isinstance(keywords, list) or any(not isinstance(value, str) or not value.strip() for value in keywords)
+                or not isinstance(aliases, list) or any(not isinstance(value, str) or not value.strip() for value in aliases)):
             raise ValueError("knowledge_bank_invalid")
     quiz_path = Path(__file__).with_name("curated_question_bank_v1.json")
     flashcard_path = Path(__file__).with_name("curated_flashcard_bank_v1.json")
@@ -41,7 +47,8 @@ def select_knowledge_entries(bank: dict[str, Any], course_id: str, active_docume
     """Return only entries whose course and SHA match a current ACTIVE publication."""
     docs = {doc.get("id"): doc for doc in bank.get("documents", [])}
     active = [doc for doc in active_documents if doc.get("status") == "ACTIVE"
-              and doc.get("document_id") and doc.get("source_sha256")]
+              and doc.get("document_id") and doc.get("document_version_id") and doc.get("source_sha256")
+              and doc.get("course_id",course_id)==course_id]
     found = []
     for entry in bank.get("entries", []):
         authored = docs.get(entry.get("document_id"), {})
@@ -67,12 +74,29 @@ def related_active_items(entry: dict[str, Any], course_id: str, active_documents
     from curated_question_bank import load_curated_question_bank, select_curated_questions
 
     document_id = entry["authorized_source"]["document_id"]
-    topic = entry.get("topic")
-    questions = select_curated_questions(load_curated_question_bank(), course_id, active_documents,
-                                         topic, "mixed", 100, document_id)
-    valid_quiz = {item["id"] for item in questions}
-    cards = eligible_curated_flashcards(load_curated_flashcard_bank(), course_id,
-                                         active_documents, topic, "mixed", document_id)
-    valid_cards = {item["id"] for item in cards}
+    questions = load_curated_question_bank()
+    cards = load_curated_flashcard_bank()
+    # Different authored labels are allowed only for explicitly mapped IDs.
+    valid_quiz = {item["id"] for topic in {entry["topic"], *entry.get("quiz_topics", {}).values()}
+                  for item in select_curated_questions(questions, course_id, active_documents,
+                                                        topic, "mixed", 100, document_id)
+                  if item["topic"] == entry.get("quiz_topics", {}).get(item["id"], entry["topic"])}
+    valid_cards = {item["id"] for topic in {entry["topic"], *entry.get("flashcard_topics", {}).values()}
+                   for item in eligible_curated_flashcards(cards, course_id, active_documents,
+                                                           topic, "mixed", document_id)
+                   if item["topic"] == entry.get("flashcard_topics", {}).get(item["id"], entry["topic"])}
     return {"quiz_ids": [item for item in entry.get("related_quiz_ids", []) if item in valid_quiz],
             "flashcard_ids": [item for item in entry.get("related_flashcard_ids", []) if item in valid_cards]}
+
+
+def activity_bank(bank, kind, course, active, document_id, topic, knowledge_id):
+    """Narrow an Agent shortcut to current, explicitly related practice items."""
+    if not knowledge_id:
+        return bank
+    entries = select_knowledge_entries(load_knowledge_bank(), course, active, document_id)
+    entry = next((x for x in entries if x["id"] == knowledge_id and x["title"] == topic), None)
+    ids = set()
+    if document_id and entry:
+        links = related_active_items(entry, course, active)
+        ids.update(links["quiz_ids" if kind == "questions" else "flashcard_ids"])
+    return {kind: [item for item in bank[kind] if item["id"] in ids]}

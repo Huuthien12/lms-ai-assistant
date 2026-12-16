@@ -208,10 +208,14 @@ class LearningGenerationService:
         record_quiz_stage(
             correlation_id, "persistence", "passed",
             (time.monotonic() - persistence_started) * 1000)
+        public = QuizService.to_public_result(internal)
+        if reviewed:
+            for item in public["questions"]:
+                if item["question_id"] in attempted:
+                    item["previously_attempted"] = True
         return {"quiz_id": quiz_id, "course_id": scope.course_id,
                 "requested_count":question_count,"generated_count":len(internal["questions"]),
-                "assessment_mode": "reviewed" if reviewed else "practice",
-                **QuizService.to_public_result(internal)}
+                "assessment_mode": "reviewed" if reviewed else "practice", **public}
 
     async def generate_curated_quiz(self, scope: LearningScope, context: VerifiedLearningContext,
                                    *, candidates: list[dict], topic: str | None,

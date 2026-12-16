@@ -1,0 +1,580 @@
+[
+  {
+    "id": "DT-INT1339-01-016",
+    "key": "A",
+    "entry": "DT-KB-INT1339-01-004"
+  },
+  {
+    "id": "DT-INT1339-01-017",
+    "key": "B",
+    "entry": "DT-KB-INT1339-01-016",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-018",
+    "key": "A",
+    "entry": "DT-KB-INT1339-01-018"
+  },
+  {
+    "id": "DT-INT1339-01-019",
+    "key": "C",
+    "entry": "DT-KB-INT1339-01-017",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-020",
+    "key": "D",
+    "entry": "DT-KB-INT1339-01-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-021",
+    "key": "B",
+    "entry": "DT-KB-INT1339-01-006",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-022",
+    "key": "B",
+    "entry": "DT-KB-INT1339-01-020",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-023",
+    "key": "B",
+    "entry": "DT-KB-INT1339-01-005",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-024",
+    "key": "D",
+    "entry": "DT-KB-INT1339-01-014",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-01-025",
+    "key": "C",
+    "entry": "DT-KB-INT1339-01-007",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-017",
+    "key": "A",
+    "entry": "DT-KB-INT1339-02-001"
+  },
+  {
+    "id": "DT-INT1339-02-018",
+    "key": "C",
+    "entry": "DT-KB-INT1339-02-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-019",
+    "key": "C",
+    "entry": "DT-KB-INT1339-02-009",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-020",
+    "key": "B",
+    "entry": "DT-KB-INT1339-02-005",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-021",
+    "key": "A",
+    "entry": "DT-KB-INT1339-02-002"
+  },
+  {
+    "id": "DT-INT1339-02-022",
+    "key": "C",
+    "entry": "DT-KB-INT1339-02-009",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-023",
+    "key": "D",
+    "entry": "DT-KB-INT1339-02-010",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-024",
+    "key": "D",
+    "entry": "DT-KB-INT1339-02-023",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-02-025",
+    "key": "C",
+    "entry": "DT-KB-INT1339-02-007",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-016",
+    "key": "D",
+    "entry": "DT-KB-INT1339-03-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-017",
+    "key": "C",
+    "entry": "DT-KB-INT1339-03-002",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-018",
+    "key": "D",
+    "entry": "DT-KB-INT1339-03-020",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-019",
+    "key": "D",
+    "entry": "DT-KB-INT1339-03-004",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-020",
+    "key": "C",
+    "entry": "DT-KB-INT1339-03-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-021",
+    "key": "A",
+    "entry": "DT-KB-INT1339-03-019"
+  },
+  {
+    "id": "DT-INT1339-03-022",
+    "key": "D",
+    "entry": "DT-KB-INT1339-03-006",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-023",
+    "key": "A",
+    "entry": "DT-KB-INT1339-03-003"
+  },
+  {
+    "id": "DT-INT1339-03-024",
+    "key": "B",
+    "entry": "DT-KB-INT1339-03-010",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-025",
+    "key": "C",
+    "entry": "DT-KB-INT1339-03-011",
+    "profile": true
+  },
+  {
+    "id": "DT-INT1339-03-026",
+    "key": "B",
+    "entry": "DT-KB-INT1339-03-007",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-016",
+    "key": "A",
+    "entry": "DT-KB-INT2001-04-010"
+  },
+  {
+    "id": "DT-INT2001-04-017",
+    "key": "C",
+    "entry": "DT-KB-INT2001-04-012",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-018",
+    "key": "D",
+    "entry": "DT-KB-INT2001-04-031",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-019",
+    "key": "D",
+    "entry": "DT-KB-INT2001-04-024",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-020",
+    "key": "C",
+    "entry": "DT-KB-INT2001-04-028",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-021",
+    "key": "A",
+    "entry": "DT-KB-INT2001-04-029"
+  },
+  {
+    "id": "DT-INT2001-04-022",
+    "key": "D",
+    "entry": "DT-KB-INT2001-04-026",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-023",
+    "key": "C",
+    "entry": "DT-KB-INT2001-04-018",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-024",
+    "key": "D",
+    "entry": "DT-KB-INT2001-04-013",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-04-025",
+    "key": "D",
+    "entry": "DT-KB-INT2001-04-025",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-016",
+    "key": "A",
+    "entry": "DT-KB-INT2001-05-006"
+  },
+  {
+    "id": "DT-INT2001-05-017",
+    "key": "C",
+    "entry": "DT-KB-INT2001-05-002",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-018",
+    "key": "D",
+    "entry": "DT-KB-INT2001-05-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-019",
+    "key": "B",
+    "entry": "DT-KB-INT2001-05-008",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-020",
+    "key": "A",
+    "entry": "DT-KB-INT2001-05-011"
+  },
+  {
+    "id": "DT-INT2001-05-021",
+    "key": "C",
+    "entry": "DT-KB-INT2001-05-007",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-022",
+    "key": "D",
+    "entry": "DT-KB-INT2001-05-012",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-023",
+    "key": "C",
+    "entry": "DT-KB-INT2001-05-010",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-024",
+    "key": "D",
+    "entry": "DT-KB-INT2001-05-009",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-05-025",
+    "key": "D",
+    "entry": "DT-KB-INT2001-05-004",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-016",
+    "key": "B",
+    "entry": "DT-KB-INT2001-06-003",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-017",
+    "key": "C",
+    "entry": "DT-KB-INT2001-06-004",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-018",
+    "key": "B",
+    "entry": "DT-KB-INT2001-06-009",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-019",
+    "key": "A",
+    "entry": "DT-KB-INT2001-06-002"
+  },
+  {
+    "id": "DT-INT2001-06-020",
+    "key": "A",
+    "entry": "DT-KB-INT2001-06-007"
+  },
+  {
+    "id": "DT-INT2001-06-021",
+    "key": "D",
+    "entry": "DT-KB-INT2001-06-005",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-022",
+    "key": "D",
+    "entry": "DT-KB-INT2001-06-012",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-023",
+    "key": "B",
+    "entry": "DT-KB-INT2001-06-011",
+    "profile": true
+  },
+  {
+    "id": "DT-INT2001-06-024",
+    "key": "A",
+    "entry": "DT-KB-INT2001-06-008"
+  },
+  {
+    "id": "DT-INT2001-06-025",
+    "key": "A",
+    "entry": "DT-KB-INT2001-06-006"
+  },
+  {
+    "id": "DT-FC-INT1339-01-021",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-01-022",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-01-023",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-01-024",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-01-025",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-01-026",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-01-027",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-01-028",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-01-029",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-01-030",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-02-022",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-02-023",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-02-024",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-02-025",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-02-026",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-02-027",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-02-028",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-02-029",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-02-030",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-03-021",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-03-022",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-03-023",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-03-024",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-03-025",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-03-026",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT1339-03-027",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT1339-03-028",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT1339-03-029",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT1339-03-030",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-04-021",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-04-022",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-04-023",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-04-024",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-04-025",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-04-026",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-04-027",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-04-028",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-04-029",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-04-030",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-05-021",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-05-022",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-05-023",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-05-024",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-05-025",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-05-026",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-05-027",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-05-028",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-05-029",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-05-030",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-06-022",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-06-023",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-06-024",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-06-025",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-06-026",
+    "rating": "HARD"
+  },
+  {
+    "id": "DT-FC-INT2001-06-027",
+    "rating": "GOOD"
+  },
+  {
+    "id": "DT-FC-INT2001-06-028",
+    "rating": "EASY"
+  },
+  {
+    "id": "DT-FC-INT2001-06-029",
+    "rating": "AGAIN"
+  },
+  {
+    "id": "DT-FC-INT2001-06-030",
+    "rating": "HARD"
+  }
+]

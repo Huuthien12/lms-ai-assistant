@@ -20,7 +20,7 @@ PYTHON_TOPICS = {
     "recursion-base-case": ("Điều kiện dừng đệ quy", "recursion", ("Đệ quy và điều kiện dừng",)),
     "data-structures": ("Cấu trúc dữ liệu Python", None, ("Kiểu dữ liệu Python",)),
     "list": ("Danh sách List trong Python", "data-structures", ("List", "List trong Python")),
-    "list-append": ("Phương thức append của list", "list", ("append", "Phương thức append của list trong Python")),
+    "list-append": ("Phương thức append của list", "list", ("append", "List append", "Phương thức append của list trong Python")),
     "list-reverse": ("Phương thức reverse của list", "list", ("Danh sách Python và phương thức reverse",)),
     "string": ("Chuỗi (String)", "data-structures", ("String",)),
     "tuple": ("Tuple", "data-structures", ()),

@@ -1,0 +1,98 @@
+[
+  {
+    "mistake": "DT-INT1339-01-018",
+    "entry": "DT-KB-INT1339-01-018",
+    "page": 11,
+    "file": "Chuong 1.pdf",
+    "card": "DT-FC-INT1339-01-021",
+    "retry": "DT-INT1339-01-018",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT1339-02-017",
+    "entry": "DT-KB-INT1339-02-001",
+    "page": 1,
+    "file": "Chuong 2.pdf",
+    "card": "DT-FC-INT1339-02-001",
+    "retry": "DT-INT1339-02-017",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT1339-03-016",
+    "entry": "DT-KB-INT1339-03-003",
+    "page": 3,
+    "file": "Chuong 3.pdf",
+    "card": "DT-FC-INT1339-03-003",
+    "retry": "DT-INT1339-03-006",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT2001-04-017",
+    "entry": "DT-KB-INT2001-04-012",
+    "page": 27,
+    "file": "S02_Web_Application_Architectures.pdf",
+    "card": "DT-FC-INT2001-04-022",
+    "retry": "DT-INT2001-04-011",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT2001-05-016",
+    "entry": "DT-KB-INT2001-05-006",
+    "page": 9,
+    "file": "S03_Restful_API_and_API_Design.pdf",
+    "card": "DT-FC-INT2001-05-006",
+    "retry": "DT-INT2001-05-004",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT2001-06-016",
+    "entry": "DT-KB-INT2001-06-003",
+    "page": 7,
+    "file": "S04_ASPNET10_Minimal_WebAPI.pdf",
+    "card": "DT-FC-INT2001-06-004",
+    "retry": "DT-INT2001-06-002",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  }
+]

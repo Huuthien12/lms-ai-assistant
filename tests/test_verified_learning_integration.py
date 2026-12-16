@@ -260,7 +260,7 @@ def test_agent_profile_and_plan_are_course_authorized_and_persisted(learning):
 
 
 def test_agent_builds_distinct_scoped_profiles_and_plans_for_two_enrolled_students(learning,monkeypatch):
-    client,_,state,_,_,_=learning
+    client,_,state,_,pub,_=learning
     binding=next(item["source_binding"] for item in load_curated_question_bank()["questions"]
                  if item["course_code"]=="INT1339" and item["topic"]=="Functions")
     monkeypatch.setattr("personalized_learning.assess_question",
@@ -279,8 +279,15 @@ def test_agent_builds_distinct_scoped_profiles_and_plans_for_two_enrolled_studen
         "options":[{"id":"correct","text":"while the condition is true"},
                    {"id":"wrong","text":"only once"}],"correct_option_id":"correct",
         "source_metadata":[{"source_id":"source-while"}]}
-    context=json.dumps({"sources":[{"source_id":"source-while","document_id":"1",
-        "title":"Python.pdf","page":7}]})
+    # Plans require an exact current binding, including version and chunk hash.
+    from types import SimpleNamespace
+    doc=binding["document_id"]
+    source,version,digest=next(iter(pub.active_source_bindings(SimpleNamespace(
+        course_key="INT1339",moodle_course_id=9,source_namespace="https://moodle.test",
+        kb_name="int1339-python"))[doc]))
+    question["source_metadata"]=[{"source_id":source}]
+    context=json.dumps({"sources":[{"source_id":source,"document_id":doc,
+        "title":"Chuong 1.pdf","version":version,"content_hash":digest,"page":2}]})
     for token,owner in owner_ids.items():
         quiz_id="quiz-"+token
         for index in range(5):
@@ -436,7 +443,7 @@ async def test_clear_history_prevents_inflight_chat_from_repopulating_history(le
     orch.generate.side_effect=delayed_reply
     transport=httpx.ASGITransport(app=client.app)
     async with httpx.AsyncClient(transport=transport,base_url="http://test") as async_client:
-        pending=asyncio.create_task(async_client.post("/learning/courses/INT1339/chat",headers=headers(),json={"question":"Python language?"}))
+        pending=asyncio.create_task(async_client.post("/learning/courses/INT1339/chat",headers=headers(),json={"question":"Compare Python language and modular programming approaches?"}))
         await asyncio.wait_for(started.wait(),timeout=5)
         cleared=await async_client.delete("/learning/courses/INT1339/history",headers=headers())
         assert cleared.status_code==200
@@ -489,7 +496,10 @@ def test_post_quiz_review_reuses_and_reactivates_same_verified_card(learning,fin
     assert client.get("/learning/courses/INT1339/flashcards",headers=headers()).json()["flashcards"][0]["needs_review"] is False
     history_before=dict(state["reviews"])
 
-    second_quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
+    fresh=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=generation()).json()
+    assert fresh["questions"][0]["question_id"]!=first_quiz["questions"][0]["question_id"]
+    # Reattempt the original question explicitly to exercise same-card reactivation.
+    second_quiz=first_quiz
     second_attempt=client.post(f"/learning/quizzes/{second_quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
     client.post(f"/learning/attempts/{second_attempt}/submit",headers=headers(),json={"answers":[submitted_answers(second_quiz,state,correct=False)["answers"][0]]})
     created=client.post(f"/learning/attempts/{second_attempt}/review-flashcards",headers=headers())
@@ -733,6 +743,63 @@ def test_post_quiz_review_flashcards_reports_active_reservation_as_pending(learn
     orch.generate.reset_mock()
     response=client.post(f"/learning/attempts/{attempt}/review-flashcards",headers=headers())
     assert response.json()=={"attempt_id":attempt,"batch_id":reserved["batch_id"],"status":"PENDING","flashcards":[]}
+    orch.generate.assert_not_awaited()
+
+
+def test_review_uses_original_positions_across_attempts(learning,monkeypatch):
+    client,store,state,*_=learning
+    quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),
+                     json={**generation(),"count":3,"difficulty":"mixed"}).json()
+    original=store.answers
+    attempts=[]
+    for correct in (True,False):
+        attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
+        response=client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),
+                             json=submitted_answers(quiz,state,correct=correct))
+        assert response.status_code==200
+        attempts.append(attempt)
+    saved=dict(state["answers"])
+    monkeypatch.setattr(store,"answers",lambda key:list(reversed(original(key))))
+    for index,attempt in enumerate(attempts):
+        url=f"/learning/attempts/{attempt}/review"
+        results=client.get(url,headers=headers()).json()["results"]
+        assert [x["question_number"] for x in results]==[1,2,3]
+        assert [x["question"] for x in results]==[q["question"] for q in quiz["questions"]]
+        assert all(bool(x["correct"])==(index==0) for x in results)
+        subset=client.get(url,headers=headers(),params={"question_id":results[2]["question_id"]}).json()
+        assert subset["results"]==results[2:]
+    assert saved==state["answers"]
+    saved_quiz=store.quizzes.quiz
+    def missing_explanation(identifier):
+        stored=deepcopy(saved_quiz(identifier))
+        stored["questions"][1].pop("explanation",None)
+        return stored
+    monkeypatch.setattr(store.quizzes,"quiz",missing_explanation)
+    partial=client.get(url,headers=headers()).json()["results"]
+    assert [r["question_number"] for r in partial]==[1,2,3]
+    assert partial[1]["explanation_status"]=="explanation_unavailable"
+    assert partial[1]["sources"] and partial[1]["question"]==quiz["questions"][1]["question"]
+    def unavailable(_context):
+        raise DeepTutorError("unavailable","Unavailable",status_code=409)
+    monkeypatch.setattr(learning[4],"revalidate",unavailable)
+    missing=client.get(url,headers=headers()).json()["results"]
+    assert [r["question_number"] for r in missing]==[1,2,3]
+    assert all(r["explanation_status"]=="publication_unavailable" and "question" not in r for r in missing)
+
+
+def test_reviewed_explanation_is_from_pinned_question(reviewed_learning):
+    client,_,state,orch,*_=reviewed_learning
+    quiz=client.post("/learning/courses/INT1339/quizzes",headers=headers(),json=reviewed_generation(2)).json()
+    attempt=client.post(f"/learning/quizzes/{quiz['quiz_id']}/attempts",headers=headers()).json()["attempt_id"]
+    client.post(f"/learning/attempts/{attempt}/submit",headers=headers(),
+                json=submitted_answers(quiz,state,correct=False))
+    orch.generate.reset_mock()
+    result=client.get(f"/learning/attempts/{attempt}/review",headers=headers()).json()["results"]
+    assert len(result)==2
+    for item in result:
+        approved=REVIEWED_ITEMS[item["question_id"]]
+        assert item["explanation"]==approved["question"]["explanation"]
+        assert item["sources"][0]["page"]==approved["page"]
     orch.generate.assert_not_awaited()
 
 
@@ -1180,7 +1247,7 @@ def test_curated_flashcard_deck_is_source_scoped_stable_and_does_not_call_llm(le
     response=client.post("/learning/courses/INT1339/flashcard-decks",headers=headers(),json=request)
     assert response.status_code==200,f"{response.text} {flashcard_events(caplog)}"
     data=response.json()
-    assert data["source_mode"]=="curated_bank" and data["available_count"]==20
+    assert data["source_mode"]=="curated_bank" and data["available_count"]==30
     assert data["selected_count"]==5 and data["assessment_eligible"] is False
     assert len({card["curated_card_id"] for card in data["flashcards"]})==5
     assert all(card["source"]["document_id"]==binding["document_id"] for card in data["flashcards"])
@@ -1228,3 +1295,8 @@ def test_curated_flashcard_review_persists_with_public_context_contract(learning
     assert reviewed.json()["status"]=="RECORDED"
     assert len(state["reviews"])==1 and len(state["events"])==1
     assert not state["attempts"]
+    monkeypatch.setattr(pub,"documents",lambda _scope:[])
+    revoked=client.post(f"/learning/flashcards/{card['flashcard_id']}/reviews",headers=headers(),json={
+        "rating":"EASY","review_id":"retired-context-review"})
+    assert revoked.status_code==409
+    assert len(state["reviews"])==1 and len(state["events"])==1

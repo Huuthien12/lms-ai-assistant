@@ -51,9 +51,9 @@ def test_mixed_selection_is_balanced_and_stale_or_retired_sources_are_excluded()
     assert select_curated_questions(bank, "INT2001", retired, None, "mixed", 5) == []
 
 
-def test_real_manifest_has_89_practice_items_and_no_instructor_approval():
+def test_real_manifest_has_150_practice_items_and_no_instructor_approval():
     bank = load_curated_question_bank()
-    assert len(bank["questions"]) == 89
+    assert len(bank["questions"]) == 150
     assert len(bank["excluded_questions"]) == 1
     assert len(bank["documents"]) == 6
     assert all(item["assessment_eligible"] is False

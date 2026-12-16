@@ -435,7 +435,7 @@ class PersonalizedLearningService:
             if isinstance(source_meta,dict): source_meta=[source_meta]
             sources=[sources_by_id[item.get("source_id")] for item in (source_meta or [])
                      if isinstance(item,dict) and item.get("source_id") in sources_by_id]
-            assessment_topic=topic
+            assessment_topic=(question.get("curated_topic") or topic) if question.get("assessment_use")=="practice" else topic
             topic_id=question.get("assessment_topic_id")
             topic_entry=course_catalog(scope.course_id).get(topic_id) if isinstance(topic_id,str) else None
             if topic_entry: assessment_topic=topic_entry[0]
@@ -444,7 +444,8 @@ class PersonalizedLearningService:
                 "selected_option_id":selected,"correct":bool(correct),"submitted_at":submitted,
                 "question":question.get("question"),"correct_option_id":question.get("correct_option_id"),
                 "options":question.get("options",[]),"sources":_source_details(sources,artifact_json),
-                "assessment_quality":quality,"assessment_reason":reason,"assessment_item":item_id})
+                "assessment_quality":quality,"assessment_reason":reason,"assessment_item":item_id,
+                "practice_binding":question.get("curated_source_binding")})
         review_data=[]
         for flashcard_id,topic,rating,reviewed_at,card_created_at,artifact_json,receipt_json in review_rows:
             sources=[]
@@ -464,27 +465,41 @@ class PersonalizedLearningService:
                 "sources":_source_details(sources,receipt_json)})
         profile=build_learning_profile(owner_ref=scope.owner_id,course_id=scope.course_id,
                                        quiz_rows=quiz_data,review_rows=review_data)
-        # Curated explanations are attached only to mistakes with a registered
-        # topic and a source that is ACTIVE in this authenticated publication scope.
         if publication_scope is not None:
             try:
-                bank=load_knowledge_bank()
                 active=self.publications.documents(publication_scope)
-                for mistake in profile.get("wrong_answers",[]):
-                    resolved=resolve_topic(scope.course_id,mistake.get("topic",""))
-                    if not resolved:
-                        continue
-                    source_ids={source.get("document_id") for source in mistake.get("sources",[])
-                                if isinstance(source,dict) and source.get("document_id")}
-                    source_id=next(iter(source_ids)) if len(source_ids)==1 else None
-                    eligible=select_knowledge_entries(bank,scope.course_id,active,source_id)
-                    selected=[item for item in eligible
-                        if (candidate:=resolve_topic(scope.course_id,item.get("topic","")))
-                        and candidate[0]==resolved[0]]
+                entries=select_knowledge_entries(load_knowledge_bank(),scope.course_id,active)
+                rows={(r["attempt_id"],r["question_id"]):r for r in quiz_data}
+                links={}
+                for mistake in profile["wrong_answers"]:
+                    qid=mistake["question_id"]
+                    row=rows[mistake["attempt_id"],qid]
                     mistake["knowledge_entries"]=[]
-                    for item in selected:
-                        mistake["knowledge_entries"].append({**item,
-                            "related_activities":related_active_items(item,scope.course_id,active)})
+                    if row["assessment_quality"]=="invalid":
+                        continue
+                    for entry in entries:
+                        origin=entry["authorized_source"]
+                        reviewed=qid in entry.get("reviewed_question_ids",[]) and row["assessment_quality"]=="reliable"
+                        if not reviewed and qid not in entry["related_quiz_ids"]:
+                            continue
+                        if not any(s.get("provenance_status")=="verified"
+                                   and s.get("document_id")==origin["document_id"]
+                                   and s.get("version")==origin["document_version_id"] for s in row["sources"]):
+                            continue
+                        if entry["id"] not in links:
+                            links[entry["id"]]=related_active_items(entry,scope.course_id,active)
+                        related=links[entry["id"]]
+                        if not reviewed:
+                            binding=row.get("practice_binding") or {}
+                            if (qid not in related["quiz_ids"] or binding.get("source_sha256")!=entry["source"]["sha256"]
+                                    or binding.get("document_id")!=origin["document_id"]
+                                    or binding.get("document_version_id")!=origin["document_version_id"]):
+                                continue
+                        mistake["knowledge_entries"].append({**entry,"related_activities":related})
+                        if qid=="INT1339-B03-r1" and mistake["selected_answer"]=="`'append'`":
+                            mistake["possible_confusion"]="Bạn chọn riêng phần tử cuối của đối số. Có thể bạn đang nhầm append với extend. Một lượt trả lời chưa đủ để kết luận."
+                        if qid=="DT-INT1339-02-016" and mistake["selected_answer"]=="[1, 2, 3]":
+                            mistake["possible_confusion"]="Bạn đã chọn danh sách phẳng. Có thể bạn đang nhầm append với extend. Đây chỉ là giả thuyết từ một lựa chọn."
             except (OSError,ValueError,TypeError):
                 pass
         profile["stored_document_mastery"]=[{"document_id":row[0],
@@ -499,7 +514,7 @@ class PersonalizedLearningService:
         documents=self.publications.documents(scope)
         materials=[{"document_id":item.get("document_id"),"title":item.get("filename"),
                     "status":"ACTIVE"} for item in documents
-                   if isinstance(item.get("document_id"),str)]
+                   if isinstance(item.get("document_id"),str) and item.get("status","ACTIVE")=="ACTIVE"]
         def chapter_number(item):
             title=unicodedata.normalize("NFKD",str(item.get("title") or "").casefold())
             title="".join(char for char in title if not unicodedata.combining(char))
@@ -546,6 +561,10 @@ class PersonalizedLearningService:
                 "source_materials":[{"document_id":source["document_id"],
                     "title":material["title"],"pages":source.get("pdf_page"),
                     "page_evidence_kind":"verified_original_pdf_page"}]}
+        latest_reviews={}
+        for activity in profile.get("recent_activity",[]):
+            if activity.get("activity_type")=="flashcard_review":
+                latest_reviews.setdefault(activity.get("curated_card_id") or activity.get("source_id"),activity)
         def matching_cards(label):
             wanted=resolve_topic(scope.course_key,label) if isinstance(label,str) else None
             if not wanted: return []
@@ -556,12 +575,14 @@ class PersonalizedLearningService:
             candidates=matching_cards(label)
             if not candidates: return None
             preferred=set(preferred_documents)
-            recent_reviews=[item for item in profile.get("recent_activity",[])
+            recent_reviews=[item for item in latest_reviews.values()
                 if item.get("activity_type")=="flashcard_review" and item.get("topic_id")==topic_id
                 and item.get("rating") in {"AGAIN","HARD"} and item.get("curated_card_id")]
             difficult_ids={item["curated_card_id"] for item in recent_reviews}
-            candidates.sort(key=lambda card:(card["id"] not in difficult_ids,
-                card["source_binding"]["document_id"] not in preferred,card["id"]))
+            if preferred:
+                candidates=[c for c in candidates if c["source_binding"]["document_id"] in preferred]
+                if not candidates: return None
+            candidates.sort(key=lambda card:(card["id"] not in difficult_ids,card["id"]))
             card=candidates[0]; source=card["source_binding"]
             document=materials.get(source["document_id"])
             if not document: return None
@@ -585,7 +606,7 @@ class PersonalizedLearningService:
                 if (not current and document_id in materials and source.get("page") is not None
                         and source.get("provenance_status")=="verified"
                         and isinstance(binding[0],str) and binding[0].startswith("ssv1:")):
-                    page_binding=(*binding,source.get("page"))
+                    page_binding=(binding[0],document_id,binding[1],binding[2],source["page"])
                     if page_binding not in checked_page_bindings:
                         validator=getattr(self.publications,"reviewed_page_binding_is_active",None)
                         checked_page_bindings[page_binding]=(bool(validator(scope,page_binding))
@@ -703,7 +724,7 @@ class PersonalizedLearningService:
                     source_references=related_quiz.get("source_materials",[]))
                 tasks.append(related_quiz)
         existing_flashcard_topics={item["topic_id"] for item in tasks if item["task_type"]=="generate_flashcard"}
-        difficult_reviews=[item for item in profile.get("recent_activity",[])
+        difficult_reviews=[item for item in latest_reviews.values()
             if item.get("activity_type")=="flashcard_review" and item.get("rating") in {"AGAIN","HARD"}
             and item.get("topic_id") and item["topic_id"] not in existing_flashcard_topics]
         difficult_reviews.sort(key=lambda item:(_utc(item.get("timestamp")) or datetime.min.replace(tzinfo=timezone.utc)),reverse=True)
@@ -714,6 +735,55 @@ class PersonalizedLearningService:
                 f"Lượt tự đánh giá {activity['rating']} cho thấy thẻ về chủ đề này cần được luyện lại.",source_docs)
             if flashcard:
                 tasks.append(flashcard); existing_flashcard_topics.add(activity["topic_id"])
+        # A later correct response to the same item retires that practice priority.
+        focused=[]
+        covered=set()
+        for mistake in profile["wrong_answers"]:
+            entries=mistake.get("knowledge_entries",[])
+            if len(entries)!=1 or len(covered)>=MAX_PLAN_TOPICS:
+                continue
+            entry=entries[0]
+            if entry["id"] in covered:
+                continue
+            origin=entry["authorized_source"]
+            doc=origin["document_id"]
+            if doc not in materials or not any(
+                    d.get("document_id")==doc and d.get("status")=="ACTIVE"
+                    and d.get("source_sha256")==entry["source"]["sha256"]
+                    and d.get("document_version_id")==origin["document_version_id"] for d in active_documents):
+                continue
+            if any(a.get("question_id")==mistake["question_id"] and a.get("correct")
+                   and a.get("timestamp","")>mistake["timestamp"] for a in profile.get("recent_activity",[])):
+                continue
+            covered.add(entry["id"])
+            related=related_active_items(entry,scope.course_key,active_documents)
+            refs=[{"document_id":doc,"title":origin["title"],"pages":origin["pdf_pages"][0],
+                   "version":origin["document_version_id"],"source_sha256":entry["source"]["sha256"]}]
+            reason=mistake.get("possible_confusion") or f"Bạn đã trả lời sai câu về {entry['title']}. Ôn lại rồi kiểm tra bằng bài luyện tập."
+            for kind,minutes,ids in [("review_material",5,None),("tutor_review",4,None),
+                    ("generate_flashcard",3,related["flashcard_ids"]),("targeted_quiz",5,related["quiz_ids"])]:
+                if ids==[]:
+                    continue
+                planned={"task_id":uuid4().hex,"topic_id":mistake.get("topic_id") or entry["id"],
+                         "topic":entry["title"],"task_type":kind,"estimated_minutes":minutes,"status":"pending",
+                         "reason":reason,"source_materials":refs,"knowledge_id":entry["id"],
+                         "priority":85-len(covered),"reason_code":"submitted_mistake",
+                         "recommendation_explanation":reason,"source_references":refs,
+                         "supporting_evidence":{"question_id":mistake["question_id"]}}
+                if ids:
+                    planned.update(activity_ids=ids,assessment_mode="practice")
+                    planned["quiz_difficulty" if kind=="targeted_quiz" else "flashcard_difficulty"]="mixed"
+                focused.append(planned)
+        seen=set()
+        combined=[]
+        for t in focused+tasks:
+            if not t.get("source_materials"):
+                continue
+            key=(t["task_type"],t["topic_id"],t["source_materials"][0]["document_id"])
+            if key not in seen or t.get("knowledge_id"):
+                combined.append(t)
+            seen.add(key)
+        tasks=combined
         if not tasks:
             for material in list(materials.values())[:3]:
                 topic=material.get("title") or "Nội dung nhập môn"
@@ -723,7 +793,7 @@ class PersonalizedLearningService:
                     "status":"pending","reason":("Xem lại học liệu chính thức để củng cố kiến thức."
                         if profile["topic_mastery"] else
                         "Chưa có dữ liệu để xác định chủ đề yếu; bắt đầu với học liệu chính thức.")})
-        if available_cards and not any(item["task_type"]=="generate_flashcard" for item in tasks):
+        if available_cards and not focused and not any(item["task_type"]=="generate_flashcard" for item in tasks):
             starter=available_cards[0]; resolved=resolve_topic(scope.course_key,starter["topic"])
             if resolved:
                 flashcard=flashcard_task(starter["topic"],resolved[0],
@@ -732,7 +802,7 @@ class PersonalizedLearningService:
                 if flashcard: tasks.append(flashcard)
         decisions={item["topic_id"]:item for item in adaptive_learning_needs(profile)}
         for planned in tasks:
-            if planned.get("reason_code")=="related_concept_support":
+            if planned.get("reason_code") in {"related_concept_support","submitted_mistake"}:
                 continue
             resolved=resolve_topic(scope.course_key,planned.get("topic", "")) if isinstance(planned.get("topic"),str) else None
             decision=decisions.get(resolved[0]) if resolved else None
@@ -806,6 +876,10 @@ class PersonalizedLearningService:
             document_id=source.get("document_id")
             if document_id not in bindings:
                 return False
+            if source.get("source_sha256"):
+                return any(d.get("status")=="ACTIVE" and d.get("document_id")==document_id
+                           and d.get("document_version_id")==source.get("version")
+                           and d.get("source_sha256")==source["source_sha256"] for d in self.publications.documents(scope))
             if not source.get("source_id"):
                 return True
             indexed=(source["source_id"],source.get("version"),source.get("content_hash")) in bindings[document_id]
@@ -817,9 +891,45 @@ class PersonalizedLearningService:
                     and callable(validator)
                     and validator(scope,(source["source_id"],document_id,source.get("version"),
                                          source.get("content_hash"),page)))
-        return {**plan,"tasks":[{**task,"source_materials":[
-            source for source in task.get("source_materials",[]) if current(source)]}
-            for task in plan["tasks"]]}
+        targets={}
+        if any(t.get("knowledge_id") and t["status"]=="pending" for t in plan["tasks"]):
+            try:
+                active=self.publications.documents(scope)
+                targets={x["id"]:x for x in select_knowledge_entries(load_knowledge_bank(),scope.course_key,active)}
+            except (ValueError,OSError):
+                pass
+        def destinations(task):
+            stored=task.get("source_materials",[])
+            if task.get("knowledge_id") and task["status"]=="pending":
+                target=targets.get(task["knowledge_id"])
+                if not target or target["title"]!=task["topic"] or not stored:
+                    return []
+                origin=target["authorized_source"]
+                if stored[0]["document_id"]!=origin["document_id"] or stored[0].get("pages") not in origin["pdf_pages"]:
+                    return []
+                if task.get("task_type") in {"generate_flashcard","targeted_quiz"}:
+                    try:
+                        allowed=related_active_items(target,scope.course_key,active)
+                    except (OSError,ValueError):
+                        return []
+                    kind="quiz_ids" if task["task_type"]=="targeted_quiz" else "flashcard_ids"
+                    if not task.get("activity_ids") or set(task["activity_ids"])!=set(allowed[kind]):
+                        return []
+            if stored or task.get("status")!="pending" or task["task_type"] not in {"review_material","tutor_review"}:
+                return [source for source in stored if current(source)]
+            # Recover only unambiguous approved topics for legacy tasks lacking a destination.
+            approved=approved_items_for_topic(scope.course_key,task["topic"])
+            if len(approved)!=1 or approved[0]["topic_id"]!=task.get("topic_id"):
+                return []
+            item=approved[0]
+            source={"source_id":item["active_source_id"],"document_id":item["active_document_id"],
+                    "version":item["active_source_version"],"content_hash":item["active_source_content_hash"],
+                    "pages":item["page"]}
+            if not current(source):
+                return []
+            return [{**source,"title":doc["filename"]} for doc in self.publications.documents(scope)
+                    if doc["document_id"]==source["document_id"] and doc.get("status","ACTIVE")=="ACTIVE"]
+        return {**plan,"tasks":[{**task,"source_materials":destinations(task)} for task in plan["tasks"]]}
 
     def evaluate_plan(self, scope: Any, plan_id: str,
                       profile: dict[str,Any], *, reviewed_task_id=None) -> dict[str,Any]:
@@ -858,9 +968,15 @@ class PersonalizedLearningService:
                     continue
                 resolved=resolve_topic(scope.course_key,task["topic"]) if isinstance(task.get("topic"),str) else None
                 current_topic_id=resolved[0] if resolved else task.get("topic_id")
-                if item.get("activity_type")!=expected or item.get("topic_id")!=current_topic_id:
+                if item.get("activity_type")!=expected:
                     continue
-                if expected=="quiz_answer" and item.get("assessment_quality")!="reliable":
+                if task.get("activity_ids"):
+                    identity=item.get("question_id" if expected=="quiz_answer" else "curated_card_id")
+                    if identity not in task["activity_ids"] or item.get("assessment_quality")=="invalid":
+                        continue
+                elif item.get("topic_id")!=current_topic_id:
+                    continue
+                if expected=="quiz_answer" and task.get("assessment_mode")!="practice" and item.get("assessment_quality")!="reliable":
                     continue
                 if task_type=="generate_flashcard":
                     if item.get("rating") not in {"GOOD","EASY"}: continue
@@ -872,6 +988,8 @@ class PersonalizedLearningService:
         if "weak_topics" in profile:
             updated_tasks=self.plan_tasks(scope,profile)
             def key(task):
+                if task.get("knowledge_id"):
+                    return task["task_type"],task["knowledge_id"]
                 if task["task_type"]=="introductory_material":
                     source=next(iter(task.get("source_materials",[])),{})
                     if source.get("document_id"):
@@ -890,6 +1008,8 @@ class PersonalizedLearningService:
                         task["topic"]=replacement["topic"]
                         task["source_materials"]=replacement["source_materials"]
                         task["reason"]=replacement["reason"]
+                        if replacement.get("knowledge_id"):
+                            task.update({k:v for k,v in replacement.items() if k not in {"task_id","status","created_at"}})
             evaluated_at=datetime.now(timezone.utc).isoformat()
             for task in updated_tasks:
                 existing=previous.get(key(task))

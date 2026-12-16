@@ -1,0 +1,3407 @@
+{
+  "errors": [],
+  "flags": [],
+  "links": {
+    "quiz_ids": 150,
+    "flashcard_ids": 228,
+    "approved": 17
+  },
+  "inventory": [
+    {
+      "id": "DT-KB-INT1339-01-001",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Phân loại hàm",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        2,
+        3
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-001",
+        "DT-FC-INT1339-01-002"
+      ],
+      "approved": [
+        "INT1339-A02-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "hàm có sẵn",
+        "hàm thư viện",
+        "hàm tự định nghĩa",
+        "hàm do người dùng",
+        "hàm tự viết",
+        "built-in function",
+        "phân loại hàm theo nguồn",
+        "nguồn định nghĩa hàm",
+        "hàm do ai định nghĩa"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-002",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Khai báo và gọi hàm",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        3,
+        2
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-002"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-003",
+        "DT-FC-INT1339-01-019"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "giaiptb1",
+        "giai pt b1"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-003",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Ngăn xếp lời gọi",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        4,
+        8
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-003",
+        "DT-INT1339-01-020"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-005",
+        "DT-FC-INT1339-01-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-004",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Docstring",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        4,
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-016"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-006",
+        "DT-FC-INT1339-01-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-005",
+      "course": "INT1339",
+      "topic_id": "local-5dc5d209057d889f",
+      "topic": "Global variables",
+      "concept": "Phạm vi biến",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-004",
+        "DT-INT1339-01-012",
+        "DT-INT1339-01-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-007",
+        "DT-FC-INT1339-01-028"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-006",
+      "course": "INT1339",
+      "topic_id": "local-c4a4f783d96147ae",
+      "topic": "Default parameters",
+      "concept": "Tham số mặc định",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        6
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-006",
+        "DT-INT1339-01-013",
+        "DT-INT1339-01-021"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-009",
+        "DT-FC-INT1339-01-010",
+        "DT-FC-INT1339-01-030"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-007",
+      "course": "INT1339",
+      "topic_id": "local-554e79e652b29f3a",
+      "topic": "Lambda",
+      "concept": "Hàm lambda",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        6,
+        7
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-007",
+        "DT-INT1339-01-015",
+        "DT-INT1339-01-025"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-011",
+        "DT-FC-INT1339-01-018"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-008",
+      "course": "INT1339",
+      "topic_id": "recursion",
+      "topic": "Recursion",
+      "concept": "Điều kiện dừng và bước đệ quy",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        9,
+        8
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-005",
+        "DT-INT1339-01-008",
+        "DT-INT1339-01-011",
+        "DT-INT1339-01-014"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-008",
+        "DT-FC-INT1339-01-016",
+        "DT-FC-INT1339-01-017"
+      ],
+      "approved": [
+        "INT1339-A04-r1",
+        "INT1339-A03-r1",
+        "INT1339-A05-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "đệ quy",
+        "đệ qui",
+        "recursion",
+        "recursive",
+        "base case",
+        "giai thừa",
+        "factorial"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-009",
+      "course": "INT1339",
+      "topic_id": "local-b09c997150cc8fea",
+      "topic": "Built-in functions",
+      "concept": "Làm tròn",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-010"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-012",
+        "DT-FC-INT1339-01-027"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-010",
+      "course": "INT1339",
+      "topic_id": "local-b09c997150cc8fea",
+      "topic": "Built-in functions",
+      "concept": "Khoảng ngẫu nhiên",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-009"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-013",
+        "DT-FC-INT1339-01-026"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-001",
+      "course": "INT1339",
+      "topic_id": "string",
+      "topic": "String",
+      "concept": "Phương thức chuỗi",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-001",
+        "DT-FC-INT1339-02-002",
+        "DT-FC-INT1339-02-009",
+        "DT-FC-INT1339-02-022"
+      ],
+      "approved": [
+        "INT1339-B02-r1"
+      ],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-002",
+      "course": "INT1339",
+      "topic_id": "string",
+      "topic": "String",
+      "concept": "Index và slicing",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        2,
+        3
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-006",
+        "DT-INT1339-02-011",
+        "DT-INT1339-02-021"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-026"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-003",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "Khai báo và truy cập list",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        4,
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-003",
+        "DT-FC-INT1339-02-010",
+        "DT-FC-INT1339-02-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-004",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "append và insert",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        6,
+        7
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-007"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-004",
+        "DT-FC-INT1339-02-005"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "append và insert",
+        "insert và append",
+        "append khác insert",
+        "append với insert",
+        "insert và append()",
+        "append() và insert()"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-02-005",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "Đảo và sắp xếp",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-020"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-011",
+        "DT-FC-INT1339-02-016",
+        "DT-FC-INT1339-02-025"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-006",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "Tham chiếu và sao chép",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        6,
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-012"
+      ],
+      "flashcard_ids": [],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-007",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "List đa chiều",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-013",
+        "DT-INT1339-02-025"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-017",
+        "DT-FC-INT1339-02-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-008",
+      "course": "INT1339",
+      "topic_id": "tuple",
+      "topic": "Tuple",
+      "concept": "Tuple và sắp xếp",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-003",
+        "DT-INT1339-02-008",
+        "DT-INT1339-02-014"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-006",
+        "DT-FC-INT1339-02-012",
+        "DT-FC-INT1339-02-018",
+        "DT-FC-INT1339-02-027"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-009",
+      "course": "INT1339",
+      "topic_id": "dictionary",
+      "topic": "Dictionary",
+      "concept": "Khóa và giá trị",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        14,
+        15
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-004",
+        "DT-INT1339-02-009",
+        "DT-INT1339-02-019",
+        "DT-INT1339-02-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-007",
+        "DT-FC-INT1339-02-013",
+        "DT-FC-INT1339-02-014",
+        "DT-FC-INT1339-02-023"
+      ],
+      "approved": [
+        "INT1339-B06-r2"
+      ],
+      "example": true,
+      "phrases": [
+        "dictionary",
+        "từ điển",
+        "dict",
+        "tra cứu theo khóa",
+        "tra theo key",
+        "qua key thay vì chỉ số",
+        "tra bằng khóa",
+        "truy cập bằng key"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-02-010",
+      "course": "INT1339",
+      "topic_id": "set",
+      "topic": "Set",
+      "concept": "Tập hợp và phép toán",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-005",
+        "DT-INT1339-02-010",
+        "DT-INT1339-02-015",
+        "DT-INT1339-02-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-008",
+        "DT-FC-INT1339-02-015",
+        "DT-FC-INT1339-02-019",
+        "DT-FC-INT1339-02-020",
+        "DT-FC-INT1339-02-030"
+      ],
+      "approved": [
+        "INT1339-B07-r2"
+      ],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-001",
+      "course": "INT1339",
+      "topic_id": "local-446e447a7cbaba46",
+      "topic": "Indentation",
+      "concept": "Thụt dòng",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        1
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-001"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-002",
+      "course": "INT1339",
+      "topic_id": "local-130fab8c0fe13ab0",
+      "topic": "Boolean expressions",
+      "concept": "Biểu thức logic",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        2
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-002",
+        "DT-INT1339-03-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-002",
+        "DT-FC-INT1339-03-021"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-003",
+      "course": "INT1339",
+      "topic_id": "local-f6468a272b4dc383",
+      "topic": "Conditional statements",
+      "concept": "Rẽ nhánh",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        3,
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-006",
+        "DT-INT1339-03-016",
+        "DT-INT1339-03-020",
+        "DT-INT1339-03-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-003",
+        "DT-FC-INT1339-03-009",
+        "DT-FC-INT1339-03-010",
+        "DT-FC-INT1339-03-022",
+        "DT-FC-INT1339-03-027"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-004",
+      "course": "INT1339",
+      "topic_id": "local-f6468a272b4dc383",
+      "topic": "Conditional statements",
+      "concept": "pass và sai số số thực",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-019"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-004",
+        "DT-FC-INT1339-03-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-005",
+      "course": "INT1339",
+      "topic_id": "while",
+      "topic": "while",
+      "concept": "Điều kiện lặp while",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-003",
+        "DT-INT1339-03-007"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-005",
+        "DT-FC-INT1339-03-011",
+        "DT-FC-INT1339-03-030"
+      ],
+      "approved": [
+        "INT1339-C01-r2"
+      ],
+      "example": true,
+      "phrases": [
+        "vòng lặp vô hạn",
+        "while vô hạn",
+        "chạy vô hạn",
+        "lặp mãi",
+        "vòng lặp không dừng",
+        "while không dừng"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-03-006",
+      "course": "INT1339",
+      "topic_id": "for",
+      "topic": "for",
+      "concept": "range và bước nhảy",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        9,
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-004",
+        "DT-INT1339-03-008",
+        "DT-INT1339-03-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-006",
+        "DT-FC-INT1339-03-012",
+        "DT-FC-INT1339-03-013",
+        "DT-FC-INT1339-03-025"
+      ],
+      "approved": [
+        "INT1339-C02-r1"
+      ],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-007",
+      "course": "INT1339",
+      "topic_id": "break",
+      "topic": "break",
+      "concept": "Phân biệt break và continue",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-026"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-007",
+        "DT-FC-INT1339-03-008"
+      ],
+      "approved": [
+        "INT1339-C03-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "break và continue",
+        "continue và break",
+        "break khác continue",
+        "break vs continue",
+        "continue khác break",
+        "thoát vòng lặp",
+        "break với continue",
+        "break so với continue"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-03-008",
+      "course": "INT1339",
+      "topic_id": "continue",
+      "topic": "continue",
+      "concept": "Bỏ lượt lặp",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-005",
+        "DT-INT1339-03-009"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-008",
+        "DT-FC-INT1339-03-017"
+      ],
+      "approved": [
+        "INT1339-C04-r1"
+      ],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-009",
+      "course": "INT1339",
+      "topic_id": "while-else",
+      "topic": "while/else",
+      "concept": "else của while",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-010"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-014",
+        "DT-FC-INT1339-03-018"
+      ],
+      "approved": [
+        "INT1339-C05-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "while/else",
+        "while else",
+        "else của while",
+        "else của vòng",
+        "else sau while",
+        "break có chạy else",
+        "while có else",
+        "while ... else",
+        "while-else"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-03-010",
+      "course": "INT1339",
+      "topic_id": "local-19e250a33b14c250",
+      "topic": "for/else",
+      "concept": "else của for",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        13,
+        14
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-012",
+        "DT-INT1339-03-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-015",
+        "DT-FC-INT1339-03-028"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-011",
+      "course": "INT1339",
+      "topic_id": "local-e2fbf344b96aee2d",
+      "topic": "Nested loops",
+      "concept": "Vòng lặp lồng nhau",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        15
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-013",
+        "DT-INT1339-03-025"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-019",
+        "DT-FC-INT1339-03-020",
+        "DT-FC-INT1339-03-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "vòng lặp lồng",
+        "vòng for lồng",
+        "nested loop"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-001",
+      "course": "INT2001",
+      "topic_id": "local-5e9136a95e6d93dc",
+      "topic": "Software architecture",
+      "concept": "Kiến trúc phần mềm",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-001"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-002",
+      "course": "INT2001",
+      "topic_id": "local-bdae7c99c760dad5",
+      "topic": "Architecture principles",
+      "concept": "Kết dính và phụ thuộc",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-009"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "low coupling",
+        "high cohesion",
+        "cohesion và coupling",
+        "giảm coupling",
+        "liên kết lỏng"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-003",
+      "course": "INT2001",
+      "topic_id": "local-3b70a93ebf74fc19",
+      "topic": "Client-Server",
+      "concept": "Client và server",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        6,
+        7
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-004"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-004",
+      "course": "INT2001",
+      "topic_id": "local-5916bfdd308d8308",
+      "topic": "Layered Architecture",
+      "concept": "Phân lớp",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-002"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-005"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-005",
+      "course": "INT2001",
+      "topic_id": "local-2274aa4224c6a47a",
+      "topic": "Monolithic",
+      "concept": "Ứng dụng nguyên khối",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        10,
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-006"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-006"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-006",
+      "course": "INT2001",
+      "topic_id": "local-83b8961c373e565b",
+      "topic": "MVC",
+      "concept": "Model View Controller",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        12,
+        13
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-003"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-007"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-007",
+      "course": "INT2001",
+      "topic_id": "local-e7949b38e6504e3b",
+      "topic": "MVP",
+      "concept": "Presenter",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-007"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-010"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-008",
+      "course": "INT2001",
+      "topic_id": "local-e250ccf088286f47",
+      "topic": "MVVM",
+      "concept": "Data binding",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        16,
+        19,
+        20
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-008"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-011"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-009",
+      "course": "INT2001",
+      "topic_id": "local-6d7e04068fa604f0",
+      "topic": "SOA",
+      "concept": "Dịch vụ và ESB",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        22,
+        23
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-010"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-012"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-010",
+      "course": "INT2001",
+      "topic_id": "local-6fe78deb222783bc",
+      "topic": "Caching",
+      "concept": "Cache-aside và write-through",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        24
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-009",
+        "DT-INT2001-04-013",
+        "DT-INT2001-04-016"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-013",
+        "DT-FC-INT2001-04-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-011",
+      "course": "INT2001",
+      "topic_id": "local-730f75dafd73e047",
+      "topic": "DDD",
+      "concept": "Entity và Value Object",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        25,
+        26
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-004"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-014"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-012",
+      "course": "INT2001",
+      "topic_id": "local-1664754ec1dcd8d7",
+      "topic": "Clean Architecture",
+      "concept": "Dependency Rule",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        27,
+        28,
+        29,
+        32
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-011",
+        "DT-INT2001-04-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-015",
+        "DT-FC-INT2001-04-016",
+        "DT-FC-INT2001-04-017",
+        "DT-FC-INT2001-04-022"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-013",
+      "course": "INT2001",
+      "topic_id": "local-5ce1867ebc96119c",
+      "topic": "CQRS",
+      "concept": "Tách đọc ghi",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        33,
+        34
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-005",
+        "DT-INT2001-04-012",
+        "DT-INT2001-04-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-019",
+        "DT-FC-INT2001-04-020",
+        "DT-FC-INT2001-04-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-001",
+      "course": "INT2001",
+      "topic_id": "local-2e09d5210db84177",
+      "topic": "REST",
+      "concept": "Kiểu kiến trúc REST",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        3
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-001"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-002",
+      "course": "INT2001",
+      "topic_id": "local-163a1ea9fa42bc5e",
+      "topic": "REST constraints",
+      "concept": "Stateless và các ràng buộc",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-002",
+        "DT-INT2001-05-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-002",
+        "DT-FC-INT2001-05-003",
+        "DT-FC-INT2001-05-022"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-003",
+      "course": "INT2001",
+      "topic_id": "local-dac6b7823246b330",
+      "topic": "Richardson Maturity Model",
+      "concept": "Các mức trưởng thành",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-005",
+        "DT-INT2001-05-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-009",
+        "DT-FC-INT2001-05-023"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-004",
+      "course": "INT2001",
+      "topic_id": "local-e8dfe57951ffc8f0",
+      "topic": "Resource design",
+      "concept": "Thiết kế URI tài nguyên",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        6,
+        7
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-006",
+        "DT-INT2001-05-014",
+        "DT-INT2001-05-025"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-004",
+        "DT-FC-INT2001-05-010",
+        "DT-FC-INT2001-05-030"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "thiết kế uri",
+        "đặt tên uri",
+        "đặt uri",
+        "uri design",
+        "uri cho"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-005",
+      "course": "INT2001",
+      "topic_id": "local-7fcd5d59c2709b9c",
+      "topic": "HTTP methods",
+      "concept": "GET và POST",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        8,
+        6
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-005"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "get và post",
+        "get khác post",
+        "get vs post",
+        "post và get",
+        "get với post",
+        "get so với post"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-006",
+      "course": "INT2001",
+      "topic_id": "local-b8978b09eb23f8ae",
+      "topic": "HTTP status codes",
+      "concept": "Mã trạng thái",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-004",
+        "DT-INT2001-05-016"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-006",
+        "DT-FC-INT2001-05-021"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-007",
+      "course": "INT2001",
+      "topic_id": "local-f5d39a07e87f63da",
+      "topic": "Idempotency",
+      "concept": "Safety và idempotency",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-007",
+        "DT-INT2001-05-021"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-012",
+        "DT-FC-INT2001-05-016",
+        "DT-FC-INT2001-05-028"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-008",
+      "course": "INT2001",
+      "topic_id": "local-62affbec135a9dd4",
+      "topic": "Content negotiation",
+      "concept": "Accept và Content-Type",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-008",
+        "DT-INT2001-05-019"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-007",
+        "DT-FC-INT2001-05-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-009",
+      "course": "INT2001",
+      "topic_id": "local-333cf7d680d836dd",
+      "topic": "Filtering",
+      "concept": "Lọc và tìm kiếm",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-013",
+        "DT-FC-INT2001-05-026"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-010",
+      "course": "INT2001",
+      "topic_id": "local-c30ad110383ef0c5",
+      "topic": "Pagination",
+      "concept": "Phân trang",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-009",
+        "DT-INT2001-05-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-014",
+        "DT-FC-INT2001-05-017",
+        "DT-FC-INT2001-05-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-011",
+      "course": "INT2001",
+      "topic_id": "local-2926ad3704599927",
+      "topic": "API versioning",
+      "concept": "Phiên bản API",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        14
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-015",
+        "DT-INT2001-05-020"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-018",
+        "DT-FC-INT2001-05-025"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-012",
+      "course": "INT2001",
+      "topic_id": "local-e3f0972459f483bc",
+      "topic": "Error handling",
+      "concept": "ProblemDetails",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        15
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-010",
+        "DT-INT2001-05-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-015",
+        "DT-FC-INT2001-05-027"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-013",
+      "course": "INT2001",
+      "topic_id": "local-3f7aaa5fc608ea88",
+      "topic": "HATEOAS",
+      "concept": "Liên kết điều hướng",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-013"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-008",
+        "DT-FC-INT2001-05-019"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-014",
+      "course": "INT2001",
+      "topic_id": "local-5b5a0bc41bed623f",
+      "topic": "REST vs RPC",
+      "concept": "Tài nguyên và hành động",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        17
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-020"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-001",
+      "course": "INT2001",
+      "topic_id": "local-757047fe885bffdf",
+      "topic": "Minimal API",
+      "concept": "Minimal API và Controller",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        3,
+        4
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-001",
+        "DT-FC-INT2001-06-020"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "minimal api khác",
+        "minimal api và controller",
+        "controller-based",
+        "controller và minimal api"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-002",
+      "course": "INT2001",
+      "topic_id": "local-4e0a96a76e7d4253",
+      "topic": "Application startup",
+      "concept": "Khởi tạo ứng dụng",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        6
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-019"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-002",
+        "DT-FC-INT2001-06-003"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-003",
+      "course": "INT2001",
+      "topic_id": "local-fc6672ade6fd208a",
+      "topic": "Routing",
+      "concept": "Route và constraint",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        7,
+        6
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-006",
+        "DT-INT2001-06-002",
+        "DT-INT2001-06-016"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-004",
+        "DT-FC-INT2001-06-009",
+        "DT-FC-INT2001-06-022"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-004",
+      "course": "INT2001",
+      "topic_id": "local-6b581fd018578725",
+      "topic": "Parameter binding",
+      "concept": "Nguồn tham số trong handler",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-007",
+        "DT-INT2001-06-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-005",
+        "DT-FC-INT2001-06-010",
+        "DT-FC-INT2001-06-023"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "parameter binding",
+        "fromquery",
+        "nguồn tham số",
+        "binding tham số"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-005",
+      "course": "INT2001",
+      "topic_id": "local-23e55f6dcfc7bf02",
+      "topic": "Dependency injection",
+      "concept": "Đăng ký và inject service",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-003",
+        "DT-INT2001-06-015",
+        "DT-INT2001-06-021"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-006"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "dependency injection",
+        "addscoped",
+        "inject service",
+        "DI trong",
+        "DI hoạt động",
+        "DI là gì"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-006",
+      "course": "INT2001",
+      "topic_id": "local-98c41dcd20b86b86",
+      "topic": "Validation",
+      "concept": "Validation .NET 10",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-004",
+        "DT-INT2001-06-012",
+        "DT-INT2001-06-025"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-007",
+        "DT-FC-INT2001-06-011",
+        "DT-FC-INT2001-06-018",
+        "DT-FC-INT2001-06-026"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-007",
+      "course": "INT2001",
+      "topic_id": "local-0dbe7a7e0af1556c",
+      "topic": "TypedResults",
+      "concept": "TypedResults và Results",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-020"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-012",
+        "DT-FC-INT2001-06-025"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "typedresults"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-008",
+      "course": "INT2001",
+      "topic_id": "local-8b6f5125714f76b2",
+      "topic": "Route groups",
+      "concept": "Nhóm endpoint",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-005",
+        "DT-INT2001-06-011",
+        "DT-INT2001-06-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-013",
+        "DT-FC-INT2001-06-016",
+        "DT-FC-INT2001-06-028"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-009",
+      "course": "INT2001",
+      "topic_id": "local-2d676fe19cda0e58",
+      "topic": "OpenAPI",
+      "concept": "Tài liệu API",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        13,
+        14
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-009",
+        "DT-INT2001-06-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-008",
+        "DT-FC-INT2001-06-014",
+        "DT-FC-INT2001-06-024"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-010",
+      "course": "INT2001",
+      "topic_id": "local-2926ad3704599927",
+      "topic": "API versioning",
+      "concept": "Phiên bản của endpoint",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        15,
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-014"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-015",
+        "DT-FC-INT2001-06-021"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "maptoapiversion",
+        "withtags",
+        "version set",
+        "phiên bản api",
+        "api versioning"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-011",
+      "course": "INT2001",
+      "topic_id": "local-f0f7188e40120c46",
+      "topic": "Endpoint filters",
+      "concept": "Endpoint filter",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-013",
+        "DT-INT2001-06-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-017",
+        "DT-FC-INT2001-06-029"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "endpoint filter",
+        "endpoint filters",
+        "addendpointfilter",
+        "filter của endpoint"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-012",
+      "course": "INT2001",
+      "topic_id": "local-fe3811fe21af748f",
+      "topic": "SSE",
+      "concept": "Server-Sent Events",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        17
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-010",
+        "DT-INT2001-06-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-019",
+        "DT-FC-INT2001-06-027"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-012",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Tham số của hàm",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        3
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-004",
+        "DT-FC-INT1339-01-022"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "bắt buộc nhận tham số",
+        "phải nhận tham số",
+        "hàm không tham số",
+        "hàm có tham số"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-014",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Muốn sử dụng kết quả tính toán của hàm ở nơi gọi, nên dùng lệnh nào?",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        3,
+        12
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-015",
+        "DT-FC-INT1339-01-020"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-011",
+      "course": "INT1339",
+      "topic_id": "string",
+      "topic": "String",
+      "concept": "Đổi chuỗi sang chữ hoa",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-001"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-001"
+      ],
+      "approved": [
+        "INT1339-B01-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "upper",
+        "chữ hoa",
+        "in hoa",
+        "viết hoa",
+        "uppercase"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-02-012",
+      "course": "INT1339",
+      "topic_id": "string",
+      "topic": "String",
+      "concept": "Phương thức nào loại khoảng trắng ở hai đầu chuỗi?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        1
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-002"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-013",
+      "course": "INT1339",
+      "topic_id": "tuple",
+      "topic": "Tuple",
+      "concept": "Toán tử nào nối hai tuple trong ví dụ bài giảng?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-006"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-017",
+      "course": "INT1339",
+      "topic_id": "dictionary",
+      "topic": "Dictionary",
+      "concept": "Với `d={'k1':100}`, biểu thức `'k1' in d` cho gì?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        14
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-013"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-018",
+      "course": "INT1339",
+      "topic_id": "dictionary",
+      "topic": "Dictionary",
+      "concept": "Với `d={'a':1}`, dùng câu lệnh nào xóa khóa a?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        15
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-014"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-019",
+      "course": "INT1339",
+      "topic_id": "set",
+      "topic": "Set",
+      "concept": "`set([1,2,3,1])` chứa những giá trị nào?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-015"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-020",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "Muốn sắp xếp danh sách tên xe theo độ dài tên, truyền gì cho `sort`?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-016"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-021",
+      "course": "INT1339",
+      "topic_id": "set",
+      "topic": "Set",
+      "concept": "Với A={1,20,15}, B={20,8,10}, A.difference(B) chứa gì?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-019"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-022",
+      "course": "INT1339",
+      "topic_id": "set",
+      "topic": "Set",
+      "concept": "Với A={1,20,15}, ` {1,15}.issubset(A)` đúng không? Vì sao?",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-020"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-015",
+      "course": "INT1339",
+      "topic_id": "local-130fab8c0fe13ab0",
+      "topic": "Boolean expressions",
+      "concept": "Vì sao ví dụ so sánh số thực dùng `math.fabs(a-b)<0.000001`?",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-015"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-016"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-018",
+      "course": "INT1339",
+      "topic_id": "local-e2fbf344b96aee2d",
+      "topic": "Nested loops",
+      "concept": "Đường chéo ma trận đơn vị",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        15
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-019"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "đường chéo",
+        "ma trận đơn vị",
+        "identity matrix"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-014",
+      "course": "INT2001",
+      "topic_id": "local-bdae7c99c760dad5",
+      "topic": "Architecture principles",
+      "concept": "Separation of Concerns",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-002"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "soc",
+        "separation of concerns",
+        "tách mối quan tâm"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-015",
+      "course": "INT2001",
+      "topic_id": "local-bdae7c99c760dad5",
+      "topic": "Architecture principles",
+      "concept": "SRP yêu cầu một thành phần có bao nhiêu lý do thay đổi?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-003"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-016",
+      "course": "INT2001",
+      "topic_id": "local-5916bfdd308d8308",
+      "topic": "Layered Architecture",
+      "concept": "Data Access Layer chịu trách nhiệm gì?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        8
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-005"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-017",
+      "course": "INT2001",
+      "topic_id": "local-730f75dafd73e047",
+      "topic": "DDD",
+      "concept": "Bounded Context là gì?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        25,
+        26
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-014"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-008"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-018",
+      "course": "INT2001",
+      "topic_id": "local-bdae7c99c760dad5",
+      "topic": "Architecture principles",
+      "concept": "High Cohesion khác Low Coupling như thế nào?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-023"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-009"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-019",
+      "course": "INT2001",
+      "topic_id": "local-1664754ec1dcd8d7",
+      "topic": "Clean Architecture",
+      "concept": "Application layer có trách nhiệm gì?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        28
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-015"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-020",
+      "course": "INT2001",
+      "topic_id": "local-1664754ec1dcd8d7",
+      "topic": "Clean Architecture",
+      "concept": "Trong ví dụ ASP.NET, IRepository nên khai báo ở đâu và EF Core hiện thực ở đâu?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        32
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-017"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-021",
+      "course": "INT2001",
+      "topic_id": "local-1664754ec1dcd8d7",
+      "topic": "Clean Architecture",
+      "concept": "Khi nào chi phí thêm lớp của Clean Architecture có thể đáng chấp nhận?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        31
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-018",
+        "DT-FC-INT2001-04-030"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-022",
+      "course": "INT2001",
+      "topic_id": "local-5ce1867ebc96119c",
+      "topic": "CQRS",
+      "concept": "Cơ sở dữ liệu của CQRS",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        33
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-015"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-019"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "cqrs",
+        "read model",
+        "write model"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-023",
+      "course": "INT2001",
+      "topic_id": "local-5ce1867ebc96119c",
+      "topic": "CQRS",
+      "concept": "Vì sao không nên mặc định áp dụng CQRS cho CRUD đơn giản?",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        34
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-020"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-015",
+      "course": "INT2001",
+      "topic_id": "local-163a1ea9fa42bc5e",
+      "topic": "REST constraints",
+      "concept": "Code on Demand",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-003"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": [
+        "code on demand",
+        "code-on-demand"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-016",
+      "course": "INT2001",
+      "topic_id": "local-3f7aaa5fc608ea88",
+      "topic": "HATEOAS",
+      "concept": "HATEOAS thuộc mức nào của Richardson Maturity Model?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-008"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-017",
+      "course": "INT2001",
+      "topic_id": "local-dac6b7823246b330",
+      "topic": "Richardson Maturity Model",
+      "concept": "API có URI tài nguyên và dùng đúng HTTP verb/status nhưng chưa có hypermedia ở mức nào?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        5
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-009"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-018",
+      "course": "INT2001",
+      "topic_id": "local-e8dfe57951ffc8f0",
+      "topic": "Resource design",
+      "concept": "URI nào biểu diễn danh sách bình luận của todo 42?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        7
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-010"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-020",
+      "course": "INT2001",
+      "topic_id": "local-f5d39a07e87f63da",
+      "topic": "Idempotency",
+      "concept": "DELETE và tính lũy đẳng",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        10,
+        8
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-011"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-012"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "delete",
+        "204 và 404",
+        "204 rồi 404"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-021",
+      "course": "INT2001",
+      "topic_id": "local-c30ad110383ef0c5",
+      "topic": "Pagination",
+      "concept": "Vì sao cần giới hạn size tối đa khi phân trang?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-014"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-022",
+      "course": "INT2001",
+      "topic_id": "local-f5d39a07e87f63da",
+      "topic": "Idempotency",
+      "concept": "Tính lũy đẳng của PATCH",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        10,
+        8
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-016"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": [
+        "patch"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-023",
+      "course": "INT2001",
+      "topic_id": "local-c30ad110383ef0c5",
+      "topic": "Pagination",
+      "concept": "Khi dữ liệu thường xuyên thay đổi, bài gợi ý kiểu phân trang nào ổn định hơn?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-012"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-017"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-024",
+      "course": "INT2001",
+      "topic_id": "local-2926ad3704599927",
+      "topic": "API versioning",
+      "concept": "Muốn giữ URI không đổi khi chọn phiên bản, dùng cách nào trong bài?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        14
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-018"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-025",
+      "course": "INT2001",
+      "topic_id": "local-3f7aaa5fc608ea88",
+      "topic": "HATEOAS",
+      "concept": "Vì sao liên kết complete trong response giúp client ít phụ thuộc URI cố định?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-019"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-05-026",
+      "course": "INT2001",
+      "topic_id": "local-5b5a0bc41bed623f",
+      "topic": "REST vs RPC",
+      "concept": "Vì sao `/getAllTodos` kém phù hợp với thiết kế REST trong bài?",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        17
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-020"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-013",
+      "course": "INT2001",
+      "topic_id": "local-4e0a96a76e7d4253",
+      "topic": "Application startup",
+      "concept": "`app.Run()` có nhiệm vụ gì?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        6
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-003"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-014",
+      "course": "INT2001",
+      "topic_id": "local-6b581fd018578725",
+      "topic": "Parameter binding",
+      "concept": "Attribute nào chỉ định lấy tham số từ query string?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        8
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-005"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-015",
+      "course": "INT2001",
+      "topic_id": "local-fc6672ade6fd208a",
+      "topic": "Routing",
+      "concept": "Route `/todos/{id:int}` ràng buộc id như thế nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        7
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-009"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-016",
+      "course": "INT2001",
+      "topic_id": "local-6b581fd018578725",
+      "topic": "Parameter binding",
+      "concept": "Handler nhận `IRepo repo` đã đăng ký DI bằng cách nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        8
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-010"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-018",
+      "course": "INT2001",
+      "topic_id": "local-0dbe7a7e0af1556c",
+      "topic": "TypedResults",
+      "concept": "Khi không tìm thấy tài nguyên, dùng TypedResults nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT2001-06-008"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-012"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": [
+        "không tìm thấy tài nguyên, dùng typedresults",
+        "typedresults.notfound"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-019",
+      "course": "INT2001",
+      "topic_id": "local-2d676fe19cda0e58",
+      "topic": "OpenAPI",
+      "concept": "Swagger UI hoặc Scalar có tác dụng gì?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        14
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-014"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-020",
+      "course": "INT2001",
+      "topic_id": "local-8b6f5125714f76b2",
+      "topic": "Route groups",
+      "concept": "Muốn áp dụng yêu cầu xác thực cho cả nhóm endpoint, dùng cách nào trong ví dụ?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        12
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-016"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-021",
+      "course": "INT2001",
+      "topic_id": "local-f0f7188e40120c46",
+      "topic": "Endpoint filters",
+      "concept": "Muốn đo thời gian xử lý riêng một endpoint, nên đặt logic ở đâu?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        16
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-017"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-022",
+      "course": "INT2001",
+      "topic_id": "local-98c41dcd20b86b86",
+      "topic": "Validation",
+      "concept": "Nếu một endpoint cần tự xử lý validation, bài giới thiệu cách tắt validation riêng nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        10
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-018"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-023",
+      "course": "INT2001",
+      "topic_id": "local-fe3811fe21af748f",
+      "topic": "SSE",
+      "concept": "Khi chỉ cần server đẩy tiến trình đến client, bài đề xuất công nghệ nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        17
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-019"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-06-024",
+      "course": "INT2001",
+      "topic_id": "local-757047fe885bffdf",
+      "topic": "Minimal API",
+      "concept": "Khi dự án lớn cần nhiều quy ước Controller/Action, bài gợi ý mô hình nào?",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        4
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-020"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-016",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Logarit tự nhiên và logarit cơ số 10",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-017"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-023"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-017",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Đổi góc giữa độ và radian",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-019"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-025"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-01-018",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Tạm dừng bằng sleep",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-021"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-02-023",
+      "course": "INT1339",
+      "topic_id": "list",
+      "topic": "List",
+      "concept": "Sắp xếp theo khóa",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-024"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-016",
+        "DT-FC-INT1339-02-028"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-024",
+      "course": "INT2001",
+      "topic_id": "local-3b70a93ebf74fc19",
+      "topic": "Client-Server",
+      "concept": "Điểm nghẽn Client-Server",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        7
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-019"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-021"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-025",
+      "course": "INT2001",
+      "topic_id": "local-5916bfdd308d8308",
+      "topic": "Layered Architecture",
+      "concept": "Gọi tắt xuyên lớp",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-025"
+      ],
+      "flashcard_ids": [],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-026",
+      "course": "INT2001",
+      "topic_id": "local-2274aa4224c6a47a",
+      "topic": "Monolithic",
+      "concept": "Giới hạn mở rộng nguyên khối",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-025"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-027",
+      "course": "INT2001",
+      "topic_id": "local-83b8961c373e565b",
+      "topic": "MVC",
+      "concept": "Controller phình to",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        13
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-023"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-028",
+      "course": "INT2001",
+      "topic_id": "local-e7949b38e6504e3b",
+      "topic": "MVP",
+      "concept": "Kiểm thử View trong MVP",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        18
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-020"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-026"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-029",
+      "course": "INT2001",
+      "topic_id": "local-e250ccf088286f47",
+      "topic": "MVVM",
+      "concept": "Khó debug Data Binding",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        20
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-021"
+      ],
+      "flashcard_ids": [],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-030",
+      "course": "INT2001",
+      "topic_id": "local-6d7e04068fa604f0",
+      "topic": "SOA",
+      "concept": "Điểm nghẽn ESB",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        23
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-027"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT2001-04-031",
+      "course": "INT2001",
+      "topic_id": "local-730f75dafd73e047",
+      "topic": "DDD",
+      "concept": "Aggregate trong DDD",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        25,
+        26
+      ],
+      "quiz_ids": [
+        "DT-INT2001-04-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-028"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "aggregate"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-06-025",
+      "course": "INT2001",
+      "topic_id": "local-757047fe885bffdf",
+      "topic": "Minimal API",
+      "concept": "Thực hành tốt Minimal API",
+      "pdf": "S04_ASPNET10_Minimal_WebAPI.pdf",
+      "pages": [
+        18
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-06-030"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": []
+    },
+    {
+      "id": "DT-KB-INT1339-03-019",
+      "course": "INT1339",
+      "topic_id": "local-258b01eb53d46ae0",
+      "topic": "Loop boundaries",
+      "concept": "Kiểm tra giới hạn trong vòng lặp",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        8,
+        11
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-014",
+        "DT-INT1339-03-021"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-026"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "gioi han vong lap",
+        "kiem tra mien",
+        "kiem tra khoang",
+        "tu 1 den 100",
+        "1..100",
+        "1<=n",
+        "n>=100",
+        "n >= 100",
+        "1 đến 100",
+        "1 tới 100",
+        "1 <= n",
+        "1 ≤ n",
+        "n ≥ 100"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-03-020",
+      "course": "INT1339",
+      "topic_id": "local-8517e03dd8217918",
+      "topic": "Loop choice",
+      "concept": "Chọn vòng lặp theo điều kiện hoặc dãy",
+      "pdf": "Chuong 3.pdf",
+      "pages": [
+        7,
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-03-018"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-03-005",
+        "DT-FC-INT1339-03-006",
+        "DT-FC-INT1339-03-023"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "while thay vi for",
+        "for thay vi while",
+        "while va for",
+        "for va while",
+        "while khac for",
+        "for khac while",
+        "for vs while",
+        "while vs for"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-019",
+      "course": "INT1339",
+      "topic_id": "functions",
+      "topic": "Functions",
+      "concept": "Hàm trong Python",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        2,
+        3
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-001"
+      ],
+      "approved": [
+        "INT1339-A01-r2"
+      ],
+      "example": true,
+      "phrases": [
+        "hàm trong python",
+        "chương trình con",
+        "hàm là gì",
+        "python function",
+        "định nghĩa hàm là"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-02-024",
+      "course": "INT1339",
+      "topic_id": "list-append",
+      "topic": "List append",
+      "concept": "append và extend",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        11,
+        7
+      ],
+      "quiz_ids": [
+        "DT-INT1339-02-002",
+        "DT-INT1339-02-016"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-004",
+        "DT-FC-INT1339-02-021"
+      ],
+      "approved": [
+        "INT1339-B03-r1",
+        "INT1339-B04-r2"
+      ],
+      "example": true,
+      "phrases": [
+        "append",
+        "extend",
+        "list lồng",
+        "danh sách con",
+        "nested list"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-02-025",
+      "course": "INT1339",
+      "topic_id": "tuple",
+      "topic": "Tuple",
+      "concept": "So sánh list và tuple",
+      "pdf": "Chuong 2.pdf",
+      "pages": [
+        4,
+        7,
+        13
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT1339-02-003",
+        "DT-FC-INT1339-02-012"
+      ],
+      "approved": [
+        "INT1339-B05-r1"
+      ],
+      "example": true,
+      "phrases": [
+        "list và tuple",
+        "tuple và list",
+        "list khác tuple",
+        "tuple khác list",
+        "list vs tuple"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-04-032",
+      "course": "INT2001",
+      "topic_id": "local-e250ccf088286f47",
+      "topic": "MVVM",
+      "concept": "MVC và MVVM",
+      "pdf": "S02_Web_Application_Architectures.pdf",
+      "pages": [
+        16,
+        12,
+        19
+      ],
+      "quiz_ids": [],
+      "flashcard_ids": [
+        "DT-FC-INT2001-04-007",
+        "DT-FC-INT2001-04-011"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "mvc và mvvm",
+        "mvc khác mvvm",
+        "mvc vs mvvm",
+        "mvvm và mvc",
+        "mvvm khác mvc",
+        "mvc với mvvm",
+        "mvc so với mvvm"
+      ]
+    },
+    {
+      "id": "DT-KB-INT2001-05-027",
+      "course": "INT2001",
+      "topic_id": "local-7fcd5d59c2709b9c",
+      "topic": "HTTP methods",
+      "concept": "Thay thế bằng PUT và cập nhật bằng PATCH",
+      "pdf": "S03_Restful_API_and_API_Design.pdf",
+      "pages": [
+        8,
+        10
+      ],
+      "quiz_ids": [
+        "DT-INT2001-05-003"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT2001-05-011"
+      ],
+      "approved": [],
+      "example": true,
+      "phrases": [
+        "put",
+        "put và patch",
+        "patch và put",
+        "put khác patch",
+        "patch khác put",
+        "put với patch",
+        "put vs patch",
+        "put so với patch"
+      ]
+    },
+    {
+      "id": "DT-KB-INT1339-01-020",
+      "course": "INT1339",
+      "topic_id": "local-b09c997150cc8fea",
+      "topic": "Built-in functions",
+      "concept": "Căn bậc hai trong math",
+      "pdf": "Chuong 1.pdf",
+      "pages": [
+        9
+      ],
+      "quiz_ids": [
+        "DT-INT1339-01-022"
+      ],
+      "flashcard_ids": [
+        "DT-FC-INT1339-01-014"
+      ],
+      "approved": [],
+      "example": false,
+      "phrases": [
+        "math.sqrt",
+        "căn bậc hai"
+      ]
+    }
+  ],
+  "code": [
+    [
+      "DT-KB-INT1339-01-002",
+      "python"
+    ],
+    [
+      "DT-KB-INT2001-06-005",
+      "csharp"
+    ],
+    [
+      "DT-KB-INT1339-02-011",
+      "python"
+    ],
+    [
+      "DT-KB-INT1339-03-019",
+      "python"
+    ],
+    [
+      "DT-KB-INT1339-03-020",
+      "python"
+    ],
+    [
+      "DT-KB-INT1339-02-024",
+      "python"
+    ]
+  ],
+  "coverage": {
+    "INT1339": [
+      54,
+      75,
+      90
+    ],
+    "INT2001": [
+      82,
+      75,
+      90
+    ]
+  },
+  "reconciliation": [
+    {
+      "entry": "DT-KB-INT1339-01-005",
+      "topic": "Global variables",
+      "question": "DT-INT1339-01-004",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-005"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-01-005",
+      "topic": "Global variables",
+      "question": "DT-INT1339-01-012",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-005"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-01-006",
+      "topic": "Default parameters",
+      "question": "DT-INT1339-01-006",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-006"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-01-006",
+      "topic": "Default parameters",
+      "question": "DT-INT1339-01-013",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-006"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-01-007",
+      "topic": "Lambda",
+      "question": "DT-INT1339-01-007",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-007"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-01-007",
+      "topic": "Lambda",
+      "question": "DT-INT1339-01-015",
+      "label": "Functions",
+      "now": [
+        "DT-KB-INT1339-01-007"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-001",
+      "topic": "Indentation",
+      "question": "DT-INT1339-03-001",
+      "label": "Conditionals",
+      "now": [
+        "DT-KB-INT1339-03-001"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-002",
+      "topic": "Boolean expressions",
+      "question": "DT-INT1339-03-002",
+      "label": "Conditionals",
+      "now": [
+        "DT-KB-INT1339-03-002"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-003",
+      "topic": "Conditional statements",
+      "question": "DT-INT1339-03-006",
+      "label": "Conditionals",
+      "now": [
+        "DT-KB-INT1339-03-003"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-004",
+      "topic": "Conditional statements",
+      "question": "DT-INT1339-03-015",
+      "label": "Conditionals",
+      "now": [
+        "DT-KB-INT1339-03-015"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-008",
+      "topic": "continue",
+      "question": "DT-INT1339-03-005",
+      "label": "Loop control",
+      "now": [
+        "DT-KB-INT1339-03-008"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-008",
+      "topic": "continue",
+      "question": "DT-INT1339-03-009",
+      "label": "Loop control",
+      "now": [
+        "DT-KB-INT1339-03-008"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-009",
+      "topic": "while/else",
+      "question": "DT-INT1339-03-010",
+      "label": "Loop else",
+      "now": [
+        "DT-KB-INT1339-03-009"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT1339-03-010",
+      "topic": "for/else",
+      "question": "DT-INT1339-03-012",
+      "label": "Loop else",
+      "now": [
+        "DT-KB-INT1339-03-010"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-04-004",
+      "topic": "Layered Architecture",
+      "question": "DT-INT2001-04-002",
+      "label": "Layered",
+      "now": [
+        "DT-KB-INT2001-04-004"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-002",
+      "topic": "REST constraints",
+      "question": "DT-INT2001-05-002",
+      "label": "REST",
+      "now": [
+        "DT-KB-INT2001-05-002"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-003",
+      "topic": "Richardson Maturity Model",
+      "question": "DT-INT2001-05-005",
+      "label": "REST maturity",
+      "now": [
+        "DT-KB-INT2001-05-003"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-004",
+      "topic": "Resource design",
+      "question": "DT-INT2001-05-006",
+      "label": "URI",
+      "now": [
+        "DT-KB-INT2001-05-004"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-004",
+      "topic": "Resource design",
+      "question": "DT-INT2001-05-014",
+      "label": "URI",
+      "now": [
+        "DT-KB-INT2001-05-004"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-005",
+      "topic": "HTTP methods",
+      "question": "DT-INT2001-05-003",
+      "label": "HTTP",
+      "now": [
+        "DT-KB-INT2001-05-027"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-006",
+      "topic": "HTTP status codes",
+      "question": "DT-INT2001-05-004",
+      "label": "HTTP",
+      "now": [
+        "DT-KB-INT2001-05-006"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-007",
+      "topic": "Idempotency",
+      "question": "DT-INT2001-05-007",
+      "label": "HTTP",
+      "now": [
+        "DT-KB-INT2001-05-007"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-007",
+      "topic": "Idempotency",
+      "question": "DT-INT2001-05-011",
+      "label": "HTTP",
+      "now": [
+        "DT-KB-INT2001-05-020"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-008",
+      "topic": "Content negotiation",
+      "question": "DT-INT2001-05-008",
+      "label": "HTTP",
+      "now": [
+        "DT-KB-INT2001-05-008"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-011",
+      "topic": "API versioning",
+      "question": "DT-INT2001-05-015",
+      "label": "Versioning",
+      "now": [
+        "DT-KB-INT2001-05-011"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-05-013",
+      "topic": "HATEOAS",
+      "question": "DT-INT2001-05-013",
+      "label": "REST maturity",
+      "now": [
+        "DT-KB-INT2001-05-013"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-06-002",
+      "topic": "Application startup",
+      "question": "DT-INT2001-06-002",
+      "label": "Routing",
+      "now": [
+        "DT-KB-INT2001-06-003"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-06-004",
+      "topic": "Parameter binding",
+      "question": "DT-INT2001-06-007",
+      "label": "Binding",
+      "now": [
+        "DT-KB-INT2001-06-004"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-06-005",
+      "topic": "Dependency injection",
+      "question": "DT-INT2001-06-003",
+      "label": "DI",
+      "now": [
+        "DT-KB-INT2001-06-005"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-06-005",
+      "topic": "Dependency injection",
+      "question": "DT-INT2001-06-015",
+      "label": "DI",
+      "now": [
+        "DT-KB-INT2001-06-005"
+      ]
+    },
+    {
+      "entry": "DT-KB-INT2001-06-010",
+      "topic": "API versioning",
+      "question": "DT-INT2001-06-014",
+      "label": "Versioning",
+      "now": [
+        "DT-KB-INT2001-06-010"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "mistake": "INT1339-A04-r1",
+    "entry": "DT-KB-INT1339-01-008",
+    "page": 9,
+    "file": "Chuong 1.pdf",
+    "card": "DT-FC-INT1339-01-008",
+    "retry": "DT-INT1339-01-005",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "INT1339-B03-r1",
+    "entry": "DT-KB-INT1339-02-024",
+    "page": 11,
+    "file": "Chuong 2.pdf",
+    "card": "DT-FC-INT1339-02-004",
+    "retry": "DT-INT1339-02-002",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "INT1339-C05-r1",
+    "entry": "DT-KB-INT1339-03-009",
+    "page": 12,
+    "file": "Chuong 3.pdf",
+    "card": "DT-FC-INT1339-03-014",
+    "retry": "DT-INT1339-03-010",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT2001-05-011",
+    "entry": "DT-KB-INT2001-05-020",
+    "page": 10,
+    "file": "S03_Restful_API_and_API_Design.pdf",
+    "card": "DT-FC-INT2001-05-012",
+    "retry": "DT-INT2001-05-011",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  },
+  {
+    "mistake": "DT-INT2001-06-014",
+    "entry": "DT-KB-INT2001-06-010",
+    "page": 15,
+    "file": "S04_ASPNET10_Minimal_WebAPI.pdf",
+    "card": "DT-FC-INT2001-06-015",
+    "retry": "DT-INT2001-06-014",
+    "actions": [
+      "review_material",
+      "tutor_review",
+      "generate_flashcard",
+      "targeted_quiz"
+    ],
+    "completed": 3,
+    "mastery": null
+  }
+]

@@ -1,0 +1,23 @@
+# Đóng lỗi theo mức độ
+
+Đối chiếu [danh mục và bước tái hiện gốc](../final-evaluation/DEFECT_REGISTER.md). FIXED áp dụng cho ca tái hiện xác định, không bảo đảm mọi dữ liệu tương lai. Các tên Python dưới đây ở lms-dlu-demo, giao diện ở lms-next-frontend/app, ngân hàng ở các thư mục tương ứng. [Mã kiểm](checks/) và [danh sách tệp thay đổi](reconciliation.json).
+
+| Mã | Hiện tượng và nguyên nhân | Sửa và kiểm chứng | Trạng thái |
+|---|---|---|---|
+| P1-01 | 6/7 câu Python sai số thứ tự do lấy vị trí hàng SQL làm số câu | verified_learning_router.py ánh xạ ID sang vị trí trong đề. page.tsx hiện đề, số và lời giải. test_verified_learning_integration.py đảo hàng, hai lượt, lọc một câu, thiếu giải thích, mất nguồn. [Chrome 1–4](A-1-order.png) đúng thứ tự. | FIXED |
+| P1-02 | Kế hoạch append và while/else có nguồn rỗng vì thiếu document_id trong bộ 5 trường | personalized_learning.py xác minh trang và phục hồi có điều kiện. learning-dashboard.tsx, page.tsx ẩn đích hỏng, mở trang và điền câu hỏi. test_personalized_learning.py cùng [trình duyệt](browser.json) qua 11 và 12, [kế hoạch cũ](auth-final.json) mở 12. | FIXED |
+| P1-03 | Biểu thức in ở Chương 3 trang 11 chấp nhận 200 và loại 80 | knowledge_first_tutor.py, verified_chat.py loại trích đoạn sai. knowledge_bank.json giải thích đính chính theo trang 8. test_quality_remediation.py xác nhận 0/1/80/100/200 tương ứng loại/nhận/nhận/nhận/loại. [Giao diện](A-3-code.png). PDF còn nguyên lỗi. | FIXED |
+| P1-04 | Cột GiaiPTB1 và XuatChuoi đã dính ở bước trích xuất trước truy xuất | Cùng ba tệp trên, lọc mã ghép và ưu tiên mẫu ngắn. [Python](A-1-code.png) qua AST, [C#](B-4-code.png) qua Roslyn. Không phục dựng hay chạy cả chương trình. | FIXED |
+| P2-05 | Tám câu có căn cứ bị từ chối do thiếu alias hoặc ý so sánh | knowledge_first_tutor.py và ngân hàng nhận cụm, ý hỏi và lượt trước. [Đo lại](rubric.csv) 8/8 có câu trả lời, giữ 3 giới hạn. | FIXED |
+| P2-06 | Dictionary, CQRS, filter, coupling và SoC nhận đoạn trùng từ sai trọng tâm | verified_chat.py và ngân hàng chọn mục và trang riêng. [A2.5, B1.1/2/5, B3.5](responses.json) trả đúng ý. | FIXED |
+| P2-07 | Chunk không có trang, nhãn số nguồn và nút mở không luôn tương ứng | page.tsx ghi rõ nếu chỉ mở tài liệu. A có trang trong 32/32 câu, 9 lần mở kiểm băm và fragment. Chưa chứng minh ánh xạ mọi nhãn đánh số của C và chưa có nút riêng từng trang. | PARTIALLY FIXED |
+| P2-08 | Hai lời giải thiếu, lời giải sinh có số hoặc tiếng Anh gây nhiễu | verified_learning_router.py dùng lời giải gắn câu đã duyệt và nguồn. [A2](A-2-review.png), [A3](A-3-review.png) có lời giải. Một số câu vẫn chỉ giải thích đáp án đúng, chưa phân tích từng nhiễu. | PARTIALLY FIXED |
+| P2-09 | Đề ngắn do tập đủ điều kiện nhỏ, hướng dẫn giảm số câu không phù hợp | page.tsx báo số thực và cho nộp ngay. Chrome yêu cầu 5 nhận 4 và các đề hẹp nhận 1. Không trộn loại bằng chứng. | FIXED |
+| P2-10 | Đổi bộ lọc nhưng thẻ cũ vẫn hiện | page.tsx tách độ khó, xóa thẻ chờ. ui.cjs xác nhận 3 lần không có thẻ cũ trước khi tải. verified_learning_router.py chặn chấm sau thu hồi. | FIXED |
+| P2-11 | Đã chấm đủ dễ nhầm hết nhu cầu ôn. Gợi ý cùng đích khó phân biệt | page.tsx tách hai số, personalized_learning.py xét lượt gần nhất và gộp đích. Kiểm HARD rồi GOOD và trùng lỗi trong fixture. Chưa tái tạo chính xác bộ 3/3 và hai dòng HARD của B cũ. | PARTIALLY FIXED |
+| P2-12 | Điểm tài liệu và mức đánh giá chủ đề khác mẫu số, hoạt động không luôn quy được theo PDF | page.tsx và learning-dashboard.tsx lấy tổng hợp từ Agent, ghi rõ mẫu số và giới hạn. Chưa đối soát lại mọi hoạt động lịch sử theo từng tài liệu. | PARTIALLY FIXED |
+| P2-13 | Chỉ 1/5 lỗi có mục vì nhãn đề quá rộng, thiếu liên kết chính xác | personalized_learning.py, curated_knowledge_bank.py, agent_evidence_policy.py và JSON nối theo ID cùng nguồn. [5/5 thật](auth-final.json), [90/90 câu luyện](audit.json), 5 đường thử có đích. | FIXED |
+| P2-14 | Chờ B/C và sinh lời giải qua proxy | verified_chat.py và verified_learning_router.py tránh gọi khi có căn cứ trực tiếp. [Đo fixture](TUTOR_BENCHMARK_COMPARISON.md) không tương đương đo máy chủ thật. Độ trễ B/C và proxy chưa đo lại cùng điều kiện. | PARTIALLY FIXED |
+| P2-15 | Câu luyện lặp do thứ tự cố định, nhiễu dễ loại | quiz_lifecycle.py, learning_generation.py, verified_learning_router.py, page.tsx và kho Quiz ưu tiên chưa làm, đánh dấu ôn lại, sửa nhiễu gồm B2.2/B3.5. Ba ca kiểm tái sử dụng thẻ đạt. Chưa thẩm định độ phân hóa toàn bộ. | PARTIALLY FIXED |
+
+Không thấy P0 mới trong phạm vi đã thử. Tách [kết quả, lần thất bại và giới hạn](FINAL_ACCEPTANCE_CHECKLIST.md) khỏi đánh giá học thuật.

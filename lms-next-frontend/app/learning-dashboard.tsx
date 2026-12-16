@@ -1,6 +1,6 @@
 type Topic = { topic_id: string; topic: string; parent_topic_id?: string | null };
 type Evidence = 'reliable' | 'unverified' | 'invalid';
-type Answer = { question: string; topic: string; assessment_quality: Evidence; selected_answer?: string; correct_answer?: string;
+type Answer = { possible_confusion?: string; question: string; topic: string; assessment_quality: Evidence; selected_answer?: string; correct_answer?: string;
   knowledge_entries?: { id: string; title: string; explanation: string; common_mistake: string; correction: string;
     example?: { text: string }; related_activities?: { quiz_ids: string[]; flashcard_ids: string[] };
     authorized_source: { document_id: string; title: string; pdf_pages: number[] } }[] };
@@ -20,7 +20,7 @@ export type AgentProfile = {
   data_sufficiency?: { assessment: string; practice: string; activity: string };
   learning_tasks?: { available: boolean; completed_count: number; pending_count: number };
 };
-export type AgentTask = { task_id: string; topic_id: string; topic: string; task_type: string;
+export type AgentTask = { knowledge_id?: string; task_id: string; topic_id: string; topic: string; task_type: string;
   estimated_minutes: number; quiz_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; flashcard_difficulty?: 'easy' | 'medium' | 'hard' | 'mixed'; source_materials: { document_id?: string; title?: string; pages?: string | number }[];
   status: string; reason: string; priority?: number; reason_code?: string;
   recommendation_explanation?: string; supporting_evidence?: Record<string, unknown> };
@@ -74,10 +74,10 @@ function Knowledge({ profile }: { profile: AgentProfile }) {
     {[...groups].map(([label, topics]) => <section className="agent-topic-group" key={label}>
       <h3>{label}</h3>
       {topics.map(topic => <div className="agent-topic" key={topic.topic_id}>
-        <div className="agent-line"><strong>{topic.topic}</strong><span>{topic.evidence_count === 0 ? 'Chưa đánh giá' : topic.mastery_score == null || topic.confidence === 'LOW' ? 'Chưa đủ bằng chứng' : `${topic.mastery_score}%`}</span></div>
-        {topic.mastery_score != null && topic.confidence !== 'LOW' && <progress max={100} value={topic.mastery_score} aria-label={`Kết quả đã đánh giá: ${topic.topic}`} />}
+        <div className="agent-line"><strong>{topic.topic}</strong><span>{topic.evidence_count === 0 ? 'Chưa đánh giá' : topic.evidence_count < 5 || topic.mastery_score == null || topic.confidence === 'LOW' ? 'Chưa đủ bằng chứng' : `${topic.mastery_score}%`}</span></div>
+        {topic.evidence_count >= 5 && topic.mastery_score != null && topic.confidence !== 'LOW' && <progress max={100} value={topic.mastery_score} aria-label={`Kết quả đã đánh giá: ${topic.topic}`} />}
         <small>{labels.get(topic.parent_topic_id ?? '')?.topic && `${labels.get(topic.parent_topic_id ?? '')?.topic} · `}
-          {topic.evidence_count} câu đã đối chiếu{topic.evidence_count > 0 && ` · Độ tin cậy: ${confidenceLabels[topic.confidence] ?? topic.confidence}`}</small>
+          {topic.evidence_count} câu khác nhau đã đối chiếu · cần ít nhất 5 câu{topic.evidence_count > 0 && ` · Độ tin cậy: ${confidenceLabels[topic.confidence] ?? topic.confidence}`}</small>
       </div>)}
     </section>)}
   </section>;
@@ -91,7 +91,7 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
   const tasks = plan?.tasks.filter(task => task.status !== 'superseded') ?? [];
   const archived = plan?.tasks.filter(task => task.status === 'superseded') ?? [];
   const completed = tasks.filter(task => task.status === 'completed').length;
-  const next = tasks.filter(task => task.status === 'pending' && activities[task.task_type])
+  const next = tasks.filter(task => task.status === 'pending' && activities[task.task_type] && task.source_materials.length)
     .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))[0];
   const observed = profile?.repeated_mistakes?.find(group => group.reliable_wrong_count >= 2);
   const coverage = profile?.assessment_coverage;
@@ -130,7 +130,7 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
         {!tasks.length && <p className="hint">{plan ? 'Chưa có hoạt động khả dụng.' : 'Chưa có kế hoạch đã lưu.'}</p>}
         <ol className="agent-task-list">{tasks.map(task => {
           const activity = activities[task.task_type];
-          const available = hasMaterials && !!activity && task.status === 'pending';
+          const available = hasMaterials && !!activity && task.status === 'pending' && task.source_materials.length > 0;
           return <li key={task.task_id} className={task === next ? 'agent-next' : ''}>
             <span className="agent-task-icon" aria-hidden="true">{task.status === 'completed' ? '✓' : activity?.icon ?? '—'}</span>
             <div><strong>{task.topic}</strong><small>{activity?.label ?? 'Hoạt động'} · Ước tính {task.estimated_minutes} phút</small>
@@ -139,7 +139,7 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
               ? <><button className={task === next ? 'primary' : 'secondary'} disabled={busy} onClick={() => open(task)}>{activity.action}</button>
                 {['review_material', 'introductory_material', 'tutor_review'].includes(task.task_type) &&
                   <button className="text-button" disabled={busy} onClick={() => acknowledge(task)}>Đánh dấu đã ôn</button>}</>
-              : <small>{task.status === 'completed' ? 'Hoàn tất' : 'Chưa khả dụng'}</small>}</div>
+              : <small>{task.status === 'completed' ? 'Hoàn tất' : 'Chưa có nguồn phù hợp. Hãy xem mục Học liệu.'}</small>}</div>
           </li>;
         })}</ol>
         {archived.length > 0 && <details><summary>Đã thay thế ({archived.length})</summary>
@@ -160,9 +160,12 @@ export function LearningDashboard({ course, profile, plan, busy, hasMaterials, u
         {profile.wrong_answers.map((answer, i) => <article key={i}>
           <strong>{answer.topic} · {evidenceLabels[answer.assessment_quality] ?? 'Chưa xác minh'}</strong>
           <p>{answer.question}</p><small>Đã chọn: {answer.selected_answer || '—'} · Đáp án đã lưu: {answer.correct_answer || '—'}</small>
+          {answer.possible_confusion && <p>{answer.possible_confusion}</p>}
+          {!answer.knowledge_entries?.length && <p>Chưa xác minh được lời giải phù hợp. Hãy đối chiếu học liệu chính thức của học phần.</p>}
           {answer.knowledge_entries?.map(entry => <section key={entry.id} className="agent-knowledge-remediation">
-            <h3>{entry.title}</h3><p>{entry.explanation}</p><p><strong>Điểm dễ nhầm:</strong> {entry.common_mistake}</p>
-            <p><strong>Điều chỉnh:</strong> {entry.correction}</p>{entry.example && <p><strong>Ví dụ:</strong> {entry.example.text}</p>}
+            <h3>{entry.title}</h3><p>{entry.explanation}</p>{entry.common_mistake && <p><strong>Điểm dễ nhầm</strong> · {entry.common_mistake}</p>}
+            {entry.correction && <p><strong>Điều chỉnh</strong> · {entry.correction}</p>}
+            {entry.example?.text && (entry.example.text.startsWith("```") ? <pre className="markdown-code-block"><code>{entry.example.text.split("\n").slice(1,-1).join("\n")}</code></pre> : <p>{entry.example.text}</p>)}
             <small>Nguồn: <a target="_blank" rel="noreferrer"
               href={`/api/backend/learning/courses/${encodeURIComponent(course)}/documents/${encodeURIComponent(entry.authorized_source.document_id)}/file#page=${entry.authorized_source.pdf_pages[0]}`}>
               {entry.authorized_source.title} · trang {entry.authorized_source.pdf_pages.join(', ')}</a></small>
